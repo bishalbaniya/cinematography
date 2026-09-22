@@ -8,7 +8,7 @@ export default function BrandIntro() {
   const [valRef, valVisible] = useInView();
 
   return (
-    <section className="brand-intro section" id="about" aria-label="About Gyan CineArt">
+    <section className="brand-intro" id="about" aria-label="About Gyan CineArt">
       <div className="container">
         <div ref={ref} className={`brand-intro__content ${visible ? 'brand-intro__content--visible' : ''}`}>
           <div className="label-badge">Creative Vision</div>

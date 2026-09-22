@@ -6,6 +6,7 @@
   position: relative;
   z-index: 2;
   overflow: hidden;
+  padding: 2.25rem 0;
 }
 
 .collab__inner {
@@ -69,10 +70,12 @@
   transition: all var(--duration-fast) var(--ease-out);
 }
 
-.collab__location:hover {
-  border-color: var(--gold-vibrant);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(229, 142, 38, 0.15);
+@media (hover: hover) and (pointer: fine) {
+  .collab__location:hover {
+    border-color: var(--gold-vibrant);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(229, 142, 38, 0.15);
+  }
 }
 
 .collab__location-code {

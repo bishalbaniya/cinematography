@@ -40,8 +40,6 @@ export default function ContactPage() {
           
           {/* Left Column: Direct Details & Information */}
           <div className="contact-page__info">
-            <Badge variant="default">Direct Contact</Badge>
-
             <h1 className="cinema-heading contact-page__headline">
               LET'S CREATE<br />
               SOMETHING AMAZING<span className="accent-dot">.</span>

@@ -37,13 +37,6 @@
   transition: all var(--duration-fast) var(--ease-out);
 }
 
-.stats-bar__item:hover {
-  background: rgba(24, 27, 38, 0.8);
-  border-color: var(--border-gold);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(229, 142, 38, 0.15);
-}
-
 .stats-bar__icon {
   color: var(--gold-vibrant);
   display: flex;
@@ -51,10 +44,6 @@
   justify-content: center;
   flex-shrink: 0;
   transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.stats-bar__item:hover .stats-bar__icon {
-  transform: scale(1.1);
 }
 
 .stats-bar__details {
@@ -82,8 +71,22 @@
   text-transform: uppercase;
 }
 
-.stats-bar__item:hover .stats-bar__label {
-  color: var(--gold-light);
+/* Desktop Only Hover Effects */
+@media (hover: hover) and (pointer: fine) {
+  .stats-bar__item:hover {
+    background: rgba(24, 27, 38, 0.8);
+    border-color: var(--border-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(229, 142, 38, 0.15);
+  }
+
+  .stats-bar__item:hover .stats-bar__icon {
+    transform: scale(1.1);
+  }
+
+  .stats-bar__item:hover .stats-bar__label {
+    color: var(--gold-light);
+  }
 }
 
 @media (max-width: 600px) {

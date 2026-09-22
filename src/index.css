@@ -322,9 +322,18 @@ ul, ol {
   transition: all var(--duration-normal) var(--ease-out);
 }
 
-.cinematic-card:hover {
-  border-color: var(--border-gold-bright);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(229, 142, 38, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  .cinematic-card:hover {
+    border-color: var(--border-gold-bright);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(229, 142, 38, 0.2);
+  }
+}
+
+@media (hover: none), (max-width: 768px) {
+  .cinematic-card:hover {
+    border-color: var(--border-gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
 }
 
 /* ─── Focus States ─────────────────────────────────── */

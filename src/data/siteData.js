@@ -82,6 +82,7 @@ export const siteData = {
       description: 'A critically acclaimed social drama following a young man from a remote Himalayan village who dreams of becoming a teacher, combating corruption and systemic barriers.',
       impact: 'Official Selection across major international festivals. Celebrated for raw neorealist cinematography in harsh high-altitude terrain.',
       image: '/images/prakash-real.jpg',
+      imagePosition: 'top center',
       alt: 'Prakash (2021) — Associate Director Gyan Thapa on location in Jumla',
       link: '/work',
       aspect: 'wide',

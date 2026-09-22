@@ -76,7 +76,7 @@ export default function Footer() {
 
         {/* Contact */}
         <div className="footer__col">
-          <span className="footer__col-heading">DIRECT CONTACT</span>
+          <span className="footer__col-heading">CONTACT</span>
           <a href={`tel:${siteData.contact.phone.replace(/\s+/g, '')}`} className="footer__link footer__link--highlight">
             {siteData.contact.phone}
           </a>

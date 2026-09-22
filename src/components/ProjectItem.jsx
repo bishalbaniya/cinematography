@@ -17,6 +17,7 @@ export default function ProjectItem({ project, reverse = false }) {
             src={project.image}
             alt={project.alt}
             className="project-card__img"
+            style={{ objectPosition: project.imagePosition || (project.id === 'prakash' ? 'top center' : 'center') }}
             loading="lazy"
           />
           <div className="project-card__image-overlay" />
@@ -58,13 +59,6 @@ export default function ProjectItem({ project, reverse = false }) {
         </div>
 
         <p className="project-card__desc">{project.description}</p>
-        
-        {project.impact && (
-          <div className="project-card__impact">
-            <span className="impact-indicator">★</span>
-            <span className="impact-text">{project.impact}</span>
-          </div>
-        )}
 
         {/* Buttons matching Reference Image 2 */}
         <div className="project-card__actions">

@@ -34,15 +34,17 @@
 }
 
 .footer__logo-img {
-  height: 62px;
+  height: 76px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 12px rgba(229, 142, 38, 0.25));
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.footer__logo:hover .footer__logo-img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .footer__logo:hover .footer__logo-img {
+    transform: scale(1.03);
+  }
 }
 
 .footer__brand-desc {
@@ -123,11 +125,13 @@
   transform: translateX(3px);
 }
 
-.footer__social-link:hover .footer__social-icon {
-  background: rgba(229, 142, 38, 0.15);
-  border-color: var(--gold-vibrant);
-  color: var(--gold-vibrant);
-  box-shadow: 0 0 12px rgba(229, 142, 38, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .footer__social-link:hover .footer__social-icon {
+    background: rgba(229, 142, 38, 0.15);
+    border-color: var(--gold-vibrant);
+    color: var(--gold-vibrant);
+    box-shadow: 0 0 12px rgba(229, 142, 38, 0.35);
+  }
 }
 
 .footer__link--highlight {

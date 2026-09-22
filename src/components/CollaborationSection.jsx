@@ -7,7 +7,7 @@ export default function CollaborationSection() {
   const { collaboration } = siteData;
 
   return (
-    <section className="collab section" aria-label="International Collaboration">
+    <section className="collab" aria-label="International Collaboration">
       <div ref={ref} className={`collab__inner container ${visible ? 'collab--visible' : ''}`}>
         <div className="collab__text">
           <div className="label-badge">Cross-Border Production</div>

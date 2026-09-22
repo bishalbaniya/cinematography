@@ -66,9 +66,6 @@ export default function ServicesSection() {
           <h2 className="cinema-heading services__title">
             WHAT WE DO<span className="accent-dot">.</span>
           </h2>
-          <p className="services__lead">
-            Full-spectrum film production capabilities across Australia, Nepal, and worldwide.
-          </p>
         </div>
 
         {/* 5-Service Grid: 2 Top + 3 Bottom (Clean list without 01/02 or Phase numbers) */}
