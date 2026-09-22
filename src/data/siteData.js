@@ -94,7 +94,8 @@ export const siteData = {
       title: 'Prakash (2021)',
       role: 'Associate Director',
       category: 'Feature Film · Social Drama',
-      director: 'Dinesh Raut',
+      // director: 'Dinesh Raut',
+      director: "Sameer Paudel",
       producer: 'Mahendra Adhikari / Binish Entertainment',
       location: 'Jumla, Karnali, Nepal',
       description:
