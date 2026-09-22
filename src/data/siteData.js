@@ -1,5 +1,7 @@
-/* ─── Site-wide content data ───
-   Authentic data from gyancineart.com & confirmed reference designs. */
+/* ═══════════════════════════════════════════════════════════════
+   GYAN CINEART — Central Site Data
+   Single source of truth for content, navigation, and portfolio data.
+   ═══════════════════════════════════════════════════════════════ */
 
 export const siteData = {
   brand: {
@@ -8,12 +10,7 @@ export const siteData = {
     heroStatement: ['STORIES', 'BEYOND', 'BORDERS'],
     heroSub: 'Film Production · Cinematography · Direction',
     heroTagline: 'Turning Ideas into Stories That Inspire',
-    impactStatement: 'From Vision to Screen, We Create Impact.',
-    directorQuote: '“Every frame is a story waiting to be told. My job is to make sure it speaks volumes.”',
-    directorName: 'Gyan Thapa',
-    directorTitle: 'Filmmaker · Cinematographer · Creative Director',
-    missionStatement: 'Crafting experiences that resonate—from raw, human-centric neorealism to high-tech virtual productions.',
-    bio: 'Gyan Thapa is a Nepalese-Australian filmmaker recognized for compelling storytelling and socially impactful narratives. Bridging the gap between independent arthouse cinema and cutting-edge commercial media, he operates as a creative leader and visual storyteller across Sydney and Nepal.',
+    locations: 'Sydney (SYD) & Kathmandu (KTM)',
   },
 
   hero: {
@@ -21,51 +18,72 @@ export const siteData = {
     alt: 'Film production behind the scenes — cinematic lighting on set',
   },
 
+  nav: [
+    { label: 'HOME', path: '/' },
+    { label: 'SERVICES', path: '/services' },
+    { label: 'PORTFOLIO', path: '/work' },
+    { label: 'ABOUT', path: '/about' },
+    { label: 'CONTACT', path: '/contact' },
+  ],
+
   services: [
     {
       id: 'preproduction',
       number: '01',
       title: 'Pre-Production',
-      subtitle: 'Creative Architecture & Planning',
-      description: 'Comprehensive creative groundwork — script development, storyboarding, location scouting across Australia and Nepal, casting, budgeting, and precision scheduling before cameras roll.',
-      deliverables: ['Script Analysis', 'Visual Storyboarding', 'Location Scouting (SYD/KTM)', 'Casting & Auditions', 'Production Logistics'],
-      featured: true,
+      description:
+        'Script development, visual storyboarding, budgeting, casting, and cross-border location scouting across Australia and Nepal.',
     },
     {
       id: 'production',
       number: '02',
       title: 'Production',
-      subtitle: 'Cinematic Direction & Camera Execution',
-      description: 'World-class on-set cinematography, lighting design, and creative direction. Leveraging cinema camera systems (ARRI, RED) to capture raw emotion and high-fidelity visuals in any environment.',
-      deliverables: ['Director of Photography', 'Cinema Camera Packages', 'Lighting & Grip Design', 'On-Set Sound Recording', 'Unit Production Management'],
-      featured: true,
+      description:
+        'World-class on-set cinematography, ARRI/RED camera execution, lighting design, and creative direction in any environment.',
     },
     {
       id: 'post-production',
       number: '03',
       title: 'Post-Production',
-      subtitle: 'Editorial, Color & Sonic Polish',
-      description: 'Precision offline/online editing, DaVinci Resolve color grading, VFX compositing, Unreal Engine virtual production integration, and Dolby Atmos audio mastering.',
-      deliverables: ['Editorial & Montage', 'DaVinci Color Grading', 'VFX & CGI Integration', 'Sound Design & Foley', 'Master Deliverables (DCP/4K)'],
-      featured: false,
+      description:
+        'Precision editorial montage, DaVinci Resolve color grading, VFX compositing, and Dolby Atmos audio mastering.',
     },
     {
       id: 'talent-crew',
       number: '04',
       title: 'Talent & Crew Support',
-      subtitle: 'Cross-Border Technical Network',
-      description: 'Bridging premier talent across Australia and Nepal. Supplying seasoned cinematographers, gaffers, sound engineers, production designers, and casting networks for international shoots.',
-      deliverables: ['Technical Crew Sourcing', 'Local Fixer Services (Nepal)', 'Union & Non-Union Talent', 'Bilingual Production Teams', 'Equipment Logistics'],
-      featured: false,
+      description:
+        'Connecting international productions with seasoned cinematographers, local fixers, and technical crews in Sydney and Kathmandu.',
     },
     {
       id: 'marketing-distribution',
       number: '05',
       title: 'Marketing & Distribution',
-      subtitle: 'Global Audience Engagement',
-      description: 'Navigating theatrical runs, premier international film festival circuits, trailer production, digital streaming rights, and targeted promotional campaigns to maximize reach.',
-      deliverables: ['Festival Strategy', 'Theatrical Trailers & Posters', 'EPK (Electronic Press Kit)', 'VOD / Streaming Delivery', 'PR & Audience Campaigns'],
-      featured: false,
+      description:
+        'Strategic festival submissions, trailer production, theatrical delivery, and international digital distribution.',
+    },
+  ],
+
+  stats: [
+    {
+      id: 'experience',
+      value: '10+',
+      label: 'YEARS EXPERIENCE',
+    },
+    {
+      id: 'projects',
+      value: '25+',
+      label: 'PROJECTS COMPLETED',
+    },
+    {
+      id: 'awards',
+      value: '12+',
+      label: 'AWARDS & NOMINATIONS',
+    },
+    {
+      id: 'collaborations',
+      value: 'GLOBAL',
+      label: 'COLLABORATIONS',
     },
   ],
 
@@ -79,13 +97,14 @@ export const siteData = {
       director: 'Dinesh Raut',
       producer: 'Mahendra Adhikari / Binish Entertainment',
       location: 'Jumla, Karnali, Nepal',
-      description: 'A critically acclaimed social drama following a young man from a remote Himalayan village who dreams of becoming a teacher, combating corruption and systemic barriers.',
-      impact: 'Official Selection across major international festivals. Celebrated for raw neorealist cinematography in harsh high-altitude terrain.',
+      description:
+        'A critically acclaimed social drama following a young man from a remote Himalayan village who dreams of becoming a teacher, combating corruption and systemic barriers.',
+      impact:
+        'Official Selection across major international festivals. Celebrated for raw neorealist cinematography in harsh high-altitude terrain.',
       image: '/images/prakash-real.jpg',
       imagePosition: 'top center',
       alt: 'Prakash (2021) — Associate Director Gyan Thapa on location in Jumla',
       link: '/work',
-      aspect: 'wide',
       featured: true,
     },
     {
@@ -96,12 +115,13 @@ export const siteData = {
       category: 'Documentary · Medical Science',
       director: 'Gyan Thapa',
       location: 'St Vincent’s Hospital, Sydney',
-      description: 'Chronicles the groundbreaking journey of A/Prof. Kumud Dhital, pioneering Cardiothoracic and Transplant Surgeon at St Vincent’s Hospital Sydney, known for transformative heart transplantation from DCD donors.',
-      impact: 'Deep emotional narrative bridging cutting-edge surgical science with human triumph.',
+      description:
+        'Chronicles the groundbreaking journey of A/Prof. Kumud Dhital, pioneering Cardiothoracic and Transplant Surgeon at St Vincent’s Hospital Sydney, known for transformative heart transplantation from DCD donors.',
+      impact:
+        'Deep emotional narrative bridging cutting-edge surgical science with human triumph.',
       image: '/images/heart-in-a-box-real.jpg',
       alt: 'Documentary Heart in a Box — St Vincent’s Hospital Sydney',
       link: '/work',
-      aspect: 'wide',
       featured: true,
     },
     {
@@ -112,12 +132,13 @@ export const siteData = {
       category: 'Commercial · Virtual Production',
       director: 'Gyan Thapa',
       location: 'Sydney, Australia',
-      description: 'Leading artistic vision, high-tech virtual productions, storytelling, and post-production for high-impact commercial brands and visual media.',
-      impact: 'Pioneered real-time in-camera visual effects and immersive digital backdrops.',
+      description:
+        'Leading artistic vision, high-tech virtual productions, storytelling, and post-production for high-impact commercial brands and visual media.',
+      impact:
+        'Pioneered real-time in-camera visual effects and immersive digital backdrops.',
       image: '/images/multimatte-real.jpg',
       alt: 'Creative Direction at Multimatte — Virtual Production Studio',
       link: '/work',
-      aspect: 'standard',
       featured: true,
     },
     {
@@ -128,12 +149,12 @@ export const siteData = {
       category: 'Feature Film',
       director: 'Independent Production',
       location: 'Nepal & Australia',
-      description: 'An intimate exploration of unsaid emotional distance between generations across diaspora communities.',
+      description:
+        'An intimate exploration of unsaid emotional distance between generations across diaspora communities.',
       impact: 'Atmospheric natural lighting and slow-cinema pacing.',
       image: '/images/hero.jpg',
       alt: 'Silence Between Us — Feature Film',
       link: '/work',
-      aspect: 'standard',
       featured: false,
     },
   ],
@@ -142,34 +163,28 @@ export const siteData = {
     {
       title: 'Quality',
       tagline: 'Excellence in Every Frame',
-      description: 'Uncompromising cinematic standards, from 8K RAW acquisition to meticulously calibrated grading suites.',
+      description:
+        'Uncompromising cinematic standards, from 8K RAW acquisition to meticulously calibrated grading suites.',
     },
     {
       title: 'Reliability',
       tagline: 'Rock-Solid Execution',
-      description: 'Dependable cross-continental production management, ensuring deadlines and budgets are rigorously met.',
+      description:
+        'Dependable cross-continental production management, ensuring deadlines and budgets are rigorously met.',
     },
     {
       title: 'Availability',
       tagline: 'Global Readiness',
-      description: 'Agile crews stationed in Sydney and Kathmandu, ready to deploy for international shoots worldwide.',
+      description:
+        'Agile crews stationed in Sydney and Kathmandu, ready to deploy for international shoots worldwide.',
     },
   ],
-
-  stats: [
-    { value: '10+', label: 'YEARS EXPERIENCE', icon: 'clapper' },
-    { value: '25+', label: 'PROJECTS COMPLETED', icon: 'camera' },
-    { value: '12+', label: 'AWARDS & NOMINATIONS', icon: 'trophy' },
-    { value: 'GLOBAL', label: 'COLLABORATIONS', icon: 'globe' },
-  ],
-
-  storiesImage: '/images/project-01.jpg',
-  storiesImageAlt: 'Cinematic landscape — Himalayas to Australian coast',
 
   collaboration: {
     headline: ['AUSTRALIA', '& NEPAL.'],
     subheadline: 'Bridging Creativity Across Borders',
-    description: 'Bridging creative talent and cinematic resources between Sydney and Kathmandu to create powerful visual stories for global screens.',
+    description:
+      'Bridging creative talent and cinematic resources between Sydney and Kathmandu to create powerful visual stories for global screens.',
     locations: [
       { city: 'Sydney', code: 'SYD', country: 'Australia', role: 'Commercial & Post Hub' },
       { city: 'Kathmandu', code: 'KTM', country: 'Nepal', role: 'Feature & Location Hub' },
@@ -180,7 +195,8 @@ export const siteData = {
 
   contact: {
     heading: "LET'S CREATE SOMETHING AMAZING.",
-    subheading: "Have a project in mind? We'd love to hear about it. Let's create powerful stories together.",
+    subheading:
+      "Have a project in mind? We'd love to hear about it. Let's create powerful stories together.",
     phone: '+61 492 368 193',
     phoneHours: 'Available Mon - Fri (9AM - 6PM AEST)',
     email: 'info@gyancineart.com',
@@ -190,17 +206,9 @@ export const siteData = {
   },
 
   social: [
-    { name: 'Instagram', url: 'https://instagram.com/gyancineart', icon: 'instagram' },
-    { name: 'Facebook', url: 'https://facebook.com/gyancineart', icon: 'facebook' },
-    { name: 'X', url: 'https://x.com/gyancineart', icon: 'x' },
-    { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin' },
-  ],
-
-  nav: [
-    { label: 'Home', path: '/' },
-    { label: 'Services', path: '/#services' },
-    { label: 'Portfolio', path: '/work' },
-    { label: 'About', path: '/about' },
-    { label: 'Contact', path: '/contact' },
+    { name: 'Instagram', url: 'https://instagram.com/gyancineart' },
+    { name: 'Facebook', url: 'https://facebook.com/gyancineart' },
+    { name: 'X', url: 'https://x.com/gyancineart' },
+    { name: 'LinkedIn', url: 'https://linkedin.com' },
   ],
 };

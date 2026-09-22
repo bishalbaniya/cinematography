@@ -38,7 +38,7 @@ export default function Hero() {
           <h1 className="hero__statement-lines">
             {siteData.brand.heroStatement.map((line, i) => (
               <span
-                key={i}
+                key={line}
                 className="hero__statement-line"
                 style={{ transitionDelay: `${0.3 + i * 0.15}s` }}
               >
@@ -54,7 +54,7 @@ export default function Hero() {
             <span className="hero__meta-sub">{siteData.brand.heroSub}</span>
             <div className="hero__meta-locations">
               <span className="location-indicator" />
-              <span>Sydney (SYD) &amp; Kathmandu (KTM)</span>
+              <span>{siteData.brand.locations}</span>
             </div>
           </div>
 

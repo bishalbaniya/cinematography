@@ -86,7 +86,7 @@
   display: block;
   font-family: var(--font-cinematic);
   font-size: clamp(3.8rem, 12.5vw, 10.5rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 0.88;
   letter-spacing: 0.03em;
   text-transform: uppercase;

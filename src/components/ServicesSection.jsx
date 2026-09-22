@@ -1,38 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
+import { siteData } from '../data/siteData';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import './ServicesSection.css';
-
-// Concise, streamlined summaries without numbering or phase labels
-const servicesList = [
-  {
-    id: 'preproduction',
-    title: 'Pre-Production',
-    description: 'Script development, visual storyboarding, budgeting, casting, and cross-border location scouting across Australia and Nepal.',
-  },
-  {
-    id: 'production',
-    title: 'Production',
-    description: 'World-class on-set cinematography, ARRI/RED camera execution, lighting design, and creative direction in any environment.',
-  },
-  {
-    id: 'post-production',
-    title: 'Post-Production',
-    description: 'Precision editorial montage, DaVinci Resolve color grading, VFX compositing, and Dolby Atmos audio mastering.',
-  },
-  {
-    id: 'talent-crew',
-    title: 'Talent & Crew Support',
-    description: 'Connecting international productions with seasoned cinematographers, local fixers, and technical crews in Sydney and Kathmandu.',
-  },
-  {
-    id: 'marketing-distribution',
-    title: 'Marketing & Distribution',
-    description: 'Strategic festival submissions, trailer production, theatrical delivery, and international digital distribution.',
-  },
-];
 
 function ServiceCard({ service, index, isTopTier }) {
   const [ref, visible] = useInView();
@@ -54,8 +26,8 @@ function ServiceCard({ service, index, isTopTier }) {
 }
 
 export default function ServicesSection() {
-  const topTier = servicesList.slice(0, 2);
-  const bottomTier = servicesList.slice(2, 5);
+  const topTier = siteData.services.slice(0, 2);
+  const bottomTier = siteData.services.slice(2, 5);
 
   return (
     <section className="services" id="services" aria-label="Film Production Services Overview">
@@ -68,7 +40,7 @@ export default function ServicesSection() {
           </h2>
         </div>
 
-        {/* 5-Service Grid: 2 Top + 3 Bottom (Clean list without 01/02 or Phase numbers) */}
+        {/* 5-Service Grid: 2 Top Tier + 3 Bottom Tier */}
         <div className="services__layout">
           <div className="services__row services__row--two">
             {topTier.map((service, i) => (
@@ -83,7 +55,7 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        {/* Link to dedicated detailed subpage using shadcn Button */}
+        {/* CTA to detailed services subpage */}
         <div className="services__cta-wrap">
           <Button asChild variant="outline" size="lg">
             <Link to="/services">

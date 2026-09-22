@@ -3,20 +3,20 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * Hook to detect when an element enters the viewport.
  * Returns [ref, isVisible].
- * Respects prefers-reduced-motion by triggering immediately.
+ * Respects prefers-reduced-motion by initializing to visible if preferred.
  */
 export function useInView(options = {}) {
   const { threshold = 0.15, triggerOnce = true, rootMargin = '0px 0px -60px 0px' } = options;
   const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+    return false;
+  });
 
   useEffect(() => {
-    // If user prefers reduced motion, show immediately
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setIsVisible(true);
-      return;
-    }
+    if (isVisible && triggerOnce) return;
 
     const el = ref.current;
     if (!el) return;
@@ -26,6 +26,8 @@ export function useInView(options = {}) {
         if (entry.isIntersecting) {
           setIsVisible(true);
           if (triggerOnce) observer.unobserve(el);
+        } else if (!triggerOnce) {
+          setIsVisible(false);
         }
       },
       { threshold, rootMargin }
@@ -33,13 +35,13 @@ export function useInView(options = {}) {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold, triggerOnce, rootMargin]);
+  }, [threshold, triggerOnce, rootMargin, isVisible]);
 
   return [ref, isVisible];
 }
 
 /**
- * Hook to track scroll position.
+ * Hook to track window scroll position with requestAnimationFrame throttling.
  */
 export function useScrollPosition() {
   const [scrollY, setScrollY] = useState(0);

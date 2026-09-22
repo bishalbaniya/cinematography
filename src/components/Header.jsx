@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { siteData } from '../data/siteData';
 import { useScrollPosition } from '../hooks/useAnimations';
@@ -9,6 +9,7 @@ export default function Header() {
   const [loaded, setLoaded] = useState(false);
   const scrollY = useScrollPosition();
   const location = useLocation();
+  const prevPathRef = useRef(location.pathname);
 
   const scrolled = scrollY > 50;
 
@@ -18,21 +19,20 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [location]);
+    if (prevPathRef.current !== location.pathname) {
+      prevPathRef.current = location.pathname;
+      setMenuOpen(false);
+    }
+  }, [location.pathname]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [menuOpen]);
 
-  const navLinks = [
-    { label: 'HOME', path: '/' },
-    { label: 'SERVICES', path: '/services' },
-    { label: 'PORTFOLIO', path: '/work' },
-    { label: 'ABOUT', path: '/about' },
-    { label: 'CONTACT', path: '/contact' },
-  ];
+  const navLinks = siteData.nav;
 
   return (
     <>
@@ -68,7 +68,7 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Action Button matching Reference Image 1 & 2 */}
+          {/* Action Button */}
           <div className="header__action">
             <Link to="/contact" className="header__contact-btn">
               <span>GET IN TOUCH</span>
@@ -90,7 +90,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Drawer */}
       <div
         id="mobile-menu"
         className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`}

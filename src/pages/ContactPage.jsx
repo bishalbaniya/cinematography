@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { siteData } from '../data/siteData';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import './ContactPage.css';
 
 export default function ContactPage() {
