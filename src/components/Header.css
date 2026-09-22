@@ -44,39 +44,18 @@
   transform: translateY(0);
 }
 
-.header__logo-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 0 8px rgba(229, 142, 38, 0.4));
-  transition: transform var(--duration-fast) var(--ease-out);
+.header__logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(229, 142, 38, 0.25));
+  transition: transform var(--duration-fast) var(--ease-out),
+              filter var(--duration-fast) var(--ease-out);
 }
 
-.header__logo:hover .header__logo-icon {
-  transform: rotate(30deg) scale(1.08);
-}
-
-.header__logo-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.header__logo-name {
-  font-family: var(--font-cinematic);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--text-white);
-  line-height: 1;
-}
-
-.header__logo-tagline {
-  font-family: var(--font-sans);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--gold-vibrant);
-  margin-top: 0.15rem;
+.header__logo:hover .header__logo-img {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.5));
 }
 
 /* ─── Nav ──────────────────────────── */

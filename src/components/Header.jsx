@@ -41,20 +41,13 @@ export default function Header() {
         role="banner"
       >
         <div className="header__inner container">
-          {/* Logo with golden aperture/lens emblem */}
+          {/* Logo with official brand emblem */}
           <Link to="/" className="header__logo" aria-label="Gyan CineArt — Home">
-            <div className="header__logo-icon" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-                <circle cx="16" cy="16" r="14" stroke="#e58e26" strokeWidth="2" strokeDasharray="3 3" />
-                <circle cx="16" cy="16" r="9" stroke="#f59e0b" strokeWidth="1.8" />
-                <path d="M16 7V16L22.5 22.5" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="16" cy="16" r="3" fill="#f59e0b" />
-              </svg>
-            </div>
-            <div className="header__logo-text">
-              <span className="header__logo-name">{siteData.brand.name}</span>
-              <span className="header__logo-tagline">{siteData.brand.tagline}</span>
-            </div>
+            <img
+              src="/images/logo.png"
+              alt="Gyan CineArt — Film Production Services"
+              className="header__logo-img"
+            />
           </Link>
 
           {/* Desktop Multi-Page Nav */}

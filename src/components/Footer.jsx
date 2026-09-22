@@ -9,18 +9,11 @@ export default function Footer() {
         {/* Brand */}
         <div className="footer__brand">
           <Link to="/" className="footer__logo" aria-label="Gyan CineArt — Home">
-            <div className="footer__logo-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-                <circle cx="16" cy="16" r="14" stroke="#e58e26" strokeWidth="2" strokeDasharray="3 3" />
-                <circle cx="16" cy="16" r="9" stroke="#f59e0b" strokeWidth="1.8" />
-                <path d="M16 7V16L22.5 22.5" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="16" cy="16" r="3" fill="#f59e0b" />
-              </svg>
-            </div>
-            <div className="footer__logo-text">
-              <span className="footer__logo-name">{siteData.brand.name}</span>
-              <span className="footer__logo-tagline">{siteData.brand.tagline}</span>
-            </div>
+            <img
+              src="/images/logo.png"
+              alt="Gyan CineArt — Film Production Services"
+              className="footer__logo-img"
+            />
           </Link>
           <p className="footer__brand-desc">
             Bridging creativity and cinematic resources between Sydney and Kathmandu to craft powerful stories that resonate across global screens.
