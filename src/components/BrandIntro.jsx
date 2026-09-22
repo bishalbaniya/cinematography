@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
 import { siteData } from '../data/siteData';
 import './BrandIntro.css';
@@ -44,6 +45,14 @@ export default function BrandIntro() {
               <p className="brand-intro__value-desc">{value.description}</p>
             </div>
           ))}
+        </div>
+
+        {/* Link to dedicated About page */}
+        <div className="brand-intro__cta-wrap">
+          <Link to="/about" className="btn-gold-outline">
+            <span>READ FULL PHILOSOPHY &amp; TEAM STORY</span>
+            <span>→</span>
+          </Link>
         </div>
       </div>
     </section>

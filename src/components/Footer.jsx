@@ -30,10 +30,10 @@ export default function Footer() {
         {/* Navigation */}
         <nav className="footer__col" aria-label="Footer navigation">
           <span className="footer__col-heading">EXPLORE</span>
-          <a href="#services" className="footer__link">Film Production Services</a>
-          <a href="#work" className="footer__link">Featured Filmography</a>
-          <a href="#about" className="footer__link">Creative Philosophy</a>
-          <a href="#contact" className="footer__link">Contact &amp; Bookings</a>
+          <Link to="/services" className="footer__link">Film Production Services</Link>
+          <Link to="/work" className="footer__link">Featured Filmography</Link>
+          <Link to="/about" className="footer__link">Creative Philosophy</Link>
+          <Link to="/contact" className="footer__link">Contact &amp; Bookings</Link>
         </nav>
 
         {/* Social */}

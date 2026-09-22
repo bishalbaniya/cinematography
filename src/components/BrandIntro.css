@@ -136,6 +136,11 @@
   color: var(--text-secondary);
 }
 
+.brand-intro__cta-wrap {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
 /* ─── Responsive ───────────────────── */
 @media (max-width: 900px) {
   .brand-intro__values {

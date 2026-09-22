@@ -6,16 +6,17 @@
   position: relative;
   z-index: 2;
   overflow: hidden;
+  padding-top: 2rem;
 }
 
 .project-showcase__header {
   text-align: center;
-  max-width: 800px;
+  max-width: 760px;
   margin: 0 auto var(--space-xl);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .project-showcase__title {
@@ -23,15 +24,20 @@
 }
 
 .project-showcase__lead {
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
   font-weight: 400;
   line-height: 1.7;
   color: var(--text-secondary);
-  max-width: 650px;
+  max-width: 620px;
 }
 
 .project-showcase__list {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.project-showcase__cta-wrap {
+  text-align: center;
+  margin-top: 1rem;
 }

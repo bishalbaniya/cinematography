@@ -28,10 +28,10 @@ export default function Header() {
 
   const navLinks = [
     { label: 'HOME', path: '/' },
-    { label: 'SERVICES', path: '/#services' },
-    { label: 'PORTFOLIO', path: '/#work' },
-    { label: 'ABOUT', path: '/#about' },
-    { label: 'CONTACT', path: '/#contact' },
+    { label: 'SERVICES', path: '/services' },
+    { label: 'PORTFOLIO', path: '/work' },
+    { label: 'ABOUT', path: '/about' },
+    { label: 'CONTACT', path: '/contact' },
   ];
 
   return (
@@ -57,25 +57,25 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Desktop Nav */}
+          {/* Desktop Multi-Page Nav */}
           <nav className="header__nav" aria-label="Main navigation">
             {navLinks.map((item) => (
-              <a
+              <Link
                 key={item.label}
-                href={item.path}
-                className="header__nav-link"
+                to={item.path}
+                className={`header__nav-link ${location.pathname === item.path ? 'header__nav-link--active' : ''}`}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           {/* Action Button matching Reference Image 1 & 2 */}
           <div className="header__action">
-            <a href="#contact" className="header__contact-btn">
+            <Link to="/contact" className="header__contact-btn">
               <span>GET IN TOUCH</span>
               <span className="header__contact-arrow">→</span>
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -102,24 +102,24 @@ export default function Header() {
       >
         <nav className="mobile-menu__nav" aria-label="Mobile navigation">
           {navLinks.map((item, i) => (
-            <a
+            <Link
               key={item.label}
-              href={item.path}
-              className="mobile-menu__link"
+              to={item.path}
+              className={`mobile-menu__link ${location.pathname === item.path ? 'mobile-menu__link--active' : ''}`}
               style={{ transitionDelay: menuOpen ? `${0.1 + i * 0.08}s` : '0s' }}
               onClick={() => setMenuOpen(false)}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="btn-gold-primary mobile-menu__cta"
             onClick={() => setMenuOpen(false)}
           >
             <span>GET IN TOUCH</span>
             <span>→</span>
-          </a>
+          </Link>
         </nav>
       </div>
     </>

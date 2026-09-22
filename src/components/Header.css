@@ -119,11 +119,13 @@
   box-shadow: 0 0 8px var(--gold-vibrant);
 }
 
-.header__nav-link:hover {
+.header__nav-link:hover,
+.header__nav-link--active {
   color: var(--text-white);
 }
 
-.header__nav-link:hover::after {
+.header__nav-link:hover::after,
+.header__nav-link--active::after {
   transform: scaleX(1);
 }
 

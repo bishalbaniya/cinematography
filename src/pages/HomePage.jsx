@@ -5,7 +5,7 @@ import BrandIntro from '../components/BrandIntro';
 import StoriesBeyondBorders from '../components/StoriesBeyondBorders';
 import StatsSection from '../components/StatsSection';
 import CollaborationSection from '../components/CollaborationSection';
-import FinalCTA from '../components/FinalCTA';
+import HomeCTA from '../components/HomeCTA';
 
 export default function HomePage() {
   return (
@@ -13,7 +13,7 @@ export default function HomePage() {
       {/* 1. Cinematic Hero with floating particles & bold statement */}
       <Hero />
 
-      {/* 2. What We Do (Film Production Services) — Placed on top before Selected Projects */}
+      {/* 2. What We Do (Film Production Services) */}
       <ServicesSection />
 
       {/* 3. Selected Projects / Featured Filmography */}
@@ -31,8 +31,8 @@ export default function HomePage() {
       {/* 7. Australia & Nepal Global Collaboration Hubs */}
       <CollaborationSection />
 
-      {/* 8. "Let's Create Something Amazing" Contact Form & Info */}
-      <FinalCTA />
+      {/* 8. Sleek Home CTA leading to dedicated Contact Page */}
+      <HomeCTA />
     </main>
   );
 }

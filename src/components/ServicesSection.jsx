@@ -1,79 +1,84 @@
-import { siteData } from '../data/siteData';
+import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import './ServicesSection.css';
+
+// Concise, streamlined summaries without numbering or phase labels
+const servicesList = [
+  {
+    id: 'preproduction',
+    title: 'Pre-Production',
+    description: 'Script development, visual storyboarding, budgeting, casting, and cross-border location scouting across Australia and Nepal.',
+  },
+  {
+    id: 'production',
+    title: 'Production',
+    description: 'World-class on-set cinematography, ARRI/RED camera execution, lighting design, and creative direction in any environment.',
+  },
+  {
+    id: 'post-production',
+    title: 'Post-Production',
+    description: 'Precision editorial montage, DaVinci Resolve color grading, VFX compositing, and Dolby Atmos audio mastering.',
+  },
+  {
+    id: 'talent-crew',
+    title: 'Talent & Crew Support',
+    description: 'Connecting international productions with seasoned cinematographers, local fixers, and technical crews in Sydney and Kathmandu.',
+  },
+  {
+    id: 'marketing-distribution',
+    title: 'Marketing & Distribution',
+    description: 'Strategic festival submissions, trailer production, theatrical delivery, and international digital distribution.',
+  },
+];
 
 function ServiceCard({ service, index, isTopTier }) {
   const [ref, visible] = useInView();
 
   return (
-    <article
+    <Card
       ref={ref}
-      className={`service-card cinematic-card ${isTopTier ? 'service-card--featured' : ''} ${visible ? 'service-card--visible' : ''}`}
-      style={{ transitionDelay: `${0.1 + (index % 3) * 0.1}s` }}
+      className={`service-card ${isTopTier ? 'service-card--featured' : ''} ${visible ? 'service-card--visible' : ''}`}
+      style={{ transitionDelay: `${0.05 + (index % 3) * 0.08}s` }}
     >
-      <div className="service-card__header">
-        <div className="service-card__badge">
-          <span className="service-card__number">{service.number}</span>
-        </div>
-        <span className="service-card__phase">PHASE {service.number}</span>
-      </div>
-
-      <div className="service-card__content">
-        <h3 className="service-card__title">{service.title}</h3>
-        <p className="service-card__subtitle">{service.subtitle}</p>
+      <CardHeader className="p-0 space-y-2">
+        <CardTitle className="service-card__title">{service.title}</CardTitle>
         <div className="service-card__divider" />
-        <p className="service-card__desc">{service.description}</p>
-      </div>
-
-      {service.deliverables && (
-        <div className="service-card__tags">
-          {service.deliverables.map((tag) => (
-            <span key={tag} className="service-card__tag">
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* Subtle glowing corner accent */}
+        <CardDescription className="service-card__desc">{service.description}</CardDescription>
+      </CardHeader>
       <div className="service-card__corner-glow" />
-    </article>
+    </Card>
   );
 }
 
 export default function ServicesSection() {
-  const [quoteRef, quoteVisible] = useInView();
-
-  // Split into 2 featured core services (top row) and 3 specialized services (bottom row)
-  // This guarantees a perfectly balanced 2 + 3 grid with ZERO blank/empty cells!
-  const topTier = siteData.services.slice(0, 2);
-  const bottomTier = siteData.services.slice(2, 5);
+  const topTier = servicesList.slice(0, 2);
+  const bottomTier = servicesList.slice(2, 5);
 
   return (
-    <section className="services section" id="services" aria-label="Film Production Services">
+    <section className="services" id="services" aria-label="Film Production Services Overview">
       <div className="container">
-        {/* Section Header with high-impact popping text */}
+        {/* Section Header */}
         <div className="services__header">
-          <div className="label-badge">End-to-End Capabilities</div>
+          <Badge variant="default">Capabilities</Badge>
           <h2 className="cinema-heading services__title">
             WHAT WE DO<span className="accent-dot">.</span>
           </h2>
           <p className="services__lead">
-            Full-spectrum film production and creative execution. From the first spark of script development 
-            to global festival and theatrical distribution across Australia, Nepal, and international screens.
+            Full-spectrum film production capabilities across Australia, Nepal, and worldwide.
           </p>
         </div>
 
-        {/* 5-Service Balanced Editorial Grid — 2 Top Tier + 3 Bottom Tier: NO BLANK SLOTS */}
+        {/* 5-Service Grid: 2 Top + 3 Bottom (Clean list without 01/02 or Phase numbers) */}
         <div className="services__layout">
-          {/* Top Row: 2 Major Pillars (50% / 50%) */}
           <div className="services__row services__row--two">
             {topTier.map((service, i) => (
               <ServiceCard key={service.id} service={service} index={i} isTopTier={true} />
             ))}
           </div>
 
-          {/* Bottom Row: 3 Specialized Pillars (33.3% / 33.3% / 33.3%) */}
           <div className="services__row services__row--three">
             {bottomTier.map((service, i) => (
               <ServiceCard key={service.id} service={service} index={i + 2} isTopTier={false} />
@@ -81,22 +86,14 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        {/* Impact & Director Quote from gyancineart.com */}
-        <div
-          ref={quoteRef}
-          className={`services__quote-box cinematic-card ${quoteVisible ? 'services__quote-box--visible' : ''}`}
-        >
-          <div className="services__quote-icon" aria-hidden="true">“</div>
-          <blockquote className="services__quote-text">
-            {siteData.brand.directorQuote}
-          </blockquote>
-          <div className="services__quote-author">
-            <cite className="services__author-name">{siteData.brand.directorName}</cite>
-            <span className="services__author-title">{siteData.brand.directorTitle}</span>
-          </div>
-          <div className="services__impact-pill">
-            <span>{siteData.brand.impactStatement}</span>
-          </div>
+        {/* Link to dedicated detailed subpage using shadcn Button */}
+        <div className="services__cta-wrap">
+          <Button asChild variant="outline" size="lg">
+            <Link to="/services">
+              <span>EXPLORE DETAILED SERVICES PIPELINE</span>
+              <span>→</span>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
