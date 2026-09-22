@@ -61,7 +61,7 @@ jobs:
           ssh $ssh_opts "$DEPLOY_USER@$DEPLOY_HOST" "rm -rf '$stage' && mkdir -p '$stage'"
           scp $ssh_opts -r dist/. "$DEPLOY_USER@$DEPLOY_HOST:$stage/"
           ssh $ssh_opts "$DEPLOY_USER@$DEPLOY_HOST" \
-            "set -eu; cp -a '$stage'/. '$DEPLOY_PATH'/; test -s '$DEPLOY_PATH/index.html'; rm -rf '$stage'"
+            "set -eu; cp -r '$stage'/. '$DEPLOY_PATH'/; test -s '$DEPLOY_PATH/index.html'; rm -rf '$stage'"
 
       - name: Clean up SSH material
         if: always()
