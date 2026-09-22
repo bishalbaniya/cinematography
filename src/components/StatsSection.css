@@ -1,57 +1,145 @@
 /* ═══════════════════════════════════════
-   Stats Section
+   Stats Bar Section
+   Exact styling from Reference Images
    ═══════════════════════════════════════ */
 
-.stats {
-  background: var(--bg-primary);
-  border-top: 1px solid rgba(255,255,255,0.03);
-  border-bottom: 1px solid rgba(255,255,255,0.03);
+.stats-bar {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
 }
 
-.stats__grid {
+.stats-bar__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
-  text-align: center;
-}
-
-.stats__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: var(--space-lg);
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity var(--duration-slow) var(--ease-out),
-              transform var(--duration-slow) var(--ease-out);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out);
 }
 
-.stats__grid--visible .stats__item {
+.stats-bar--visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.stats__value {
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 300;
-  line-height: 1;
-  color: var(--gold);
-  letter-spacing: -0.02em;
+.stats-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--card-radius);
+  background: rgba(20, 22, 30, 0.5);
+  border: 1px solid rgba(229, 142, 38, 0.15);
+  transition: all var(--duration-fast) var(--ease-out);
 }
 
-.stats__label {
+.stats-bar__item:hover {
+  background: rgba(24, 27, 38, 0.8);
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(229, 142, 38, 0.15);
+}
+
+.stats-bar__icon {
+  color: var(--gold-vibrant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.stats-bar__item:hover .stats-bar__icon {
+  transform: scale(1.1);
+}
+
+.stats-bar__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stats-bar__value {
+  font-family: var(--font-cinematic);
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.stats-bar__label {
   font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
   text-transform: uppercase;
-  color: var(--text-secondary);
+}
+
+.stats-bar__item:hover .stats-bar__label {
+  color: var(--gold-light);
+}
+
+/* ─── Radiant Glowing Beam Line ─────── */
+.stats-bar__radiant-beam {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  position: relative;
+}
+
+.beam-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(229, 142, 38, 0.4) 50%, transparent 100%);
+  position: relative;
+}
+
+.beam-line::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.6) 0%, transparent 80%);
+  filter: blur(2px);
+}
+
+.beam-text {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  white-space: nowrap;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
 }
 
 /* ─── Responsive ───────────────────── */
+@media (max-width: 1024px) {
+  .stats-bar__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
-  .stats__grid {
+  .stats-bar__grid {
     grid-template-columns: 1fr;
-    gap: var(--space-lg);
+    gap: 1rem;
+  }
+  .beam-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
   }
 }

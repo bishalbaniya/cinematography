@@ -7,34 +7,40 @@ export default function BrandIntro() {
   const [valRef, valVisible] = useInView();
 
   return (
-    <section className="brand-intro section" aria-label="About Gyan CineArt">
+    <section className="brand-intro section" id="about" aria-label="About Gyan CineArt">
       <div className="container">
         <div ref={ref} className={`brand-intro__content ${visible ? 'brand-intro__content--visible' : ''}`}>
-          <span className="brand-intro__label label">About Gyan CineArt</span>
+          <div className="label-badge">Creative Vision</div>
 
-          <h2 className="brand-intro__statement">
-            {siteData.brand.heroTagline}
+          <h2 className="cinema-heading brand-intro__statement">
+            TURNING IDEAS INTO<br />
+            STORIES THAT INSPIRE<span className="accent-dot">.</span>
           </h2>
 
-          <div className="brand-intro__rule" />
+          <div className="brand-intro__divider" />
 
           <p className="brand-intro__desc">
-            Gyan CineArt is a film production and cinematography company 
-            based in Australia and Nepal, dedicated to visual storytelling 
-            that transcends boundaries. We bridge creativity and resources 
-            to create powerful stories for the world.
+            {siteData.brand.bio}
+          </p>
+
+          <p className="brand-intro__mission">
+            <span className="mission-highlight">Our Mission:</span> {siteData.brand.missionStatement}
           </p>
         </div>
 
-        {/* Values */}
+        {/* 3 Values with glowing amber cards */}
         <div ref={valRef} className={`brand-intro__values ${valVisible ? 'brand-intro__values--visible' : ''}`}>
           {siteData.values.map((value, i) => (
             <div
               key={value.title}
-              className="brand-intro__value"
+              className="brand-intro__value cinematic-card"
               style={{ transitionDelay: `${0.15 + i * 0.12}s` }}
             >
-              <h3 className="brand-intro__value-title">{value.title}</h3>
+              <div className="brand-intro__value-header">
+                <span className="brand-intro__value-num">0{i + 1}</span>
+                <h3 className="brand-intro__value-title">{value.title}</h3>
+              </div>
+              <span className="brand-intro__value-tagline">{value.tagline}</span>
               <p className="brand-intro__value-desc">{value.description}</p>
             </div>
           ))}

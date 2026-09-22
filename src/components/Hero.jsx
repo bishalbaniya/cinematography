@@ -7,13 +7,13 @@ export default function Hero() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoaded(true), 300);
+    const t = setTimeout(() => setLoaded(true), 150);
     return () => clearTimeout(t);
   }, []);
 
   return (
     <section className={`hero ${loaded ? 'hero--loaded' : ''}`} aria-label="Hero">
-      {/* Background image */}
+      {/* Background image with cinematic warm lighting */}
       <div className="hero__bg">
         <img
           src={siteData.hero.image}
@@ -24,41 +24,49 @@ export default function Hero() {
         <div className="hero__overlay" />
       </div>
 
-      {/* Content */}
+      {/* Hero Content */}
       <div className="hero__content container">
-        {/* Top tagline */}
+        {/* Top Tagline Badge */}
         <div className="hero__tagline">
-          <span className="hero__tagline-text">{siteData.brand.heroTagline}</span>
+          <div className="label-badge">
+            <span>{siteData.brand.heroTagline}</span>
+          </div>
         </div>
 
-        {/* Editorial statement — right-aligned */}
+        {/* Massive Bold Popping Statement */}
         <div className="hero__statement">
-          {siteData.brand.heroStatement.map((line, i) => (
-            <span
-              key={i}
-              className="hero__statement-line"
-              style={{ transitionDelay: `${0.6 + i * 0.15}s` }}
-            >
-              {line}
-            </span>
-          ))}
+          <h1 className="hero__statement-lines">
+            {siteData.brand.heroStatement.map((line, i) => (
+              <span
+                key={i}
+                className="hero__statement-line"
+                style={{ transitionDelay: `${0.3 + i * 0.15}s` }}
+              >
+                {line}
+              </span>
+            ))}
+          </h1>
         </div>
 
-        {/* Bottom bar */}
+        {/* Bottom Bar: Meta info & Action Buttons */}
         <div className="hero__bottom">
           <div className="hero__meta">
-            <span className="hero__meta-label label">{siteData.brand.heroSub}</span>
-            <span className="hero__meta-locations">Sydney · Kathmandu</span>
+            <span className="hero__meta-sub">{siteData.brand.heroSub}</span>
+            <div className="hero__meta-locations">
+              <span className="location-indicator" />
+              <span>Sydney (SYD) &amp; Kathmandu (KTM)</span>
+            </div>
           </div>
 
-          <div className="hero__cta-area">
-            <Link to="/work" className="hero__cta">
-              <span className="hero__cta-text">Explore Our Work</span>
-              <span className="hero__cta-arrow">→</span>
+          <div className="hero__actions">
+            <a href="#services" className="btn-gold-primary">
+              <span>WHAT WE DO</span>
+              <span>↓</span>
+            </a>
+            <Link to="/work" className="btn-gold-outline">
+              <span>EXPLORE WORK</span>
+              <span>→</span>
             </Link>
-            <div className="hero__scroll-hint">
-              <span className="hero__scroll-line" />
-            </div>
           </div>
         </div>
       </div>

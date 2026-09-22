@@ -24,17 +24,19 @@
 }
 
 .section-heading__label {
-  display: block;
+  display: inline-block;
   margin-bottom: var(--space-sm);
 }
 
 .section-heading__title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  color: var(--text-primary);
+  font-family: var(--font-cinematic);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
 }
 
 .section-heading__title span {
@@ -44,11 +46,11 @@
 .section-heading__desc {
   margin-top: var(--space-sm);
   font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 300;
+  font-size: 1.05rem;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--text-secondary);
-  max-width: 480px;
+  max-width: 600px;
 }
 
 .section-heading--right .section-heading__desc {

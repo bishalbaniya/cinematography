@@ -9,27 +9,36 @@ export default function Footer() {
         {/* Brand */}
         <div className="footer__brand">
           <Link to="/" className="footer__logo" aria-label="Gyan CineArt — Home">
-            <span className="footer__logo-name">{siteData.brand.name}</span>
-            <span className="footer__logo-tagline">{siteData.brand.tagline}</span>
+            <div className="footer__logo-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="14" stroke="#e58e26" strokeWidth="2" strokeDasharray="3 3" />
+                <circle cx="16" cy="16" r="9" stroke="#f59e0b" strokeWidth="1.8" />
+                <path d="M16 7V16L22.5 22.5" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="16" cy="16" r="3" fill="#f59e0b" />
+              </svg>
+            </div>
+            <div className="footer__logo-text">
+              <span className="footer__logo-name">{siteData.brand.name}</span>
+              <span className="footer__logo-tagline">{siteData.brand.tagline}</span>
+            </div>
           </Link>
           <p className="footer__brand-desc">
-            {siteData.contact.locations}
+            Bridging creativity and cinematic resources between Sydney and Kathmandu to craft powerful stories that resonate across global screens.
           </p>
         </div>
 
         {/* Navigation */}
-        <nav className="footer__nav" aria-label="Footer navigation">
-          <span className="footer__col-heading label">Navigation</span>
-          {siteData.nav.map((item) => (
-            <Link key={item.path} to={item.path} className="footer__link">
-              {item.label}
-            </Link>
-          ))}
+        <nav className="footer__col" aria-label="Footer navigation">
+          <span className="footer__col-heading">EXPLORE</span>
+          <a href="#services" className="footer__link">Film Production Services</a>
+          <a href="#work" className="footer__link">Featured Filmography</a>
+          <a href="#about" className="footer__link">Creative Philosophy</a>
+          <a href="#contact" className="footer__link">Contact &amp; Bookings</a>
         </nav>
 
         {/* Social */}
-        <div className="footer__social">
-          <span className="footer__col-heading label">Connect</span>
+        <div className="footer__col">
+          <span className="footer__col-heading">CONNECT</span>
           {siteData.social.map((s) => (
             <a
               key={s.name}
@@ -45,21 +54,22 @@ export default function Footer() {
         </div>
 
         {/* Contact */}
-        <div className="footer__contact">
-          <span className="footer__col-heading label">Contact</span>
-          <a href={`tel:${siteData.contact.phone}`} className="footer__link">
+        <div className="footer__col">
+          <span className="footer__col-heading">DIRECT CONTACT</span>
+          <a href={`tel:${siteData.contact.phone.replace(/\s+/g, '')}`} className="footer__link footer__link--highlight">
             {siteData.contact.phone}
           </a>
-          <a href={`mailto:${siteData.contact.email}`} className="footer__link">
+          <a href={`mailto:${siteData.contact.email}`} className="footer__link footer__link--highlight">
             {siteData.contact.email}
           </a>
+          <span className="footer__location-info">Sydney, Australia · Kathmandu, Nepal</span>
         </div>
       </div>
 
       {/* Bottom bar */}
       <div className="footer__bottom container">
         <span className="footer__copy">© {new Date().getFullYear()} Gyan CineArt. All rights reserved.</span>
-        <span className="footer__tagline">Stories Beyond Borders</span>
+        <span className="footer__tagline">STORIES BEYOND BORDERS</span>
       </div>
     </footer>
   );

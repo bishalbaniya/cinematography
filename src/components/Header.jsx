@@ -10,23 +10,29 @@ export default function Header() {
   const scrollY = useScrollPosition();
   const location = useLocation();
 
-  const scrolled = scrollY > 80;
+  const scrolled = scrollY > 50;
 
   useEffect(() => {
     const t = setTimeout(() => setLoaded(true), 100);
     return () => clearTimeout(t);
   }, []);
 
-  // Close menu on route change
   useEffect(() => {
     setMenuOpen(false);
   }, [location]);
 
-  // Lock body scroll when menu open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
+
+  const navLinks = [
+    { label: 'HOME', path: '/' },
+    { label: 'SERVICES', path: '/#services' },
+    { label: 'PORTFOLIO', path: '/#work' },
+    { label: 'ABOUT', path: '/#about' },
+    { label: 'CONTACT', path: '/#contact' },
+  ];
 
   return (
     <>
@@ -35,26 +41,44 @@ export default function Header() {
         role="banner"
       >
         <div className="header__inner container">
-          {/* Logo */}
+          {/* Logo with golden aperture/lens emblem */}
           <Link to="/" className="header__logo" aria-label="Gyan CineArt — Home">
-            <span className="header__logo-name">{siteData.brand.name}</span>
-            <span className="header__logo-tagline">{siteData.brand.tagline}</span>
+            <div className="header__logo-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="14" stroke="#e58e26" strokeWidth="2" strokeDasharray="3 3" />
+                <circle cx="16" cy="16" r="9" stroke="#f59e0b" strokeWidth="1.8" />
+                <path d="M16 7V16L22.5 22.5" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="16" cy="16" r="3" fill="#f59e0b" />
+              </svg>
+            </div>
+            <div className="header__logo-text">
+              <span className="header__logo-name">{siteData.brand.name}</span>
+              <span className="header__logo-tagline">{siteData.brand.tagline}</span>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
           <nav className="header__nav" aria-label="Main navigation">
-            {siteData.nav.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`header__nav-link ${location.pathname === item.path ? 'header__nav-link--active' : ''}`}
+            {navLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.path}
+                className="header__nav-link"
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </nav>
 
-          {/* Mobile menu toggle */}
+          {/* Action Button matching Reference Image 1 & 2 */}
+          <div className="header__action">
+            <a href="#contact" className="header__contact-btn">
+              <span>GET IN TOUCH</span>
+              <span className="header__contact-arrow">→</span>
+            </a>
+          </div>
+
+          {/* Mobile Menu Toggle */}
           <button
             className={`header__menu-btn ${menuOpen ? 'header__menu-btn--open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
@@ -68,7 +92,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu */}
       <div
         id="mobile-menu"
         className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`}
@@ -77,21 +101,26 @@ export default function Header() {
         aria-label="Navigation menu"
       >
         <nav className="mobile-menu__nav" aria-label="Mobile navigation">
-          {siteData.nav.map((item, i) => (
-            <Link
-              key={item.path}
-              to={item.path}
+          {navLinks.map((item, i) => (
+            <a
+              key={item.label}
+              href={item.path}
               className="mobile-menu__link"
               style={{ transitionDelay: menuOpen ? `${0.1 + i * 0.08}s` : '0s' }}
               onClick={() => setMenuOpen(false)}
             >
               {item.label}
-            </Link>
+            </a>
           ))}
+          <a
+            href="#contact"
+            className="btn-gold-primary mobile-menu__cta"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>GET IN TOUCH</span>
+            <span>→</span>
+          </a>
         </nav>
-        <div className="mobile-menu__footer">
-          <span className="label">{siteData.brand.tagline}</span>
-        </div>
       </div>
     </>
   );
