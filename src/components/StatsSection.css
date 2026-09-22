@@ -34,7 +34,11 @@
   border-radius: var(--card-radius);
   background: rgba(20, 22, 30, 0.5);
   border: 1px solid rgba(229, 142, 38, 0.15);
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: all 0.2s var(--ease-out);
+}
+
+.stats-bar--visible .stats-bar__item {
+  transition-delay: var(--enter-delay, 0s);
 }
 
 .stats-bar__icon {
@@ -43,7 +47,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform var(--duration-fast) var(--ease-out);
+  transition: transform 0.2s var(--ease-out);
 }
 
 .stats-bar__details {
@@ -69,25 +73,26 @@
   letter-spacing: 0.12em;
   color: var(--text-muted);
   text-transform: uppercase;
+  transition: color 0.2s var(--ease-out);
 }
 
 /* Desktop Only Hover Effects */
 @media (hover: hover) and (pointer: fine) {
   .stats-bar__item:hover {
-    transition-delay: 0.06s;
-    background: rgba(24, 27, 38, 0.8);
+    transition-delay: 0s;
+    background: rgba(24, 27, 38, 0.85);
     border-color: var(--border-gold);
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(229, 142, 38, 0.15);
   }
 
   .stats-bar__item:hover .stats-bar__icon {
-    transition-delay: 0.06s;
+    transition-delay: 0s;
     transform: scale(1.1);
   }
 
   .stats-bar__item:hover .stats-bar__label {
-    transition-delay: 0.06s;
+    transition-delay: 0s;
     color: var(--gold-light);
   }
 }
