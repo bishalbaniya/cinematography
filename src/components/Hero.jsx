@@ -59,11 +59,7 @@ export default function Hero() {
           </div>
 
           <div className="hero__actions">
-            <a href="#services" className="btn-gold-primary">
-              <span>WHAT WE DO</span>
-              <span>↓</span>
-            </a>
-            <Link to="/work" className="btn-gold-outline">
+            <Link to="/work" className="btn-gold-primary">
               <span>EXPLORE WORK</span>
               <span>→</span>
             </Link>

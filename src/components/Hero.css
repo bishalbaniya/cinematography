@@ -163,19 +163,27 @@
 /* ─── Responsive ───────────────────── */
 @media (max-width: 768px) {
   .hero {
-    min-height: 90vh;
+    min-height: auto;
+    padding-top: var(--header-height);
+  }
+  .hero__content {
+    padding-top: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+  .hero__statement {
+    margin-bottom: 1.25rem;
   }
   .hero__bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    padding-top: 1.25rem;
   }
   .hero__actions {
     width: 100%;
-    flex-direction: column;
   }
-  .hero__actions .btn-gold-primary,
-  .hero__actions .btn-gold-outline {
+  .hero__actions .btn-gold-primary {
     width: 100%;
+    justify-content: center;
   }
 }

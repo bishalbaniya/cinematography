@@ -18,11 +18,11 @@
 .project-showcase__header {
   text-align: center;
   max-width: 760px;
-  margin: 0 auto var(--space-xl);
+  margin: 0 auto 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1rem;
 }
 
 .project-showcase__title {
