@@ -34,10 +34,10 @@
 }
 
 .footer__logo-img {
-  height: 48px;
+  height: 62px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px rgba(229, 142, 38, 0.2));
+  filter: drop-shadow(0 0 12px rgba(229, 142, 38, 0.25));
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
@@ -80,6 +80,54 @@
 .footer__link:hover {
   color: var(--text-white);
   transform: translateX(3px);
+}
+
+/* ─── Social Links with Icons ──────── */
+.footer__social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.footer__social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(229, 142, 38, 0.22);
+  color: var(--gold-champagne);
+  transition: all var(--duration-fast) var(--ease-out);
+  flex-shrink: 0;
+}
+
+.footer__social-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.footer__social-link:hover {
+  color: var(--text-white);
+  transform: translateX(3px);
+}
+
+.footer__social-link:hover .footer__social-icon {
+  background: rgba(229, 142, 38, 0.15);
+  border-color: var(--gold-vibrant);
+  color: var(--gold-vibrant);
+  box-shadow: 0 0 12px rgba(229, 142, 38, 0.35);
 }
 
 .footer__link--highlight {

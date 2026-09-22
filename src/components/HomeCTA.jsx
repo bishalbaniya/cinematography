@@ -14,8 +14,7 @@ export default function HomeCTA() {
           <Badge variant="default">Collaborate With Us</Badge>
 
           <h2 className="cinema-heading home-cta__headline">
-            LET'S CREATE<br />
-            SOMETHING AMAZING<span className="accent-dot">.</span>
+            LET'S CREATE SOMETHING AMAZING<span className="accent-dot">.</span>
           </h2>
 
           <p className="home-cta__sub">

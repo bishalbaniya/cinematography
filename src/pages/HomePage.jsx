@@ -1,37 +1,33 @@
 import Hero from '../components/Hero';
+import StatsSection from '../components/StatsSection';
 import ServicesSection from '../components/ServicesSection';
 import ProjectShowcase from '../components/ProjectShowcase';
 import BrandIntro from '../components/BrandIntro';
-import StoriesBeyondBorders from '../components/StoriesBeyondBorders';
-import StatsSection from '../components/StatsSection';
 import CollaborationSection from '../components/CollaborationSection';
 import HomeCTA from '../components/HomeCTA';
 
 export default function HomePage() {
   return (
     <main>
-      {/* 1. Cinematic Hero with floating particles & bold statement */}
+      {/* 1. Cinematic Hero */}
       <Hero />
 
-      {/* 2. What We Do (Film Production Services) */}
-      <ServicesSection />
-
-      {/* 3. Selected Projects / Featured Filmography */}
-      <ProjectShowcase />
-
-      {/* 4. Brand & Creative Philosophy */}
-      <BrandIntro />
-
-      {/* 5. Stories Beyond Borders — Australia & Nepal */}
-      <StoriesBeyondBorders />
-
-      {/* 6. Proven Stats with Clapper, Camera, Trophy, Globe icons */}
+      {/* 2. Stats Bar (Moved before What We Do) */}
       <StatsSection />
 
-      {/* 7. Australia & Nepal Global Collaboration Hubs */}
+      {/* 3. What We Do (Film Production Services) */}
+      <ServicesSection />
+
+      {/* 4. Selected Projects / Featured Filmography */}
+      <ProjectShowcase />
+
+      {/* 5. Brand & Creative Philosophy */}
+      <BrandIntro />
+
+      {/* 6. Australia & Nepal Global Collaboration Hubs */}
       <CollaborationSection />
 
-      {/* 8. Sleek Home CTA leading to dedicated Contact Page */}
+      {/* 7. Sleek Home CTA leading to dedicated Contact Page */}
       <HomeCTA />
     </main>
   );

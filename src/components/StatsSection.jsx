@@ -76,13 +76,6 @@ export default function StatsSection() {
             </div>
           ))}
         </div>
-
-        {/* Golden Glowing Divider Line with "STORIES BEYOND BORDERS" from Reference Image */}
-        <div className="stats-bar__radiant-beam">
-          <div className="beam-line" />
-          <span className="beam-text">S T O R I E S &nbsp; B E Y O N D &nbsp; B O R D E R S</span>
-          <div className="beam-line" />
-        </div>
       </div>
     </section>
   );

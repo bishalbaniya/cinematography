@@ -45,7 +45,7 @@
 }
 
 .header__logo-img {
-  height: 44px;
+  height: 56px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 10px rgba(229, 142, 38, 0.25));
@@ -229,6 +229,9 @@
 
 /* ─── Responsive ───────────────────── */
 @media (max-width: 960px) {
+  .header__logo-img {
+    height: 46px;
+  }
   .header__nav,
   .header__action {
     display: none;

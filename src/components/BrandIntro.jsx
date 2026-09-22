@@ -17,16 +17,6 @@ export default function BrandIntro() {
             TURNING IDEAS INTO<br />
             STORIES THAT INSPIRE<span className="accent-dot">.</span>
           </h2>
-
-          <div className="brand-intro__divider" />
-
-          <p className="brand-intro__desc">
-            {siteData.brand.bio}
-          </p>
-
-          <p className="brand-intro__mission">
-            <span className="mission-highlight">Our Mission:</span> {siteData.brand.missionStatement}
-          </p>
         </div>
 
         {/* 3 Values with glowing amber cards */}
