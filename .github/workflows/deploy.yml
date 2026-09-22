@@ -24,17 +24,16 @@ jobs:
       - name: Check out triggering commit
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-          cache: npm
+          bun-version: latest
 
       - name: Install dependencies
-        run: npm ci
+        run: bun install
 
       - name: Build production bundle
-        run: npm run build
+        run: bun run build
 
       - name: Configure SSH
         env:
@@ -49,7 +48,7 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/deploy_key" "$HOME/.ssh/known_hosts"
 
-      - name: Deploy dist contents over SFTP
+      - name: Copy dist contents to Hestia
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
@@ -57,16 +56,12 @@ jobs:
           set -euo pipefail
           test -n "$DEPLOY_HOST"
           test -n "$DEPLOY_USER"
-          sftp_opts="-i $HOME/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
-          batch_file="$RUNNER_TEMP/cinematography-sftp.batch"
-          : > "$batch_file"
-          while IFS= read -r -d '' file; do
-            relative="${file#dist/}"
-            remote="$DEPLOY_PATH/$relative"
-            printf 'put "%s" "%s"\n' "$file" "$remote" >> "$batch_file"
-          done < <(find dist -type f -print0 | sort -z)
-          printf 'ls "%s/index.html"\n' "$DEPLOY_PATH" >> "$batch_file"
-          sftp $sftp_opts -b "$batch_file" "$DEPLOY_USER@$DEPLOY_HOST"
+          ssh_opts="-i $HOME/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          stage="/tmp/cinematography-$GITHUB_SHA"
+          ssh $ssh_opts "$DEPLOY_USER@$DEPLOY_HOST" "rm -rf '$stage' && mkdir -p '$stage'"
+          scp $ssh_opts -r dist/. "$DEPLOY_USER@$DEPLOY_HOST:$stage/"
+          ssh $ssh_opts "$DEPLOY_USER@$DEPLOY_HOST" \
+            "set -eu; cp -a '$stage'/. '$DEPLOY_PATH'/; test -s '$DEPLOY_PATH/index.html'; rm -rf '$stage'"
 
       - name: Clean up SSH material
         if: always()
