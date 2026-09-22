@@ -3,11 +3,12 @@ import { useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CinematicParticles from './components/CinematicParticles';
+import BackToTop from './components/BackToTop';
 import HomePage from './pages/HomePage';
 import ContactPage from './pages/ContactPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 
-function ScrollToTop() {
+function ScrollReset() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -18,7 +19,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
+      <ScrollReset />
       <CinematicParticles />
       <Header />
       <Routes>
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
       <Footer />
+      <BackToTop />
     </BrowserRouter>
   );
 }

@@ -22,7 +22,7 @@ export default function HomeCTA() {
           </p>
 
           <div className="home-cta__actions">
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="home-cta__btn">
               <Link to="/contact">
                 <span>GET IN TOUCH / START A PROJECT</span>
                 <span>→</span>

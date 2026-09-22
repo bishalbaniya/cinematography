@@ -191,8 +191,8 @@ export const siteData = {
 
   social: [
     { name: 'Instagram', url: 'https://instagram.com/gyancineart', icon: 'instagram' },
-    { name: 'YouTube', url: 'https://youtube.com', icon: 'youtube' },
-    { name: 'Vimeo', url: 'https://vimeo.com', icon: 'vimeo' },
+    { name: 'Facebook', url: 'https://facebook.com/gyancineart', icon: 'facebook' },
+    { name: 'X', url: 'https://x.com/gyancineart', icon: 'x' },
     { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin' },
   ],
 

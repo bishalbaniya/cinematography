@@ -42,7 +42,12 @@ export default function Header() {
       >
         <div className="header__inner container">
           {/* Logo with official brand emblem */}
-          <Link to="/" className="header__logo" aria-label="Gyan CineArt — Home">
+          <Link
+            to="/"
+            className="header__logo"
+            aria-label="Gyan CineArt — Home"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
             <img
               src="/images/logo.png"
               alt="Gyan CineArt — Film Production Services"

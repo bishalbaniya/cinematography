@@ -6,7 +6,13 @@
   position: relative;
   z-index: 2;
   overflow: hidden;
-  padding: 2.25rem 0; /* 2-3 line space */
+  padding: 3rem 0;
+}
+
+@media (max-width: 768px) {
+  .brand-intro {
+    padding: 2.25rem 0;
+  }
 }
 
 .brand-intro__content {

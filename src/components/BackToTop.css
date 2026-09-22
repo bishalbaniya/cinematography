@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════
+   Floating Back-to-Top Button
+   ═══════════════════════════════════════ */
+
+.scroll-to-top {
+  position: fixed;
+  bottom: 2.25rem;
+  right: 2.25rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(18, 20, 28, 0.88);
+  border: 1px solid rgba(229, 142, 38, 0.4);
+  color: var(--gold-champagne);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 95;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(229, 142, 38, 0.15);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              visibility var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.scroll-to-top--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-to-top__icon {
+  width: 22px;
+  height: 22px;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-to-top:hover {
+    border-color: var(--gold-vibrant);
+    color: var(--gold-vibrant);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 24px rgba(229, 142, 38, 0.4);
+  }
+
+  .scroll-to-top:hover .scroll-to-top__icon {
+    transform: translateY(-2px);
+  }
+}
+
+.scroll-to-top:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .scroll-to-top {
+    bottom: 1.5rem;
+    right: 1.25rem;
+    width: 42px;
+    height: 42px;
+  }
+  .scroll-to-top__icon {
+    width: 20px;
+    height: 20px;
+  }
+}
