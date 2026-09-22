@@ -4,6 +4,7 @@ import './PlaceholderPage.css';
 
 const pageTitles = {
   '/services': 'SERVICES',
+  '/portfolio': 'PORTFOLIO',
   '/work': 'PORTFOLIO',
   '/about': 'ABOUT',
 };

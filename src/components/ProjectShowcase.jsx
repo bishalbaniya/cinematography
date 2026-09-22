@@ -33,7 +33,7 @@ export default function ProjectShowcase() {
 
         {/* CTA to view full portfolio on dedicated page */}
         <div className="project-showcase__cta-wrap">
-          <Link to="/work" className="btn-gold-primary">
+          <Link to="/portfolio" className="btn-gold-primary">
             <span>VIEW ALL WORKS &amp; CASE STUDIES (25+)</span>
             <span>→</span>
           </Link>

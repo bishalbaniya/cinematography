@@ -21,7 +21,7 @@ export const siteData = {
   nav: [
     { label: 'HOME', path: '/' },
     { label: 'SERVICES', path: '/services' },
-    { label: 'PORTFOLIO', path: '/work' },
+    { label: 'PORTFOLIO', path: '/portfolio' },
     { label: 'ABOUT', path: '/about' },
     { label: 'CONTACT', path: '/contact' },
   ],
@@ -104,7 +104,7 @@ export const siteData = {
       image: '/images/prakash-real.jpg',
       imagePosition: 'top center',
       alt: 'Prakash (2021) — Associate Director Gyan Thapa on location in Jumla',
-      link: '/work',
+      link: '/portfolio',
       featured: true,
     },
     {
@@ -121,7 +121,7 @@ export const siteData = {
         'Deep emotional narrative bridging cutting-edge surgical science with human triumph.',
       image: '/images/heart-in-a-box-real.jpg',
       alt: 'Documentary Heart in a Box — St Vincent’s Hospital Sydney',
-      link: '/work',
+      link: '/portfolio',
       featured: true,
     },
     {
@@ -138,7 +138,7 @@ export const siteData = {
         'Pioneered real-time in-camera visual effects and immersive digital backdrops.',
       image: '/images/multimatte-real.jpg',
       alt: 'Creative Direction at Multimatte — Virtual Production Studio',
-      link: '/work',
+      link: '/portfolio',
       featured: true,
     },
     {
@@ -154,7 +154,7 @@ export const siteData = {
       impact: 'Atmospheric natural lighting and slow-cinema pacing.',
       image: '/images/hero.jpg',
       alt: 'Silence Between Us — Feature Film',
-      link: '/work',
+      link: '/portfolio',
       featured: false,
     },
   ],

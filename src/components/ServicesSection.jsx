@@ -26,15 +26,15 @@ const serviceIcons = {
   ),
   'post-production': (
     <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="3" width="20" height="13" rx="2" />
-      <path d="M12 16v4" />
-      <path d="M8 20h8" />
-      <polygon points="10 6.5 15 9.5 10 12.5" fill="currentColor" stroke="none" />
-      <line x1="5" y1="13.5" x2="19" y2="13.5" strokeWidth="1.2" />
-      <line x1="7" y1="12.5" x2="7" y2="14.5" strokeWidth="1.2" />
-      <line x1="11" y1="12.5" x2="11" y2="14.5" strokeWidth="1.2" />
-      <line x1="14" y1="12.5" x2="14" y2="14.5" strokeWidth="1.2" />
-      <line x1="17" y1="12.5" x2="17" y2="14.5" strokeWidth="1.2" />
+      <rect x="2.5" y="3" width="19" height="13.5" rx="2.5" />
+      <path d="M12 16.5v3" />
+      <path d="M8.5 19.5h7" />
+      <polygon points="10 5.5 15.5 8.5 10 11.5" fill="currentColor" stroke="none" />
+      <line x1="5.5" y1="13.2" x2="18.5" y2="13.2" strokeWidth="1.3" />
+      <line x1="7.5" y1="11.8" x2="7.5" y2="14.6" strokeWidth="1.3" />
+      <line x1="10.5" y1="11.8" x2="10.5" y2="14.6" strokeWidth="1.3" />
+      <line x1="13.5" y1="11.8" x2="13.5" y2="14.6" strokeWidth="1.3" />
+      <line x1="16.5" y1="11.8" x2="16.5" y2="14.6" strokeWidth="1.3" />
     </svg>
   ),
   'talent-crew': (
@@ -49,10 +49,13 @@ const serviceIcons = {
   ),
   'marketing-distribution': (
     <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 11v2a1 1 0 0 0 1 1h2l7 5V5L6 10H4a1 1 0 0 0-1 1z" />
-      <path d="M16 8.5c1.5 1 2.5 2.2 2.5 3.5s-1 2.5-2.5 3.5" />
-      <path d="M19 6c2.5 1.7 4 3.7 4 6s-1.5 4.3-4 6" />
-      <path d="M8 14.5v3.5a1.5 1.5 0 0 0 1.5 1.5h1" />
+      <rect x="2" y="8.5" width="2.5" height="5" rx="0.8" transform="rotate(-15 3.25 11)" />
+      <path d="m4.5 9.5 12.5-5.5a1 1 0 0 1 1.4.9v12.2a1 1 0 0 1-1.4.9L4.5 12.5z" />
+      <ellipse cx="18" cy="11" rx="1.6" ry="6.2" transform="rotate(-8 18 11)" />
+      <circle cx="18.5" cy="10.8" r="1.5" fill="currentColor" stroke="none" />
+      <path d="M6.5 13 5.5 17.5a1.2 1.2 0 0 0 1.2 1.5h1.2" />
+      <path d="M8 13.8l-.5 2" />
+      <path d="M6 19c-.8 0-1.4.5-1.4 1.2 0 .7.6 1.2 1.4 1.2.8 0 1.4-.5 1.4-1.2" />
     </svg>
   ),
 };
