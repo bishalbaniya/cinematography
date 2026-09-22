@@ -63,7 +63,7 @@
   /* Layout */
   --max-width:     1440px;
   --gutter:        clamp(1.5rem, 5vw, 6rem);
-  --header-height: 5.25rem;
+  --header-height: 6.125rem;
   --card-radius:   14px;
 }
 
@@ -258,6 +258,26 @@ ul, ol {
   border: none;
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(229, 142, 38, 0.35);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: rgba(20, 22, 30, 0.6);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
   cursor: pointer;
   transition: all var(--duration-fast) var(--ease-out);
 }

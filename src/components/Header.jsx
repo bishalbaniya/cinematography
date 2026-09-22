@@ -11,7 +11,7 @@ export default function Header() {
   const location = useLocation();
   const prevPathRef = useRef(location.pathname);
 
-  const scrolled = scrollY > 50;
+  const scrolled = scrollY > 20;
 
   useEffect(() => {
     const t = setTimeout(() => setLoaded(true), 100);
