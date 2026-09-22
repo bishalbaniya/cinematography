@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════
+   Brand Introduction
+   ═══════════════════════════════════════ */
+
+.brand-intro {
+  background: var(--bg-primary);
+}
+
+.brand-intro__content {
+  max-width: 800px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.brand-intro__content--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.brand-intro__label {
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+.brand-intro__statement {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.brand-intro__rule {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: var(--space-md) 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-slow) var(--ease-out) 0.3s;
+}
+
+.brand-intro__content--visible .brand-intro__rule {
+  transform: scaleX(1);
+}
+
+.brand-intro__desc {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 560px;
+}
+
+/* ─── Values ───────────────────────── */
+.brand-intro__values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.brand-intro__value {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.brand-intro__values--visible .brand-intro__value {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.brand-intro__value-title {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.brand-intro__value-desc {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ─── Responsive ───────────────────── */
+@media (max-width: 768px) {
+  .brand-intro__values {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}

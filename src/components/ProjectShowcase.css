@@ -1,0 +1,12 @@
+/* ═══════════════════════════════════════
+   Project Showcase Section
+   ═══════════════════════════════════════ */
+
+.project-showcase {
+  background: var(--bg-charcoal);
+}
+
+.project-showcase__list {
+  display: flex;
+  flex-direction: column;
+}
