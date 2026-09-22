@@ -33,7 +33,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Massive Bold Popping Statement */}
+        {/* Static Statement Heading */}
         <div className="hero__statement">
           <h1 className="hero__statement-lines">
             {siteData.brand.heroStatement.map((line, i) => (

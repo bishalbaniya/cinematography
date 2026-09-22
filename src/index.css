@@ -262,39 +262,51 @@ ul, ol {
   transition: all var(--duration-fast) var(--ease-out);
 }
 
-.btn-gold-primary:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
-  box-shadow: 0 8px 28px rgba(245, 158, 11, 0.55);
-  color: #000000;
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold-primary:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    box-shadow: 0 8px 28px rgba(245, 158, 11, 0.55);
+    color: #000000;
+  }
+
+  .btn-gold-outline:hover {
+    border-color: var(--gold-vibrant);
+    background: rgba(229, 142, 38, 0.15);
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(229, 142, 38, 0.25);
+    transform: translateY(-2px);
+  }
 }
 
-.btn-gold-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0.85rem 1.85rem;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  background: rgba(20, 22, 30, 0.6);
-  border: 1px solid var(--border-gold);
-  border-radius: 8px;
-  backdrop-filter: blur(8px);
-  cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-out);
-}
+/* ─── Touch Devices (Mobile & Tablet): Disable Sticky Hover Animations ─── */
+@media (hover: none), (pointer: coarse), (max-width: 1024px) {
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
 
-.btn-gold-outline:hover {
-  border-color: var(--gold-vibrant);
-  background: rgba(229, 142, 38, 0.15);
-  color: #ffffff;
-  box-shadow: 0 0 20px rgba(229, 142, 38, 0.25);
-  transform: translateY(-2px);
+  .btn-gold-primary:hover,
+  .btn-gold-outline:hover,
+  .service-card:hover,
+  .service-card:hover .service-card__icon,
+  .project-card:hover,
+  .project-card:hover .project-card__img,
+  .collab__location:hover,
+  .collab__image-wrap:hover .collab__img,
+  .stats-bar__item:hover,
+  .stats-bar__item:hover .stats-bar__icon,
+  .brand-intro__value:hover,
+  .cinematic-card:hover,
+  .header__contact-btn:hover,
+  .header__logo:hover .header__logo-img,
+  .footer__social-link:hover,
+  .footer__social-link:hover .footer__social-icon,
+  .contact-method:hover,
+  .contact-method:hover .contact-method__icon,
+  .scroll-to-top:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
 }
 
 /* ─── Section Spacing ──────────────────────────────── */

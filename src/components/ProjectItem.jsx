@@ -28,7 +28,6 @@ export default function ProjectItem({ project, reverse = false }) {
       {/* Meta & Narrative Content */}
       <div className="project-card__details">
         <div className="project-card__top">
-          <span className="project-card__number">{project.number}</span>
           <span className="project-card__category">{project.category}</span>
         </div>
 

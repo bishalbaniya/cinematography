@@ -130,8 +130,10 @@
   transition: transform 1.2s var(--ease-out);
 }
 
-.collab__image-wrap:hover .collab__img {
-  transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+  .collab__image-wrap:hover .collab__img {
+    transform: scale(1.04);
+  }
 }
 
 .collab__image-overlay {

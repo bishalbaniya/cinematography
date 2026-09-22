@@ -150,6 +150,11 @@
   .service-card:hover .service-card__corner-glow {
     opacity: 1;
   }
+
+  .service-card:hover .service-card__icon {
+    transform: translateY(-2px) scale(1.05);
+    color: var(--gold-light);
+  }
 }
 
 /* Service Card Icon */
@@ -160,11 +165,6 @@
   align-items: center;
   transition: transform var(--duration-fast) var(--ease-out),
               color var(--duration-fast) var(--ease-out);
-}
-
-.service-card:hover .service-card__icon {
-  transform: translateY(-2px) scale(1.05);
-  color: var(--gold-light);
 }
 
 /* CTA at bottom of section */

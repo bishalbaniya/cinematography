@@ -49,7 +49,7 @@ export default function StatsSection() {
             <div
               key={stat.id || stat.label}
               className="stats-bar__item"
-              style={{ transitionDelay: `${0.1 + i * 0.12}s` }}
+              style={{ transitionDelay: `${0.06 + i * 0.07}s` }}
             >
               <div className="stats-bar__icon" aria-hidden="true">
                 {statIcons[stat.id] || statIcons.experience}

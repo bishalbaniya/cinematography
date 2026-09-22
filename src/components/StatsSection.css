@@ -74,6 +74,7 @@
 /* Desktop Only Hover Effects */
 @media (hover: hover) and (pointer: fine) {
   .stats-bar__item:hover {
+    transition-delay: 0.06s;
     background: rgba(24, 27, 38, 0.8);
     border-color: var(--border-gold);
     transform: translateY(-2px);
@@ -81,10 +82,12 @@
   }
 
   .stats-bar__item:hover .stats-bar__icon {
+    transition-delay: 0.06s;
     transform: scale(1.1);
   }
 
   .stats-bar__item:hover .stats-bar__label {
+    transition-delay: 0.06s;
     color: var(--gold-light);
   }
 }

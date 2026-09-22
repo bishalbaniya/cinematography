@@ -7,15 +7,17 @@
   top: 0;
   left: 0;
   right: 0;
-  height: var(--header-height);
+  height: 92px;
   z-index: 100;
-  transition: background var(--duration-normal) var(--ease-out),
+  transition: height var(--duration-normal) var(--ease-out),
+              background var(--duration-normal) var(--ease-out),
               backdrop-filter var(--duration-normal) var(--ease-out),
               box-shadow var(--duration-normal) var(--ease-out);
 }
 
 .header--scrolled {
-  background: rgba(14, 16, 21, 0.92);
+  height: 72px;
+  background: rgba(14, 16, 21, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(229, 142, 38, 0.2);
@@ -45,12 +47,17 @@
 }
 
 .header__logo-img {
-  height: 66px;
+  height: 76px;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 10px rgba(229, 142, 38, 0.25));
-  transition: transform var(--duration-fast) var(--ease-out),
+  transition: height var(--duration-normal) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out),
               filter var(--duration-fast) var(--ease-out);
+}
+
+.header--scrolled .header__logo-img {
+  height: 58px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -140,20 +147,22 @@
   transition: all var(--duration-fast) var(--ease-out);
 }
 
-.header__contact-btn:hover {
-  border-color: var(--gold-vibrant);
-  background: var(--gold-vibrant);
-  color: #000000;
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
-  transform: translateY(-1px);
-}
-
 .header__contact-arrow {
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.header__contact-btn:hover .header__contact-arrow {
-  transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+  .header__contact-btn:hover {
+    border-color: var(--gold-vibrant);
+    background: var(--gold-vibrant);
+    color: #000000;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .header__contact-btn:hover .header__contact-arrow {
+    transform: translateX(3px);
+  }
 }
 
 /* ─── Mobile Menu Button ───────────── */
@@ -231,8 +240,17 @@
 
 /* ─── Responsive ───────────────────── */
 @media (max-width: 960px) {
+  .header {
+    height: 76px;
+  }
   .header__logo-img {
-    height: 50px;
+    height: 58px;
+  }
+  .header--scrolled {
+    height: 64px;
+  }
+  .header--scrolled .header__logo-img {
+    height: 48px;
   }
   .header__nav,
   .header__action {
