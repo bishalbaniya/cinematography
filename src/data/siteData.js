@@ -199,7 +199,7 @@ export const siteData = {
       "Have a project in mind? We'd love to hear about it. Let's create powerful stories together.",
     phone: '+61 492 368 193',
     phoneHours: 'Available Mon - Fri (9AM - 6PM AEST)',
-    email: 'info@gyancineart.com',
+    email: 'bishal000baniya@gmail.com',
     emailResponse: 'We aim to reply within 24 hours.',
     location: 'SYD and KTM',
     locationDetail: 'We work across Australia, Nepal, and worldwide.',

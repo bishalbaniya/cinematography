@@ -25,6 +25,20 @@ export default function ContactPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Prepare structured email subject & body
+    const emailSubject = encodeURIComponent(`[Website Inquiry] ${formData.subject}`);
+    const emailBody = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n` +
+      `Phone: ${formData.phone}\n` +
+      `Subject: ${formData.subject}\n\n` +
+      `Message:\n${formData.message}\n`
+    );
+
+    // Open user's email client addressed directly to the brand email
+    window.location.href = `mailto:${siteData.contact.email}?subject=${emailSubject}&body=${emailBody}`;
+
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
@@ -153,6 +167,7 @@ export default function ContactPage() {
                     type="tel"
                     name="phone"
                     placeholder="Phone Number"
+                    required
                     value={formData.phone}
                     onChange={handleChange}
                     className="form-input"
