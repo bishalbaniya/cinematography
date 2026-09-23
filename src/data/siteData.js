@@ -14,7 +14,7 @@ export const siteData = {
   },
 
   hero: {
-    image: '/images/hero.jpg',
+    image: '/images/hero.webp',
     alt: 'Film production behind the scenes — cinematic lighting on set',
   },
 
@@ -101,7 +101,7 @@ export const siteData = {
         'A critically acclaimed social drama following a young man from a remote Himalayan village who dreams of becoming a teacher, combating corruption and systemic barriers.',
       impact:
         'Official Selection across major international festivals. Celebrated for raw neorealist cinematography in harsh high-altitude terrain.',
-      image: '/images/prakash-real.jpg',
+      image: '/images/prakash-real.webp',
       imagePosition: 'top center',
       alt: 'Prakash (2021) — Associate Director Gyan Thapa on location in Jumla',
       link: '/portfolio',
@@ -119,7 +119,7 @@ export const siteData = {
         'Chronicles the groundbreaking journey of A/Prof. Kumud Dhital, pioneering Cardiothoracic and Transplant Surgeon at St Vincent’s Hospital Sydney, known for transformative heart transplantation from DCD donors.',
       impact:
         'Deep emotional narrative bridging cutting-edge surgical science with human triumph.',
-      image: '/images/heart-in-a-box-real.jpg',
+      image: '/images/heart-in-a-box-real.webp',
       alt: 'Documentary Heart in a Box — St Vincent’s Hospital Sydney',
       link: '/portfolio',
       featured: true,
@@ -136,7 +136,7 @@ export const siteData = {
         'Leading artistic vision, high-tech virtual productions, storytelling, and post-production for high-impact commercial brands and visual media.',
       impact:
         'Pioneered real-time in-camera visual effects and immersive digital backdrops.',
-      image: '/images/multimatte-real.jpg',
+      image: '/images/multimatte-real.webp',
       alt: 'Creative Direction at Multimatte — Virtual Production Studio',
       link: '/portfolio',
       featured: true,
@@ -152,7 +152,7 @@ export const siteData = {
       description:
         'An intimate exploration of unsaid emotional distance between generations across diaspora communities.',
       impact: 'Atmospheric natural lighting and slow-cinema pacing.',
-      image: '/images/hero.jpg',
+      image: '/images/hero.webp',
       alt: 'Silence Between Us — Feature Film',
       link: '/portfolio',
       featured: false,
@@ -189,7 +189,7 @@ export const siteData = {
       { city: 'Sydney', code: 'SYD', country: 'Australia', role: 'Commercial & Post Hub' },
       { city: 'Kathmandu', code: 'KTM', country: 'Nepal', role: 'Feature & Location Hub' },
     ],
-    image: '/images/project-01.jpg',
+    image: '/images/project-01.webp',
     imageAlt: 'International film production route between Sydney and Kathmandu',
   },
 

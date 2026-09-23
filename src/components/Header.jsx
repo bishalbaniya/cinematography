@@ -49,7 +49,7 @@ export default function Header() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Gyan CineArt — Film Production Services"
               className="header__logo-img"
             />

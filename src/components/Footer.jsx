@@ -39,7 +39,7 @@ export default function Footer() {
         <div className="footer__brand">
           <Link to="/" className="footer__logo" aria-label="Gyan CineArt — Home" onClick={handleLogoClick}>
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Gyan CineArt — Film Production Services"
               className="footer__logo-img"
             />
