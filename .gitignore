@@ -1,21 +1,10 @@
 # Dependencies
 node_modules
-
 # Production build
 dist
 dist-ssr
-
-# Environment variables & secrets
-.env
-.env.*
-!.env.example
-
 # Logs
 *.log
-
 # Editor & OS
 .vscode
 .DS_Store
-
-# Deployment
-.vercel
