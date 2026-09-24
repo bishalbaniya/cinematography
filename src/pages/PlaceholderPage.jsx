@@ -7,6 +7,7 @@ const pageTitles = {
   '/portfolio': 'PORTFOLIO',
   '/work': 'PORTFOLIO',
   '/about': 'ABOUT',
+  '/blog': 'BLOG',
 };
 
 export default function PlaceholderPage() {

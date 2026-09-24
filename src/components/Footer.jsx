@@ -52,9 +52,10 @@ export default function Footer() {
         {/* Navigation */}
         <nav className="footer__col" aria-label="Footer navigation">
           <span className="footer__col-heading">EXPLORE</span>
+          <Link to="/about" className="footer__link">About Gyan CineArt</Link>
           <Link to="/services" className="footer__link">Production Services</Link>
           <Link to="/portfolio" className="footer__link">Film Portfolio</Link>
-          <Link to="/about" className="footer__link">About Gyan CineArt</Link>
+          <Link to="/blog" className="footer__link">Blog</Link>
           <Link to="/contact" className="footer__link">Contact &amp; Bookings</Link>
         </nav>
 

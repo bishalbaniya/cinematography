@@ -1,8 +1,9 @@
 import Hero from '../components/Hero';
+import BrandIntro from '../components/BrandIntro';
 import StatsSection from '../components/StatsSection';
 import ServicesSection from '../components/ServicesSection';
 import ProjectShowcase from '../components/ProjectShowcase';
-import BrandIntro from '../components/BrandIntro';
+import BlogSection from '../components/BlogSection';
 import CollaborationSection from '../components/CollaborationSection';
 import HomeCTA from '../components/HomeCTA';
 
@@ -12,22 +13,25 @@ export default function HomePage() {
       {/* 1. Cinematic Hero */}
       <Hero />
 
-      {/* 2. Stats Bar (Moved before What We Do) */}
-      <StatsSection />
-
-      {/* 3. What We Do (Film Production Services) */}
-      <ServicesSection />
-
-      {/* 4. Selected Projects / Featured Filmography */}
-      <ProjectShowcase />
-
-      {/* 5. Brand & Creative Philosophy */}
+      {/* 2. Brand & Creative Philosophy (About Section - moved after Home) */}
       <BrandIntro />
 
-      {/* 6. Australia & Nepal Global Collaboration Hubs */}
+      {/* 3. Stats Bar */}
+      <StatsSection />
+
+      {/* 4. What We Do (Film Production Services) */}
+      <ServicesSection />
+
+      {/* 5. Selected Projects / Featured Filmography (Portfolio) */}
+      <ProjectShowcase />
+
+      {/* 6. Journal & Insights (Blog Section - after Portfolio) */}
+      <BlogSection />
+
+      {/* 7. Australia & Nepal Global Collaboration Hubs */}
       <CollaborationSection />
 
-      {/* 7. Sleek Home CTA leading to dedicated Contact Page */}
+      {/* 8. Sleek Home CTA leading to dedicated Contact Page */}
       <HomeCTA />
     </main>
   );

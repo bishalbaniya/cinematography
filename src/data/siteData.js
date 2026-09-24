@@ -20,9 +20,10 @@ export const siteData = {
 
   nav: [
     { label: 'HOME', path: '/' },
+    { label: 'ABOUT', path: '/about' },
     { label: 'SERVICES', path: '/services' },
     { label: 'PORTFOLIO', path: '/portfolio' },
-    { label: 'ABOUT', path: '/about' },
+    { label: 'BLOG', path: '/blog' },
     { label: 'CONTACT', path: '/contact' },
   ],
 
@@ -180,6 +181,42 @@ export const siteData = {
     },
   ],
 
+  blog: [
+    {
+      id: 'cinematography-jumla',
+      title: 'Cinematography in Harsh Terrain: Filming Prakash in Jumla',
+      category: 'Behind The Lens',
+      date: 'Aug 2026',
+      readTime: '5 min read',
+      excerpt:
+        'Navigating sub-zero temperatures and high-altitude logistics to capture neorealist Himalayan imagery using compact cinema rigs.',
+      image: '/images/prakash-real.webp',
+      link: '/blog',
+    },
+    {
+      id: 'virtual-production-future',
+      title: 'The Rise of Virtual Production: In-Camera VFX Workflows',
+      category: 'Tech & Craft',
+      date: 'Jul 2026',
+      readTime: '6 min read',
+      excerpt:
+        'How real-time LED volumes and Unreal Engine are transforming commercial storytelling at Multimatte Sydney.',
+      image: '/images/multimatte-real.webp',
+      link: '/blog',
+    },
+    {
+      id: 'medical-documentary-ethics',
+      title: 'Directing Heart in a Box: Emotion in Clinical Spaces',
+      category: 'Directing Craft',
+      date: 'Jun 2026',
+      readTime: '4 min read',
+      excerpt:
+        'Balancing medical precision with profound human drama while documenting pioneering heart transplantation surgeries.',
+      image: '/images/heart-in-a-box-real.webp',
+      link: '/blog',
+    },
+  ],
+
   collaboration: {
     headline: ['AUSTRALIA', '& NEPAL.'],
     subheadline: 'Bridging Creativity Across Borders',
@@ -199,7 +236,7 @@ export const siteData = {
       "Have a project in mind? We'd love to hear about it. Let's create powerful stories together.",
     phone: '+61 492 368 193',
     phoneHours: 'Available Mon - Fri (9AM - 6PM AEST)',
-    email: 'bishal000baniya@gmail.com',
+    email: 'info@gyancineart.com',
     emailResponse: 'We aim to reply within 24 hours.',
     location: 'SYD and KTM',
     locationDetail: 'We work across Australia, Nepal, and worldwide.',

@@ -24,10 +24,11 @@ export default function App() {
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<PlaceholderPage />} />
         <Route path="/services" element={<PlaceholderPage />} />
         <Route path="/portfolio" element={<PlaceholderPage />} />
         <Route path="/work" element={<Navigate to="/portfolio" replace />} />
-        <Route path="/about" element={<PlaceholderPage />} />
+        <Route path="/blog" element={<PlaceholderPage />} />
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
       <Footer />
