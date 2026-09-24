@@ -3,7 +3,6 @@ import BrandIntro from '../components/BrandIntro';
 import StatsSection from '../components/StatsSection';
 import ServicesSection from '../components/ServicesSection';
 import ProjectShowcase from '../components/ProjectShowcase';
-import BlogSection from '../components/BlogSection';
 import CollaborationSection from '../components/CollaborationSection';
 import HomeCTA from '../components/HomeCTA';
 
@@ -25,13 +24,10 @@ export default function HomePage() {
       {/* 5. Selected Projects / Featured Filmography (Portfolio) */}
       <ProjectShowcase />
 
-      {/* 6. Journal & Insights (Blog Section - after Portfolio) */}
-      <BlogSection />
-
-      {/* 7. Australia & Nepal Global Collaboration Hubs */}
+      {/* 6. Australia & Nepal Global Collaboration Hubs */}
       <CollaborationSection />
 
-      {/* 8. Sleek Home CTA leading to dedicated Contact Page */}
+      {/* 7. Sleek Home CTA leading to dedicated Contact Page */}
       <HomeCTA />
     </main>
   );
