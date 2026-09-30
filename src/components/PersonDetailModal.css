@@ -1,0 +1,401 @@
+/* ═══════════════════════════════════════
+   Person Detail Modal Styling
+   Ultra-sleek cinematic glassmorphism modal
+   ═══════════════════════════════════════ */
+
+.person-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(5, 6, 10, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow-y: auto;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.person-modal__card {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #0d0f14;
+  background: linear-gradient(175deg, #131720 0%, #0d0f14 100%);
+  border: 1px solid rgba(229, 142, 38, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(229, 142, 38, 0.15);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: modalScaleUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.person-modal__close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(20, 24, 34, 0.75);
+  border: 1px solid rgba(229, 142, 38, 0.3);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+
+.person-modal__close-btn:hover {
+  background: var(--gold-vibrant);
+  color: #000;
+  transform: rotate(90deg) scale(1.05);
+  border-color: var(--gold-vibrant);
+  box-shadow: 0 0 16px rgba(229, 142, 38, 0.5);
+}
+
+/* ─── Header ───────────────────────── */
+.person-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.25rem 2.5rem 1.75rem;
+  border-bottom: 1px solid rgba(229, 142, 38, 0.15);
+  background: rgba(20, 24, 34, 0.45);
+}
+
+.person-modal__avatar-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--border-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.person-modal__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-modal__avatar-glow {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 12px rgba(229, 142, 38, 0.3);
+  pointer-events: none;
+}
+
+.person-modal__header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.person-modal__name {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--text-white);
+  letter-spacing: 0.04em;
+}
+
+.person-modal__role {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gold-vibrant);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.person-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+.person-modal__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.person-modal__tag svg {
+  color: var(--gold-vibrant);
+}
+
+/* ─── Scrollable Body ──────────────── */
+.person-modal__body {
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.person-modal__body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.person-modal__body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.person-modal__body::-webkit-scrollbar-thumb {
+  background: rgba(229, 142, 38, 0.3);
+  border-radius: 3px;
+}
+
+.person-modal__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.person-modal__section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.person-modal__title-bullet {
+  color: var(--gold-vibrant);
+  font-size: 0.85rem;
+}
+
+.person-modal__bio-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Philosophy */
+.person-modal__philosophy {
+  position: relative;
+  padding: 1.4rem 1.75rem 1.4rem 2rem;
+  background: rgba(229, 142, 38, 0.06);
+  border-left: 3px solid var(--gold-vibrant);
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.person-modal__quote-icon {
+  position: absolute;
+  top: 0.4rem;
+  right: 1rem;
+  font-family: var(--font-cinematic);
+  font-size: 3rem;
+  color: rgba(229, 142, 38, 0.12);
+  line-height: 1;
+}
+
+.person-modal__quote-text {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--gold-champagne);
+}
+
+.person-modal__quote-cite {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-vibrant);
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+/* Works Grid */
+.person-modal__works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.person-modal__work-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.25rem;
+  background: rgba(18, 21, 28, 0.7);
+  border: 1px solid rgba(229, 142, 38, 0.15);
+  border-radius: 8px;
+  transition: border-color 0.2s var(--ease-out);
+}
+
+.person-modal__work-item:hover {
+  border-color: rgba(229, 142, 38, 0.4);
+}
+
+.person-modal__work-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.person-modal__work-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.person-modal__work-type {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-vibrant);
+}
+
+.person-modal__work-role {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Two Columns for Disciplines & Gear */
+.person-modal__grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.person-modal__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.person-modal__pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  background: rgba(229, 142, 38, 0.08);
+  border: 1px solid rgba(229, 142, 38, 0.22);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+}
+
+.person-modal__pill--gear {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Awards */
+.person-modal__awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.person-modal__award-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--gold-champagne);
+  padding: 0.7rem 1rem;
+  background: rgba(20, 24, 34, 0.5);
+  border: 1px solid rgba(229, 142, 38, 0.15);
+  border-radius: 8px;
+}
+
+.person-modal__award-icon {
+  font-size: 1.1rem;
+}
+
+/* ─── Footer ───────────────────────── */
+.person-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 2.5rem;
+  border-top: 1px solid rgba(229, 142, 38, 0.15);
+  background: rgba(14, 17, 24, 0.7);
+}
+
+/* ─── Responsive ───────────────────── */
+@media (max-width: 768px) {
+  .person-modal__backdrop {
+    padding: 0.75rem;
+  }
+  .person-modal__header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem 1.25rem;
+    gap: 1.25rem;
+  }
+  .person-modal__avatar-wrap {
+    width: 90px;
+    height: 90px;
+  }
+  .person-modal__body {
+    padding: 1.5rem 1.25rem;
+    gap: 1.5rem;
+  }
+  .person-modal__works-grid,
+  .person-modal__grid-two {
+    grid-template-columns: 1fr;
+  }
+  .person-modal__footer {
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+  }
+  .person-modal__footer .btn-gold-primary,
+  .person-modal__footer .btn-gold-outline {
+    width: 100%;
+    justify-content: center;
+  }
+}

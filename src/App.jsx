@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import CinematicParticles from './components/CinematicParticles';
 import BackToTop from './components/BackToTop';
 import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 
@@ -24,7 +25,7 @@ export default function App() {
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<PlaceholderPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/services" element={<PlaceholderPage />} />
         <Route path="/portfolio" element={<PlaceholderPage />} />
         <Route path="/work" element={<Navigate to="/portfolio" replace />} />

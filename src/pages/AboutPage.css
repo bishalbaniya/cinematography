@@ -1,0 +1,266 @@
+/* ═══════════════════════════════════════
+   About Page Styling
+   ═══════════════════════════════════════ */
+
+.about-page {
+  padding-top: calc(var(--header-height) + 1.5rem);
+  padding-bottom: 5rem;
+}
+
+.about-hero {
+  padding: 3rem 0 2rem;
+}
+
+.about-hero__content {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out);
+}
+
+.about-hero__content--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-hero__title {
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 1;
+  color: var(--text-white);
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.about-hero__lead {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.about-hero__quote {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 1.25rem 1.75rem;
+  background: rgba(229, 142, 38, 0.06);
+  border: 1px solid rgba(229, 142, 38, 0.22);
+  border-radius: 10px;
+  text-align: left;
+  margin-top: 1rem;
+}
+
+.about-hero__quote-bar {
+  width: 3px;
+  background: var(--gold-vibrant);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.about-hero__quote-text {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--gold-champagne);
+}
+
+/* ─── Section Header Common ────────── */
+.about-section__header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about-section__title {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1;
+  color: var(--text-white);
+  letter-spacing: 0.04em;
+}
+
+.about-section__lead {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ─── Philosophy Values ────────────── */
+.about-values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out);
+}
+
+.about-values__grid--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-val-card {
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.about-val-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-vibrant);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(229, 142, 38, 0.2);
+}
+
+.about-val-num {
+  font-family: var(--font-cinematic);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold-vibrant);
+}
+
+.about-val-title {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-white);
+}
+
+.about-val-tagline {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-vibrant);
+}
+
+.about-val-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ─── 5-Step Approach ──────────────── */
+.about-approach__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--duration-normal) var(--ease-out),
+              transform var(--duration-normal) var(--ease-out);
+}
+
+.about-approach__list--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-step-card {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.75rem 2.25rem;
+  border-radius: var(--card-radius);
+  transition: all 0.2s var(--ease-out);
+}
+
+.about-step-card:hover {
+  border-color: rgba(229, 142, 38, 0.45);
+  background: rgba(22, 26, 36, 0.85);
+  transform: translateX(6px);
+}
+
+.about-step-num {
+  font-family: var(--font-cinematic);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold-vibrant);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 50px;
+}
+
+.about-step-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.about-step-title {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-white);
+}
+
+.about-step-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ─── CTA Box ──────────────────────── */
+.about-cta__card {
+  text-align: center;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.about-cta__title {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1;
+  color: var(--text-white);
+}
+
+.about-cta__desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+}
+
+.about-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+/* ─── Responsive ───────────────────── */
+@media (max-width: 900px) {
+  .about-values__grid {
+    grid-template-columns: 1fr;
+  }
+  .about-step-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+}

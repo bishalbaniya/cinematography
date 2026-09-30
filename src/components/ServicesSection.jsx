@@ -3,7 +3,6 @@ import { useInView } from '../hooks/useAnimations';
 import { siteData } from '../data/siteData';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import './ServicesSection.css';
 
 const serviceIcons = {
@@ -91,7 +90,7 @@ export default function ServicesSection() {
       <div className="container">
         {/* Section Header */}
         <div className="services__header">
-          <Badge variant="default">Capabilities</Badge>
+          <div className="label-badge">Capabilities</div>
           <h2 className="cinema-heading services__title">
             WHAT WE DO<span className="accent-dot">.</span>
           </h2>
