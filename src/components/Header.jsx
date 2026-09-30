@@ -98,6 +98,16 @@ export default function Header() {
         aria-modal="true"
         aria-label="Navigation menu"
       >
+        <button
+          type="button"
+          className="mobile-menu__close-btn"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Close menu"
+        >
+          <span>✕</span>
+          <span>CLOSE</span>
+        </button>
+
         <nav className="mobile-menu__nav" aria-label="Mobile navigation">
           {navLinks.map((item, i) => (
             <Link

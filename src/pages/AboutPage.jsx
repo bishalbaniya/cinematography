@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
 import { siteData } from '../data/siteData';
 import PeopleSection from '../components/PeopleSection';
@@ -68,31 +67,6 @@ export default function AboutPage() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Bottom Call to Action */}
-      <section className="about-cta section">
-        <div className="container">
-          <div className="about-cta__card cinematic-card">
-            <div className="label-badge">Get In Touch</div>
-            <h2 className="cinema-heading about-cta__title">
-              LET'S CREATE SOMETHING TOGETHER<span className="accent-dot">.</span>
-            </h2>
-            <p className="about-cta__desc">
-              Have a feature film, commercial, or documentary project? Our team is ready to collaborate.
-            </p>
-            <div className="about-cta__actions">
-              <Link to="/contact" className="btn-gold-primary">
-                <span>START A PROJECT INQUIRY</span>
-                <span>→</span>
-              </Link>
-              <Link to="/portfolio" className="btn-gold-outline">
-                <span>EXPLORE OUR WORK</span>
-                <span>→</span>
-              </Link>
-            </div>
           </div>
         </div>
       </section>

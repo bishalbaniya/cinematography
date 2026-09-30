@@ -211,22 +211,24 @@ export default function PersonProfilePage() {
               <div className="person-profile__card-header">
                 <div className="person-profile__icon-badge">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                    <path d="M2 12h20"></path>
                   </svg>
                 </div>
-                <h2 className="person-profile__card-title">STORYTELLING THEMES</h2>
+                <div>
+                  <span className="person-profile__section-eyebrow">CORE NARRATIVE FOCUS</span>
+                  <h2 className="person-profile__card-title">STORYTELLING THEMES</h2>
+                </div>
               </div>
-              <ul className="person-profile__themes-list">
+              <div className="person-profile__themes-cloud">
                 {person.storytellingThemes.map((theme) => (
-                  <li key={theme} className="person-profile__theme-item">
-                    <span className="person-profile__theme-dot" />
+                  <div key={theme} className="person-profile__theme-chip">
+                    <span className="person-profile__theme-icon">✧</span>
                     <span>{theme}</span>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           )}
 
@@ -236,20 +238,23 @@ export default function PersonProfilePage() {
               <div className="person-profile__card-header">
                 <div className="person-profile__icon-badge">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
+                    <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                    <polyline points="17 2 12 7 7 2"></polyline>
                   </svg>
                 </div>
-                <h2 className="person-profile__card-title">SKILLS &amp; EXPERTISE</h2>
+                <div>
+                  <span className="person-profile__section-eyebrow">DISCIPLINES &amp; PRODUCTION CRAFT</span>
+                  <h2 className="person-profile__card-title">SKILLS &amp; EXPERTISE</h2>
+                </div>
               </div>
-              <ul className="person-profile__skills-list">
+              <div className="person-profile__craft-grid">
                 {person.skillsExpertise.map((skill) => (
-                  <li key={skill} className="person-profile__skill-item">
-                    <span className="person-profile__skill-icon">✔</span>
-                    <span>{skill}</span>
-                  </li>
+                  <div key={skill} className="person-profile__craft-item">
+                    <span className="person-profile__craft-marker">✦</span>
+                    <span className="person-profile__craft-name">{skill}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           )}
         </div>

@@ -67,6 +67,12 @@
   --card-radius:   14px;
 }
 
+@media (max-width: 480px) {
+  :root {
+    --gutter: 1.15rem;
+  }
+}
+
 /* ─── Reset ────────────────────────────────────────── */
 *, *::before, *::after {
   margin: 0;

@@ -8,7 +8,7 @@
   left: 0;
   right: 0;
   height: 98px;
-  z-index: 100;
+  z-index: 120;
   background: transparent;
   transition: height var(--duration-normal) var(--ease-out),
               background var(--duration-normal) var(--ease-out),
@@ -199,16 +199,45 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(14, 16, 21, 0.98);
-  backdrop-filter: blur(24px);
-  z-index: 105;
-  padding: calc(var(--header-height) + 2rem) var(--gutter) 3rem;
+  background: rgba(10, 12, 17, 0.98);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  z-index: 110;
+  padding: 5rem var(--gutter) 3rem;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.mobile-menu__close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: rgba(229, 142, 38, 0.12);
+  border: 1px solid rgba(229, 142, 38, 0.35);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.mobile-menu__close-btn:hover {
+  background: var(--gold-vibrant);
+  color: #000;
+  border-color: var(--gold-vibrant);
+  box-shadow: 0 0 16px rgba(229, 142, 38, 0.4);
 }
 
 .mobile-menu--open {

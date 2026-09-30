@@ -374,38 +374,88 @@
   gap: 2rem;
 }
 
-.person-profile__themes-list,
-.person-profile__skills-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/* ─── Storytelling Themes Cloud ────────── */
+.person-profile__themes-cloud {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 0.75rem;
+  margin-top: 0.5rem;
 }
 
-.person-profile__theme-item,
-.person-profile__skill-item {
+.person-profile__theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.15rem;
+  background: rgba(229, 142, 38, 0.06);
+  border: 1px solid rgba(229, 142, 38, 0.24);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.person-profile__theme-chip:hover {
+  border-color: var(--gold-vibrant);
+  background: rgba(229, 142, 38, 0.14);
+  color: var(--gold-champagne);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(229, 142, 38, 0.16);
+}
+
+.person-profile__theme-icon {
+  color: var(--gold-vibrant);
+  font-size: 0.8rem;
+}
+
+/* ─── Skills & Craft Grid ─────────────── */
+.person-profile__craft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.person-profile__craft-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
+  padding: 0.85rem 1.15rem;
+  background: rgba(18, 21, 30, 0.75);
+  border: 1px solid rgba(229, 142, 38, 0.2);
+  border-radius: 10px;
+  transition: all var(--duration-fast) var(--ease-out);
 }
 
-.person-profile__theme-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold-vibrant);
-  box-shadow: 0 0 8px var(--gold-vibrant);
-  flex-shrink: 0;
+.person-profile__craft-item:hover {
+  border-color: rgba(229, 142, 38, 0.5);
+  background: rgba(24, 28, 40, 0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 16px rgba(229, 142, 38, 0.14);
 }
 
-.person-profile__skill-icon {
+.person-profile__craft-marker {
   color: var(--gold-vibrant);
   font-size: 0.85rem;
   flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.person-profile__craft-item:hover .person-profile__craft-marker {
+  transform: scale(1.2);
+}
+
+.person-profile__craft-name {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-white);
+  letter-spacing: 0.02em;
 }
 
 /* ─── Contact Bar ──────────────────── */
@@ -491,11 +541,60 @@
     align-items: flex-start;
   }
   .person-profile__top-bar-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .person-profile__back-link {
+    font-size: 0.72rem;
+  }
+  .person-profile__close-action {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.7rem;
   }
   .person-profile__breadcrumbs {
     display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .person-profile-page {
+    padding-bottom: 4rem;
+  }
+  .person-profile__container {
+    gap: 2rem;
+  }
+  .person-profile__top-bar {
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+  }
+  .person-profile__hero {
+    padding-bottom: 2rem;
+  }
+  .person-profile__name {
+    font-size: clamp(2.3rem, 9vw, 3.2rem);
+  }
+  .person-profile__card {
+    padding: 1.75rem 1.25rem;
+    gap: 1.15rem;
+  }
+  .person-profile__portrait-wrap {
+    max-width: 100%;
+  }
+  .person-profile__portrait-card {
+    min-height: 380px;
+    max-height: 480px;
+  }
+}
+
+@media (max-width: 480px) {
+  .person-profile__contact-bar {
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+  }
+  .person-profile__contact-item {
+    font-size: 0.82rem;
+    word-break: break-all;
   }
 }
