@@ -4,7 +4,6 @@ import BrandIntro from '../components/BrandIntro';
 import ServicesSection from '../components/ServicesSection';
 import ProjectShowcase from '../components/ProjectShowcase';
 import CollaborationSection from '../components/CollaborationSection';
-import PeopleSection from '../components/PeopleSection';
 import HomeCTA from '../components/HomeCTA';
 
 export default function HomePage() {
@@ -28,10 +27,7 @@ export default function HomePage() {
       {/* 6. Australia & Nepal Global Collaboration Hubs */}
       <CollaborationSection />
 
-      {/* 7. Creative Team / People (Listed with modal detail views) */}
-      <PeopleSection />
-
-      {/* 8. Sleek Home CTA leading to dedicated Contact Page */}
+      {/* 7. Sleek Home CTA leading to dedicated Contact Page */}
       <HomeCTA />
     </main>
   );

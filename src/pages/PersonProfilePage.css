@@ -1,0 +1,490 @@
+/* ═══════════════════════════════════════
+   Person Full Profile Page
+   Dedicated full-page layout (matches Home/About)
+   Has Header at top, but NO Footer at bottom
+   ═══════════════════════════════════════ */
+
+.person-profile-page {
+  min-height: 100vh;
+  background: #08090d;
+  background: radial-gradient(circle at 50% 0%, rgba(229, 142, 38, 0.08) 0%, #07080b 55%);
+  padding-top: 0;
+  padding-bottom: 5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ─── Top Navigation Bar (Sticky — remains fixed on scroll) ─── */
+.person-profile__top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 1.15rem 0;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(229, 142, 38, 0.2);
+  background: rgba(8, 9, 13, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.person-profile__top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.person-profile__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.person-profile__back-link:hover {
+  color: var(--gold-vibrant);
+  transform: translateX(-4px);
+}
+
+.person-profile__breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.crumb-brand {
+  color: var(--gold-vibrant);
+}
+
+.crumb-sep {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.crumb-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out);
+}
+
+.crumb-link:hover {
+  color: var(--gold-light);
+}
+
+.crumb-active {
+  color: var(--text-white);
+}
+
+.person-profile__close-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 9999px;
+  background: rgba(229, 142, 38, 0.1);
+  border: 1px solid rgba(229, 142, 38, 0.3);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-out);
+}
+
+.person-profile__close-action:hover {
+  background: var(--gold-vibrant);
+  color: #000;
+  border-color: var(--gold-vibrant);
+  box-shadow: 0 0 16px rgba(229, 142, 38, 0.4);
+}
+
+/* ─── Main Content Container ───────── */
+.person-profile__container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1040px;
+}
+
+/* ─── Hero Section ─────────────────── */
+.person-profile__hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.95fr;
+  gap: 3.5rem;
+  align-items: center;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(229, 142, 38, 0.18);
+}
+
+.person-profile__hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.person-profile__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.person-profile__eyebrow-accent {
+  color: var(--gold-vibrant);
+}
+
+.person-profile__eyebrow-sep {
+  color: rgba(229, 142, 38, 0.4);
+}
+
+.person-profile__eyebrow-role {
+  color: var(--gold-champagne);
+}
+
+.person-profile__name {
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 1;
+  color: var(--text-white);
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+}
+
+.person-profile__subtitles {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.person-profile__role-main {
+  font-family: var(--font-cinematic);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-vibrant);
+}
+
+/* Bio Paragraphs */
+.person-profile__bio-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.person-profile__bio-p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* Portrait Card */
+.person-profile__portrait-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.person-profile__portrait-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 480px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 142, 38, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(229, 142, 38, 0.12);
+}
+
+.person-profile__portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.person-profile__portrait-glow {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 20px rgba(229, 142, 38, 0.25);
+  pointer-events: none;
+}
+
+/* ─── Profile Cards ────────────────── */
+.person-profile__card {
+  padding: 2.25rem 2.5rem;
+  background: rgba(14, 17, 24, 0.75);
+  border: 1px solid rgba(229, 142, 38, 0.18);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  transition: border-color 0.2s var(--ease-out);
+}
+
+.person-profile__card:hover {
+  border-color: rgba(229, 142, 38, 0.35);
+}
+
+.person-profile__card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.person-profile__icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(229, 142, 38, 0.1);
+  border: 1px solid rgba(229, 142, 38, 0.3);
+  color: var(--gold-vibrant);
+  flex-shrink: 0;
+}
+
+.person-profile__section-eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+}
+
+.person-profile__card-title {
+  font-family: var(--font-cinematic);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  line-height: 1.15;
+}
+
+.person-profile__status-badge {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(229, 142, 38, 0.15);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-light);
+}
+
+.person-profile__approach-text,
+.person-profile__project-desc {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.person-profile__project-role {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-vibrant);
+}
+
+/* ─── Accolades / Laurels ──────────── */
+.person-profile__laurels-wrap {
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(229, 142, 38, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.person-profile__laurels-title {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.person-profile__laurels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.person-profile__laurel-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  background: rgba(229, 142, 38, 0.05);
+  border: 1px solid rgba(229, 142, 38, 0.18);
+  border-radius: 6px;
+}
+
+.person-profile__laurel-icon {
+  color: var(--gold-vibrant);
+  font-size: 0.85rem;
+}
+
+.person-profile__laurel-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-champagne);
+}
+
+/* ─── Two-Column Grid: Themes & Skills ─── */
+.person-profile__two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.person-profile__themes-list,
+.person-profile__skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.person-profile__theme-item,
+.person-profile__skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.person-profile__theme-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-vibrant);
+  box-shadow: 0 0 8px var(--gold-vibrant);
+  flex-shrink: 0;
+}
+
+.person-profile__skill-icon {
+  color: var(--gold-vibrant);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* ─── Contact Bar ──────────────────── */
+.person-profile__contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: rgba(14, 17, 24, 0.85);
+  border: 1px solid rgba(229, 142, 38, 0.2);
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+
+.person-profile__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.person-profile__contact-label {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-vibrant);
+}
+
+.person-profile__contact-val {
+  color: var(--text-white);
+  text-decoration: none;
+}
+
+.person-profile__contact-val:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+/* ─── Not Found Card ───────────────── */
+.person-profile__not-found {
+  text-align: center;
+  padding: 5rem 2rem;
+  max-width: 680px;
+  margin: 4rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.person-profile__not-found-title {
+  font-size: 2.5rem;
+  color: var(--text-white);
+}
+
+.person-profile__not-found-text {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+/* ─── Responsive ───────────────────── */
+@media (max-width: 900px) {
+  .person-profile__hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .person-profile__portrait-wrap {
+    order: -1;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .person-profile__two-col {
+    grid-template-columns: 1fr;
+  }
+  .person-profile__contact-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .person-profile__top-bar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .person-profile__breadcrumbs {
+    display: none;
+  }
+}

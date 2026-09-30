@@ -8,7 +8,6 @@ import './AboutPage.css';
 export default function AboutPage() {
   const [heroRef, heroVisible] = useInView();
   const [approachRef, approachVisible] = useInView();
-  const [valuesRef, valuesVisible] = useInView();
 
   useEffect(() => {
     document.title = 'About & People — Gyan CineArt';
@@ -39,30 +38,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. Core Pillars & Philosophy */}
-      <section className="about-values section" aria-label="Our Philosophy & Core Pillars">
-        <div className="container">
-          <div className="about-section__header">
-            <div className="label-badge">Creative Vision</div>
-            <h2 className="cinema-heading about-section__title">
-              OUR PHILOSOPHY<span className="accent-dot">.</span>
-            </h2>
-          </div>
+      {/* 2. Creative Team / People Showcase */}
+      <PeopleSection
+        showHeader={true}
+        title="KEY CREATIVE VOICES"
+        badge="Directors • Producers • Cinematographers"
+      />
 
-          <div ref={valuesRef} className={`about-values__grid ${valuesVisible ? 'about-values__grid--visible' : ''}`}>
-            {siteData.values.map((val, idx) => (
-              <div key={val.title} className="about-val-card cinematic-card">
-                <span className="about-val-num">0{idx + 1}</span>
-                <h3 className="about-val-title">{val.title}</h3>
-                <span className="about-val-tagline">{val.tagline}</span>
-                <p className="about-val-desc">{val.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. 5-Step Filmmaking Approach */}
+      {/* 3. 5-Step Filmmaking Approach (Placed just before CTA) */}
       <section className="about-approach section" aria-label="Our 5-Step Filmmaking Approach">
         <div className="container">
           <div className="about-section__header">
@@ -89,14 +72,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Creative Team / People Showcase */}
-      <PeopleSection
-        showHeader={true}
-        title="OUR PEOPLE &amp; CREATIVE TEAM"
-        badge="Filmmakers &amp; Artists"
-      />
-
-      {/* 5. Bottom Call to Action */}
+      {/* 4. Bottom Call to Action */}
       <section className="about-cta section">
         <div className="container">
           <div className="about-cta__card cinematic-card">

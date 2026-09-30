@@ -6,6 +6,7 @@ import CinematicParticles from './components/CinematicParticles';
 import BackToTop from './components/BackToTop';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
+import PersonProfilePage from './pages/PersonProfilePage';
 import ContactPage from './pages/ContactPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 
@@ -17,22 +18,40 @@ function ScrollReset() {
   return null;
 }
 
+function ConditionalHeader() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/people/')) {
+    return null;
+  }
+  return <Header />;
+}
+
+function ConditionalFooter() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/people/')) {
+    return null;
+  }
+  return <Footer />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollReset />
       <CinematicParticles />
-      <Header />
+      <ConditionalHeader />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/people/:id" element={<PersonProfilePage />} />
+        <Route path="/people" element={<Navigate to="/about" replace />} />
         <Route path="/services" element={<PlaceholderPage />} />
         <Route path="/portfolio" element={<PlaceholderPage />} />
         <Route path="/work" element={<Navigate to="/portfolio" replace />} />
         <Route path="/blog" element={<PlaceholderPage />} />
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
-      <Footer />
+      <ConditionalFooter />
       <BackToTop />
     </BrowserRouter>
   );

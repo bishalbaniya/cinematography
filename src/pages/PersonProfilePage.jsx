@@ -1,0 +1,298 @@
+import { useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { siteData } from '../data/siteData';
+import './PersonProfilePage.css';
+
+export default function PersonProfilePage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const person = siteData.people?.find((p) => p.id === id);
+
+  useEffect(() => {
+    if (person) {
+      document.title = `${person.name} — Gyan CineArt`;
+    } else {
+      document.title = 'Profile Not Found — Gyan CineArt';
+    }
+    window.scrollTo(0, 0);
+  }, [person]);
+
+  if (!person) {
+    return (
+      <main className="person-profile-page">
+        <div className="container person-profile__not-found cinematic-card">
+          <h1 className="cinema-heading person-profile__not-found-title">
+            PROFILE NOT FOUND<span className="accent-dot">.</span>
+          </h1>
+          <p className="person-profile__not-found-text">
+            The requested filmmaker profile could not be found.
+          </p>
+          <Link to="/about" className="btn-gold-primary">
+            <span>← RETURN TO TEAM OVERVIEW</span>
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="person-profile-page">
+      {/* Top Navigation & Breadcrumb Bar (Below site header) */}
+      <div className="person-profile__top-bar">
+        <div className="container person-profile__top-bar-inner">
+          <button
+            type="button"
+            className="person-profile__back-link"
+            onClick={() => navigate('/about')}
+          >
+            <span className="back-arrow">←</span>
+            <span>BACK TO ABOUT &amp; TEAM</span>
+          </button>
+
+          <button
+            type="button"
+            className="person-profile__close-action"
+            onClick={() => navigate('/about')}
+            aria-label="Close profile and return to about page"
+          >
+            <span>✕ CLOSE</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main Full-Page Profile Content */}
+      <div className="container person-profile__container">
+
+        {/* 1. Header Hero Area */}
+        <div className="person-profile__hero">
+          <div className="person-profile__hero-info">
+            {person.currentProject && (
+              <div className="person-profile__eyebrow">
+                <span className="person-profile__eyebrow-accent">✦</span>
+                <span>{person.currentProject.title}</span>
+                <span className="person-profile__eyebrow-sep">|</span>
+                <span className="person-profile__eyebrow-role">{person.currentProject.role}</span>
+              </div>
+            )}
+
+            <h1 className="cinema-heading person-profile__name">
+              {person.name}<span className="accent-dot">.</span>
+            </h1>
+
+            <div className="person-profile__subtitles">
+              <span className="person-profile__role-main">{person.role}</span>
+            </div>
+
+            {/* Narrative Bio Paragraphs */}
+            <div className="person-profile__bio-paragraphs">
+              {(person.paragraphs || [person.shortBio]).map((p, idx) => (
+                <p key={idx} className="person-profile__bio-p">{p}</p>
+              ))}
+            </div>
+          </div>
+
+          {/* Portrait Image */}
+          <div className="person-profile__portrait-wrap">
+            <div className="person-profile__portrait-card">
+              <img
+                src={person.image}
+                alt={person.alt || person.name}
+                className="person-profile__portrait-img"
+              />
+              <div className="person-profile__portrait-glow" />
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Creative / Director's Approach */}
+        {person.approachText && (
+          <section className="person-profile__card cinematic-card person-profile__approach-card">
+            <div className="person-profile__card-header">
+              <div className="person-profile__icon-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                  <polyline points="17 2 12 7 7 2"></polyline>
+                </svg>
+              </div>
+              <h2 className="person-profile__card-title">{person.approachTitle || "DIRECTOR'S APPROACH"}</h2>
+            </div>
+            <p className="person-profile__approach-text">{person.approachText}</p>
+          </section>
+        )}
+
+        {/* 3. Current Project */}
+        {person.currentProject && (
+          <section className="person-profile__card cinematic-card person-profile__project-card">
+            <div className="person-profile__card-header">
+              <div className="person-profile__icon-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                  <circle cx="12" cy="13" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <span className="person-profile__section-eyebrow">CURRENT PROJECT</span>
+                <h2 className="person-profile__card-title">{person.currentProject.title}</h2>
+              </div>
+              {person.currentProject.status && (
+                <span className="person-profile__status-badge">{person.currentProject.status}</span>
+              )}
+            </div>
+            <p className="person-profile__project-role">ROLE: {person.currentProject.role}</p>
+            <p className="person-profile__project-desc">{person.currentProject.desc}</p>
+          </section>
+        )}
+
+        {/* 4. Feature Film Experience & Accolades */}
+        {person.featureExperience && (
+          <section className="person-profile__card cinematic-card person-profile__feature-card">
+            <div className="person-profile__card-header">
+              <div className="person-profile__icon-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                  <line x1="7" y1="2" x2="7" y2="22"></line>
+                  <line x1="17" y1="2" x2="17" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <line x1="2" y1="7" x2="7" y2="7"></line>
+                  <line x1="2" y1="17" x2="7" y2="17"></line>
+                  <line x1="17" y1="17" x2="22" y2="17"></line>
+                  <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+              </div>
+              <div>
+                <span className="person-profile__section-eyebrow">FEATURE FILM EXPERIENCE</span>
+                <h2 className="person-profile__card-title">{person.featureExperience.title}</h2>
+              </div>
+            </div>
+            <p className="person-profile__project-role">{person.featureExperience.role}</p>
+            <p className="person-profile__project-desc">{person.featureExperience.desc}</p>
+
+            {/* Awards Laurels */}
+            {person.featureExperience.awards && person.featureExperience.awards.length > 0 && (
+              <div className="person-profile__laurels-wrap">
+                <span className="person-profile__laurels-title">ACCOLADES &amp; FESTIVAL RECOGNITION</span>
+                <div className="person-profile__laurels-grid">
+                  {person.featureExperience.awards.map((award) => (
+                    <div key={award} className="person-profile__laurel-item">
+                      <span className="person-profile__laurel-icon">✦</span>
+                      <span className="person-profile__laurel-text">{award}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* 5. Debut Documentary / Benchmark Work */}
+        {person.debutWork && (
+          <section className="person-profile__card cinematic-card person-profile__debut-card">
+            <div className="person-profile__card-header">
+              <div className="person-profile__icon-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <span className="person-profile__section-eyebrow">{person.debutWork.role}</span>
+                <h2 className="person-profile__card-title">{person.debutWork.title}</h2>
+              </div>
+            </div>
+            <p className="person-profile__project-desc">{person.debutWork.desc}</p>
+          </section>
+        )}
+
+        {/* 6. Two-Column Grid: Themes & Skills */}
+        <div className="person-profile__two-col">
+          {/* Storytelling Themes */}
+          {person.storytellingThemes && (
+            <section className="person-profile__card cinematic-card">
+              <div className="person-profile__card-header">
+                <div className="person-profile__icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <h2 className="person-profile__card-title">STORYTELLING THEMES</h2>
+              </div>
+              <ul className="person-profile__themes-list">
+                {person.storytellingThemes.map((theme) => (
+                  <li key={theme} className="person-profile__theme-item">
+                    <span className="person-profile__theme-dot" />
+                    <span>{theme}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Skills & Expertise */}
+          {person.skillsExpertise && (
+            <section className="person-profile__card cinematic-card">
+              <div className="person-profile__card-header">
+                <div className="person-profile__icon-badge">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <h2 className="person-profile__card-title">SKILLS &amp; EXPERTISE</h2>
+              </div>
+              <ul className="person-profile__skills-list">
+                {person.skillsExpertise.map((skill) => (
+                  <li key={skill} className="person-profile__skill-item">
+                    <span className="person-profile__skill-icon">✔</span>
+                    <span>{skill}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        {/* 7. Education & Credentials */}
+        {person.education && (
+          <section className="person-profile__card cinematic-card person-profile__education-card">
+            <div className="person-profile__card-header">
+              <div className="person-profile__icon-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <span className="person-profile__section-eyebrow">EDUCATION &amp; CREDENTIALS</span>
+                <h2 className="person-profile__card-title">{person.education}</h2>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* 8. Contact & Location Meta Bar */}
+        {person.contact && (
+          <div className="person-profile__contact-bar">
+            <div className="person-profile__contact-item">
+              <span className="person-profile__contact-label">EMAIL:</span>
+              <a href={`mailto:${person.contact.email}`} className="person-profile__contact-val">
+                {person.contact.email}
+              </a>
+            </div>
+            <div className="person-profile__contact-item">
+              <span className="person-profile__contact-label">PORTFOLIO:</span>
+              <span className="person-profile__contact-val">{person.contact.portfolio}</span>
+            </div>
+            <div className="person-profile__contact-item">
+              <span className="person-profile__contact-label">LOCATION:</span>
+              <span className="person-profile__contact-val">{person.contact.location}</span>
+            </div>
+          </div>
+        )}
+
+      </div>
+    </main>
+  );
+}

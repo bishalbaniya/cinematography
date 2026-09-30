@@ -1,23 +1,23 @@
-import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
 import { siteData } from '../data/siteData';
-import PersonDetailModal from './PersonDetailModal';
 import './PeopleSection.css';
 
-function PersonCard({ person, reverse = false, onSelect }) {
+function PersonCard({ person, reverse = false }) {
   const [ref, visible] = useInView();
+  const navigate = useNavigate();
 
   return (
     <article
       ref={ref}
       className={`person-card cinematic-card ${reverse ? 'person-card--reverse' : ''} ${visible ? 'person-card--visible' : ''}`}
-      onClick={() => onSelect(person)}
+      onClick={() => navigate(`/people/${person.id}`)}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          onSelect(person);
+          navigate(`/people/${person.id}`);
         }
       }}
       aria-label={`View full profile of ${person.name}, ${person.role}`}
@@ -38,10 +38,6 @@ function PersonCard({ person, reverse = false, onSelect }) {
 
       {/* Details Area */}
       <div className="person-card__details" onClick={(e) => e.stopPropagation()}>
-        <div className="person-card__top">
-          <span className="person-card__category">{person.department}</span>
-        </div>
-
         <h3 className="person-card__title">
           {person.name}
         </h3>
@@ -64,46 +60,27 @@ function PersonCard({ person, reverse = false, onSelect }) {
 
         <p className="person-card__desc">{person.shortBio}</p>
 
-        {/* Quick highlight of notable works */}
-        {person.selectedWorks && person.selectedWorks.length > 0 && (
-          <div className="person-card__works-preview">
-            <span className="person-card__works-label">Selected Works:</span>
-            <div className="person-card__works-tags">
-              {person.selectedWorks.slice(0, 3).map((w) => (
-                <span key={w.title} className="person-card__work-tag">
-                  {w.title}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Action Buttons */}
+        {/* Action Button */}
         <div className="person-card__actions">
-          <button
-            type="button"
+          <Link
+            to={`/people/${person.id}`}
             className="btn-gold-primary"
-            onClick={() => onSelect(person)}
+            onClick={(e) => e.stopPropagation()}
           >
             <span>VIEW FULL PROFILE</span>
             <span>→</span>
-          </button>
-          <button
-            type="button"
-            className="btn-gold-outline"
-            onClick={() => onSelect(person)}
-          >
-            <span>DISCIPLINES &amp; GEAR</span>
-            <span>✦</span>
-          </button>
+          </Link>
         </div>
       </div>
     </article>
   );
 }
 
-export default function PeopleSection({ showHeader = true, title = 'PEOPLE', badge = 'Creative Team' }) {
-  const [selectedPerson, setSelectedPerson] = useState(null);
+export default function PeopleSection({
+  showHeader = true,
+  title = 'KEY CREATIVE VOICES',
+  badge = 'Directors • Producers • Cinematographers'
+}) {
   const people = siteData.people || [];
 
   return (
@@ -116,29 +93,22 @@ export default function PeopleSection({ showHeader = true, title = 'PEOPLE', bad
               {title}<span className="accent-dot">.</span>
             </h2>
             <p className="people-section__lead">
-              The visionary directors, cinematographers, producers, and post-production artists crafting immersive cinematic stories across Nepal, Australia, and worldwide.
+              The visionary directors, cinematographers, producers, and post-production artists driving authentic cinematic narratives from script development to global release.
             </p>
           </div>
         )}
 
-        {/* People Cards List — matching Featured Work structure */}
+        {/* People Cards List */}
         <div className="people-section__list">
           {people.map((person, i) => (
             <PersonCard
               key={person.id}
               person={person}
               reverse={i % 2 === 1}
-              onSelect={setSelectedPerson}
             />
           ))}
         </div>
       </div>
-
-      {/* Detail Modal */}
-      <PersonDetailModal
-        person={selectedPerson}
-        onClose={() => setSelectedPerson(null)}
-      />
     </section>
   );
 }
