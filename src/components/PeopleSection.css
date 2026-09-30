@@ -38,15 +38,18 @@
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 /* ─── Individual Person Card ────────── */
 .person-card {
   display: grid;
-  grid-template-columns: 0.95fr 1.25fr;
-  gap: 3.5rem;
+  grid-template-columns: 290px 1fr;
+  gap: 2.5rem;
   align-items: center;
-  padding: 2.5rem;
+  padding: 1.85rem 2.25rem;
   border-radius: var(--card-radius);
   background: rgba(14, 17, 24, 0.7);
   border: 1px solid rgba(229, 142, 38, 0.18);
@@ -70,7 +73,7 @@
 }
 
 .person-card--reverse {
-  grid-template-columns: 1.25fr 0.95fr;
+  grid-template-columns: 1fr 290px;
 }
 
 .person-card--reverse .person-card__visual {
@@ -91,7 +94,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
-  max-height: 460px;
+  max-height: 380px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid rgba(229, 142, 38, 0.25);
