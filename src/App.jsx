@@ -8,8 +8,10 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import PersonProfilePage from './pages/PersonProfilePage';
 import ServicesPage from './pages/ServicesPage';
+import PortfolioPage from './pages/PortfolioPage';
+import ProjectCaseStudyPage from './pages/ProjectCaseStudyPage';
 import ContactPage from './pages/ContactPage';
-import PlaceholderPage from './pages/PlaceholderPage';
+import BlogPage from './pages/BlogPage';
 
 function ScrollReset() {
   const { pathname } = useLocation();
@@ -21,7 +23,7 @@ function ScrollReset() {
 
 function ConditionalHeader() {
   const { pathname } = useLocation();
-  if (pathname.startsWith('/people/')) {
+  if (pathname.startsWith('/people/') || pathname.startsWith('/portfolio/')) {
     return null;
   }
   return <Header />;
@@ -29,7 +31,7 @@ function ConditionalHeader() {
 
 function ConditionalFooter() {
   const { pathname } = useLocation();
-  if (pathname.startsWith('/people/')) {
+  if (pathname.startsWith('/people/') || pathname.startsWith('/portfolio/')) {
     return null;
   }
   return <Footer />;
@@ -47,9 +49,10 @@ export default function App() {
         <Route path="/people/:id" element={<PersonProfilePage />} />
         <Route path="/people" element={<Navigate to="/about" replace />} />
         <Route path="/services" element={<ServicesPage />} />
-        <Route path="/portfolio" element={<PlaceholderPage />} />
+        <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/portfolio/:id" element={<ProjectCaseStudyPage />} />
         <Route path="/work" element={<Navigate to="/portfolio" replace />} />
-        <Route path="/blog" element={<PlaceholderPage />} />
+        <Route path="/blog" element={<BlogPage />} />
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
       <ConditionalFooter />

@@ -193,19 +193,42 @@ export const siteData = {
     {
       id: 'prakash',
       number: '01',
-      title: 'Prakash (2021)',
-      role: 'Associate Director',
+      title: 'Prakash (2022)',
+      role: 'Associate Director & Production Coordination',
       category: 'Feature Film · Social Drama',
+      tag: 'Feature Film',
       director: 'Dinesh Raut',
       producer: 'Mahendra Adhikari / Binish Entertainment',
-      location: 'Jumla, Karnali, Nepal',
+      location: 'Jumla, Karnali Region, Nepal',
+      year: '2022',
+      runtime: '135 Mins',
+      cameraOptics: 'ARRI Alexa Mini LF · Ultra Primes',
       description:
-        'A critically acclaimed social drama following a young man from a remote Himalayan village who dreams of becoming a teacher, combating corruption and systemic barriers.',
+        'A critically acclaimed social drama following a young man from a remote Himalayan village who dreams of becoming a schoolteacher, battling systemic barriers, institutional corruption, and caste prejudice in Nepal’s rugged Karnali region.',
       impact:
-        'Official Selection across major international festivals. Celebrated for raw neorealist cinematography in harsh high-altitude terrain.',
+        'Winner of 4 National Film Awards (including Best Actor & Best Cinematography), Dcine Award 2024, and official selection across international film festivals. Celebrated for raw neorealist cinematography in harsh high-altitude terrain.',
+      highlights: [
+        'High-altitude Himalayan location filming in remote Jumla',
+        'Naturalistic subtext-driven actor rehearsal process',
+        'Complex on-set logistics managing local village communities and mountain weather extremes',
+        'Theatrical 4K master color finishing and international theatrical distribution',
+      ],
+      tools: ['ARRI Alexa Mini LF', 'Ultra Primes', 'High-Altitude Rigging', 'DCI 4K DCP'],
+      btsGallery: [
+        {
+          src: '/images/bts-jumla.jpg',
+          caption: 'High-Altitude ARRI Rigging & Village Scene Rehearsal in Jumla',
+          sub: 'Directorial blocking in sub-zero Himalayan mountain weather with ARRI Alexa Mini LF'
+        },
+        {
+          src: '/images/prakash-real.webp',
+          caption: 'On-Location Directorial Unit & Mountain Community Logistics',
+          sub: 'Authentic village casting and local community collaboration in Karnali'
+        }
+      ],
       image: '/images/prakash-real.webp',
       imagePosition: 'top center',
-      alt: 'Prakash (2021) — Associate Director Gyan Thapa on location in Jumla',
+      alt: 'Prakash (2022) — Associate Director Gyan Thapa on location in Jumla',
       link: '/portfolio',
       featured: true,
     },
@@ -213,14 +236,38 @@ export const siteData = {
       id: 'heart-in-a-box',
       number: '02',
       title: 'Heart in a Box',
-      role: 'Filmmaker & Cinematographer',
+      role: 'Director, Filmmaker & Cinematographer',
       category: 'Documentary · Medical Science',
+      tag: 'Documentary',
       director: 'Gyan Thapa',
-      location: 'St Vincent’s Hospital, Sydney',
+      producer: 'Gyan CineArt & Independent Media',
+      location: 'St Vincent’s Hospital, Sydney, Australia',
+      year: '2015',
+      runtime: '48 Mins',
+      cameraOptics: 'Cinema Verité Rig · Low-Light Master Primes',
       description:
-        'Chronicles the groundbreaking journey of A/Prof. Kumud Dhital, pioneering Cardiothoracic and Transplant Surgeon at St Vincent’s Hospital Sydney, known for transformative heart transplantation from DCD donors.',
+        'Chronicles the groundbreaking journey of A/Prof. Kumud Dhital, pioneering Cardiothoracic and Transplant Surgeon at St Vincent’s Hospital Sydney, known worldwide for revolutionary heart transplantations from DCD (donation after circulatory death) donors.',
       impact:
-        'Deep emotional narrative bridging cutting-edge surgical science with human triumph.',
+        'An emotionally gripping medical documentary celebrated for bridging groundbreaking surgical science with profound human triumphs, donor family empathy, and ethical questions.',
+      highlights: [
+        'Sensitive observational cinema verité inside sterile cardiac operating theatres',
+        'Human-first storytelling connecting groundbreaking cardiac science with donor families',
+        'Naturalistic low-light cinematography under complex hospital lighting conditions',
+        'In-depth interviews with pioneering transplant surgeon A/Prof. Kumud Dhital',
+      ],
+      tools: ['Cinema Verité Camera Rig', 'Prime Glass', 'Live Operating Suite Audio', 'DaVinci Resolve'],
+      btsGallery: [
+        {
+          src: '/images/bts-heart-box.jpg',
+          caption: 'Cinema Verité Inside St Vincent’s Cardiac Surgical Theatre',
+          sub: 'Filming A/Prof. Kumud Dhital during revolutionary DCD heart perfusion'
+        },
+        {
+          src: '/images/heart-in-a-box-real.webp',
+          caption: 'Sterile Operating Environment & Observational Cinematography',
+          sub: 'Unobtrusive handheld camera discipline in high-stakes cardiac procedures'
+        }
+      ],
       image: '/images/heart-in-a-box-real.webp',
       alt: 'Documentary Heart in a Box — St Vincent’s Hospital Sydney',
       link: '/portfolio',
@@ -229,15 +276,39 @@ export const siteData = {
     {
       id: 'multimatte',
       number: '03',
-      title: 'Multimatte Creative',
-      role: 'Creative Director',
-      category: 'Commercial · Virtual Production',
+      title: 'Multimatte Virtual Studio & ICVFX',
+      role: 'Virtual Production Director',
+      category: 'Virtual Production · Unreal Engine 5',
+      tag: 'Virtual Production',
       director: 'Gyan Thapa',
-      location: 'Sydney, Australia',
+      producer: 'Multimatte & QE Studio',
+      location: 'Sydney, Australia & Multimatte Stage',
+      year: '2023–Present',
+      runtime: 'Studio Directorate',
+      cameraOptics: 'RED V-Raptor · OptiTrack Real-Time Tracking',
       description:
-        'Leading artistic vision, high-tech virtual productions, storytelling, and post-production for high-impact commercial brands and visual media.',
+        'Pioneering virtual production pipelines integrating Epic Games Unreal Engine 5 with live-action cinema lighting and optics. Directing real-time in-camera visual effects (ICVFX) on LED volume stages for commercial campaigns and narrative projects.',
       impact:
-        'Pioneered real-time in-camera visual effects and immersive digital backdrops.',
+        'Integrated Nepal’s first RED Authorized rental house workflow with cutting-edge LED volume virtual stages, drastically compressing production cycles while elevating visual fidelity.',
+      highlights: [
+        'Photorealistic 3D environment simulation in Unreal Engine 5',
+        'In-Camera Visual Effects (ICVFX) with zero green-screen spill',
+        'Real-time OptiTrack camera tracking with matched optical parallax',
+        'Multi-location cinematic setups within a single controlled soundstage',
+      ],
+      tools: ['Unreal Engine 5', 'RED V-Raptor', 'LED Volume Stages', 'OptiTrack', 'DMX Lighting'],
+      btsGallery: [
+        {
+          src: '/images/bts-virtual-stage.jpg',
+          caption: 'Real-Time ICVFX on Curved LED Volume with RED Tracking',
+          sub: 'Unreal Engine 5 photorealistic parallax and synchronized studio lighting'
+        },
+        {
+          src: '/images/multimatte-real.webp',
+          caption: 'OptiTrack Optical Sensor Alignment & Director Workstation',
+          sub: 'Zero-latency camera tracking and real-time in-camera composite monitoring'
+        }
+      ],
       image: '/images/multimatte-real.webp',
       alt: 'Creative Direction at Multimatte — Virtual Production Studio',
       link: '/portfolio',
@@ -247,17 +318,124 @@ export const siteData = {
       id: 'silence-between-us',
       number: '04',
       title: 'Silence Between Us',
-      role: 'Director of Photography',
-      category: 'Feature Film',
-      director: 'Independent Production',
-      location: 'Nepal & Australia',
+      role: 'Writer & Director',
+      category: 'Feature Film · Diaspora Drama',
+      tag: 'Feature Film',
+      director: 'Gyan Thapa',
+      producer: 'Gyan CineArt / Australian Packaging',
+      location: 'Sydney (Australia) & Kathmandu (Nepal)',
+      year: 'In Development',
+      runtime: '110 Mins (Projected)',
+      cameraOptics: 'Large Format Cinema Optics · Anamorphic Package',
       description:
-        'An intimate exploration of unsaid emotional distance between generations across diaspora communities.',
-      impact: 'Atmospheric natural lighting and slow-cinema pacing.',
+        'An emotionally resonant Australian feature drama exploring migration, family relationships, mental health, masculinity, and generational trauma within the contemporary Nepali-Australian diaspora community.',
+      impact:
+        'Endorsed by Australian Directors Guild (ADG) development frameworks, designed for premier international film festival circuits and theatrical release across Australia and South Asia.',
+      highlights: [
+        'Original screenplay grounded in deep cultural and emotional subtext',
+        'Cross-border filming infrastructure connecting Sydney urban settings with Nepal heritage',
+        'Naturalistic rehearsal framework focusing on unspoken emotional distance',
+        'Targeted international festival and theatrical release pathways',
+      ],
+      tools: ['Final Draft', 'Directorial Rehearsal Methods', 'Anamorphic Cinema Glass', '4K Master'],
+      btsGallery: [
+        {
+          src: '/images/bts-commercial.jpg',
+          caption: 'Directorial Actor Coaching & Rehearsal Framework in Sydney Studio',
+          sub: 'Developing emotional subtext and dramatic progression prior to principal photography'
+        },
+        {
+          src: '/images/hero.jpeg',
+          caption: 'Cinematic Mood Board & Visual Atmosphere Development',
+          sub: 'Exploring the visual language of diaspora isolation and cultural belonging'
+        }
+      ],
       image: '/images/hero.jpeg',
-      alt: 'Silence Between Us — Feature Film',
+      alt: 'Silence Between Us — Feature Film in Development',
       link: '/portfolio',
-      featured: false,
+      featured: true,
+    },
+    {
+      id: 'commercial-campaigns',
+      number: '05',
+      title: 'Commercial & Branded Media Campaigns',
+      role: 'Commercial Director & Cinematographer',
+      category: 'Commercials · Brand Anthems',
+      tag: 'Commercials',
+      director: 'Gyan Thapa',
+      producer: 'Sydney Advertising Studios & QE Studio',
+      location: 'Sydney, NSW, Australia',
+      year: '2021–Present',
+      runtime: 'Multi-Format Deliverables',
+      cameraOptics: 'RED Komodo & ARRI Alexa Mini · Studio Multicam',
+      description:
+        'Directing and cinematography for high-impact commercial campaigns, executive profiles, corporate documentaries, and brand narratives developed for leading advertising agencies and enterprise clients.',
+      impact:
+        'Delivering high audience engagement through cinematic visual scale, tight narrative structure, and high-turnaround multi-platform broadcast deliveries.',
+      highlights: [
+        'Director treatments, storyboard ideation, and agency pitch decks',
+        'Multicam studio lighting rigs and narrative-driven commercial montage',
+        'DaVinci Resolve custom look development for luxury and tech brands',
+        'Multi-aspect ratio deliverables (16:9, 9:16, 1:1, 4:5) for global distribution',
+      ],
+      tools: ['RED Komodo', 'ARRI Alexa Mini', 'DaVinci Resolve Studio', 'Studio Lighting Rigs'],
+      btsGallery: [
+        {
+          src: '/images/bts-commercial.jpg',
+          caption: 'High-End Studio Multicam Setup & Wireless Video Village',
+          sub: 'Precision lighting grid and real-time client monitor village'
+        },
+        {
+          src: '/images/hero-1.webp',
+          caption: 'Brand Narrative Framing & Optical Look Development',
+          sub: 'Custom LUT pipeline calibrated for broadcast and streaming deliveries'
+        }
+      ],
+      image: '/images/hero-1.webp',
+      alt: 'Commercial & Branded Visual Media — Sydney Advertising Studios',
+      link: '/portfolio',
+      featured: true,
+    },
+    {
+      id: 'himalayan-expeditions',
+      number: '06',
+      title: 'High-Altitude Himalayan Cinema Logistics',
+      role: 'Cinematographer & Field Coordinator',
+      category: 'Documentary · Remote Expeditions',
+      tag: 'Documentary',
+      director: 'Field Expedition Team',
+      producer: 'Gyan CineArt & Multimatte Logistics',
+      location: 'Karnali Region & Jumla, Nepal',
+      year: '2022–2024',
+      runtime: 'Expedition Capture',
+      cameraOptics: 'Ruggedized RED Rigging · Extreme Weather Optics',
+      description:
+        'Specialized high-altitude remote filmmaking capturing rugged Himalayan environments under sub-zero temperatures, thin atmospheric oxygen, and challenging off-grid mountain terrain.',
+      impact:
+        'Demonstrated operational mastery in extreme environments, combining rugged logistical resilience with uncompromising cinema aesthetics.',
+      highlights: [
+        'Off-grid power generation and battery conditioning in sub-zero climates',
+        'High-altitude packable cinema rigs with custom optical weatherproofing',
+        'Location permits, mountain community liaison, and local Sherpa coordination',
+        'Raw natural lighting capture across high Himalayan mountain passes',
+      ],
+      tools: ['Ruggedized RED Packages', 'Solar Generator Stations', 'Local Fixer Network', 'Drone 4K HDR'],
+      btsGallery: [
+        {
+          src: '/images/bts-jumla.jpg',
+          caption: 'Field Expedition Camera Unit on Steep Mountain Terrain',
+          sub: 'Off-grid battery conditioning and ruggedized cinema rigging at high altitudes'
+        },
+        {
+          src: '/images/project-01.webp',
+          caption: 'Remote Himalayan Location Logistics & Cultural Engagement',
+          sub: 'Working directly with mountain communities and local fixers'
+        }
+      ],
+      image: '/images/project-01.webp',
+      alt: 'High-Altitude Himalayan Cinema Expedition — Karnali Region, Nepal',
+      link: '/portfolio',
+      featured: true,
     },
   ],
 
@@ -675,33 +853,282 @@ export const siteData = {
       title: 'Cinematography in Harsh Terrain: Filming Prakash in Jumla',
       category: 'Behind The Lens',
       date: 'Aug 2026',
-      readTime: '5 min read',
+      readTime: '6 min read',
+      author: 'Gyanendra Shrestha',
+      authorRole: 'Director of Photography',
       excerpt:
-        'Navigating sub-zero temperatures and high-altitude logistics to capture neorealist Himalayan imagery using compact cinema rigs.',
+        'Navigating sub-zero temperatures, battery depletion at 3,000+ meters, and high-altitude logistics to capture neorealist Himalayan imagery using compact cinema rigs.',
       image: '/images/prakash-real.webp',
       link: '/blog',
+      featured: true,
+      tags: ['High-Altitude', 'ARRI Alexa', 'Nepal Himalayas', 'Natural Light'],
+      specs: {
+        camera: 'ARRI Alexa Mini LF',
+        lenses: 'ARRI Signature Primes & Custom Anamorphics',
+        location: 'Jumla, Karnali Region (2,500m – 3,800m)',
+        weather: '-12°C to 5°C with rapid atmospheric shifts',
+      },
+      content: {
+        intro:
+          'Filming in Jumla, tucked away in Nepal’s Karnali province, is less about technical perfection and more about physical endurance and respecting the light. At altitudes exceeding 3,000 meters, thin air, unpredictable snowfall, and sub-zero night temperatures test both human resolve and digital sensors to their breaking points.',
+        sections: [
+          {
+            heading: '1. Power Management in Freezing Sub-Zero Air',
+            body: 'Standard V-Mount lithium-ion batteries lose up to 40% of their operational discharge capacity in sub-zero alpine conditions. We built insulated thermal heat-wrap pouches with chemically activated hand warmers tucked directly against the cells. Every battery was rotated through heated pelican cases kept near our wood-stove basecamp before being taken out into the snow.',
+          },
+          {
+            heading: '2. The Texture of Natural Himalayan Light',
+            body: 'At high altitude, ultraviolet radiation is substantially higher, which can produce harsh blue color casts on digital sensors if not carefully corrected with optical IRND filters. Rather than overpowering the harsh sun with artificial lighting, we leaned into negative fill using large lightweight ultra-bounce frames, letting the stark mountain landscape shape natural contrast on the actors\x27 faces.',
+          },
+          {
+            heading: '3. Minimalist Rigging for Steep Mountain Ridges',
+            body: 'When hauling gear up steep ridges where even mountain mules struggle, heavy dollies and complex jib cranes are out of the question. We stripped our ARRI Alexa Mini LF package down to a handheld cage configuration, relying on disciplined body mechanics, carbon-fiber Easyrigs, and ultra-lightweight primes.',
+          },
+        ],
+        pullQuote:
+          'In the Himalayas, you don’t control nature. You adapt your optics to its ruthlessness, finding visual truth where comfort ends.',
+        takeaways: [
+          'Pre-heat lithium batteries in thermal cases before stepping onto freezing mountain sets.',
+          'Use high-quality IRND filters to counteract intense alpine UV exposure without color shifts.',
+          'Lean into negative fill rather than heavy artificial lighting packages when climbing steep terrains.',
+          'Preserve natural skin tones amidst snow bounce by monitoring false color exposure meticulously.',
+        ],
+      },
     },
     {
       id: 'virtual-production-future',
       title: 'The Rise of Virtual Production: In-Camera VFX Workflows',
       category: 'Tech & Craft',
       date: 'Jul 2026',
-      readTime: '6 min read',
+      readTime: '7 min read',
+      author: 'Bikash Dhakal',
+      authorRole: 'Virtual Production Lead',
       excerpt:
-        'How real-time LED volumes and Unreal Engine are transforming commercial storytelling at Multimatte Sydney.',
+        'How real-time LED volumes, synchronized genlock, and Unreal Engine 5 are transforming commercial and narrative storytelling at Multimatte Sydney.',
       image: '/images/multimatte-real.webp',
       link: '/blog',
+      featured: false,
+      tags: ['Unreal Engine 5', 'ICVFX', 'LED Volume', 'Sydney Stage'],
+      specs: {
+        engine: 'Unreal Engine 5.4',
+        tracking: 'OptiTrack Optical & Mo-Sys StarTracker',
+        stage: '270° Curved LED Volume (Multimatte Sydney)',
+        display: 'Roe Visual Black Pearl 2.8mm',
+      },
+      content: {
+        intro:
+          'The transition from traditional green screen post-production to In-Camera Visual Effects (ICVFX) marks the most significant leap in cinematography since digital sensor adoption. At Multimatte Sydney, we merge physical cinema cameras with real-time photorealistic digital worlds rendered live inside Unreal Engine 5.',
+        sections: [
+          {
+            heading: '1. The Magic of Realistic In-Camera Parallax',
+            body: 'When the camera moves in the physical studio, low-latency tracking systems transmit 6-DOF (degrees of freedom) position data into Unreal Engine at 120 FPS. The engine updates the frustum on the LED wall instantly, delivering natural parallax where foreground objects and background digital geometry shift with optical fidelity.',
+          },
+          {
+            heading: '2. Solving the Genlock & Shutter Angle Puzzle',
+            body: 'Without frame-accurate genlock between camera sensor readouts, LED processor refresh cycles, and Unreal Engine render threads, tearing and banding artifacts are inevitable. We synchronize all hardware to a central tri-level sync generator, ensuring 24.000 FPS lockstep across camera sensors and display walls.',
+          },
+          {
+            heading: '3. Interactive Lighting That Green Screen Never Had',
+            body: 'The greatest triumph of LED volumes is environmental lighting. If a scene takes place in a neon-lit Tokyo street or during a sunset over the Annapurna range, the LED walls cast physically accurate colored light directly onto actors’ skin, wardrobe, and reflective props—eliminating green spill.',
+          },
+        ],
+        pullQuote:
+          'Virtual production isn’t about replacing physical locations—it’s about giving directors absolute creative control over light, time of day, and impossible worlds.',
+        takeaways: [
+          'Lockstep genlock between camera sensors and LED processors is non-negotiable for zero banding.',
+          'Real-time parallax empowers actors to react to authentic visual cues rather than green tape markers.',
+          'LED volume lighting eliminates post-production chroma fringing and color spill on reflective surfaces.',
+          'Pre-visualization in Unreal Engine drastically shortens shoot days and avoids costly on-set delays.',
+        ],
+      },
     },
     {
       id: 'medical-documentary-ethics',
       title: 'Directing Heart in a Box: Emotion in Clinical Spaces',
       category: 'Directing Craft',
       date: 'Jun 2026',
-      readTime: '4 min read',
+      readTime: '5 min read',
+      author: 'Dinesh Shrestha',
+      authorRole: 'Director & Producer',
       excerpt:
-        'Balancing medical precision with profound human drama while documenting pioneering heart transplantation surgeries.',
+        'Balancing clinical sterile precision with profound human drama while documenting pioneering heart transplantation surgeries at St Vincent’s Hospital.',
       image: '/images/heart-in-a-box-real.webp',
       link: '/blog',
+      featured: false,
+      tags: ['Cinema Verité', 'Documentary', 'Medical Ethics', 'Surgery Directing'],
+      specs: {
+        camera: 'Sony FX9 & FX6 Cinema Line',
+        audio: 'Sanitized Wireless Lectrosonics Packs',
+        location: 'St Vincent’s Hospital Sydney Operating Theatres',
+        clearance: 'Full Clinical Sterile Certification',
+      },
+      content: {
+        intro:
+          'Documenting a human heart being kept alive inside an ex-vivo perfusion device—beating outside a human chest before transplantation—demands an uncompromising ethical stance. In an operating theater at St Vincent\x27s Hospital, cinema grammar must yield to patient safety and surgical sanctity.',
+        sections: [
+          {
+            heading: '1. The Sterile Field as a Creative Boundary',
+            body: 'Every piece of equipment brought within two meters of the operating table must undergo strict sterilization protocols. We utilized sterile surgical drapes over compact camera bodies, locked down focal lengths beforehand, and eliminated cable runs completely using encrypted wireless video transmitters.',
+          },
+          {
+            heading: '2. Quiet Observation vs Invasive Spectacle',
+            body: 'Surgeons and cardiac nurses operate under extreme cognitive load. A documentary director cannot shout “action” or request a second take when a donor organ arrives on ice. We adopted pure cinema verité techniques: non-verbal eye cues with our camera operator and relying on fast 50mm and 85mm prime lenses to maintain physical distance.',
+          },
+          {
+            heading: '3. The Psychological Weight of the Narrative',
+            body: 'The story of heart transplantation is intrinsically dualistic: one family’s sudden grief is inextricably tied to another’s miracle of survival. Treating both sides with dignity without emotional exploitation is the paramount directorial duty.',
+          },
+        ],
+        pullQuote:
+          'True documentary cinema in clinical rooms is born not from technical spectacle, but from absolute humility and quiet reverence for human life.',
+        takeaways: [
+          'Adhere strictly to medical sterile boundaries using specialized hospital-grade drape bags.',
+          'Use fast telephoto primes (50mm–85mm) to capture surgical intimacy without entering sterile zones.',
+          'Operate with zero noise and non-verbal team coordination to respect surgical concentration.',
+          'Frame donor and recipient stories with immense dignity, avoiding sensationalized melodrama.',
+        ],
+      },
+    },
+    {
+      id: 'anamorphic-vs-spherical',
+      title: 'Optical Character: Anamorphic vs Spherical for Himalayan Drama',
+      category: 'Tech & Craft',
+      date: 'May 2026',
+      readTime: '8 min read',
+      author: 'Gyanendra Shrestha',
+      authorRole: 'Director of Photography',
+      excerpt:
+        'Why vintage glass coatings, oval bokeh, and controlled horizontal flares elevate emotional tension in remote mountain environments.',
+      image: '/images/bts-jumla.jpg',
+      link: '/blog',
+      featured: false,
+      tags: ['Lenses', 'Anamorphic', 'Optical Distortion', 'Film Emulation'],
+      specs: {
+        lenses: 'Kowa Evolution 2X & Cooke Panchro/i Classic',
+        mount: 'PL Mount Cinema Standards',
+        sensors: 'Open Gate 4:3 & Large Format 3:2',
+        filtration: 'Schneider Hollywood Black Magic 1/8',
+      },
+      content: {
+        intro:
+          'Lenses are the emotional brushstrokes of cinema. When framing high-altitude human drama across Nepal\x27s remote mountain villages, the choice between clinical spherical primes and vintage anamorphic glass dictates whether the audience views a travel documentary or feels the internal psychological weight of the characters.',
+        sections: [
+          {
+            heading: '1. The 2X Squeeze and Cinematic Aspect Ratio',
+            body: 'Anamorphic lenses compress a 2.39:1 widescreen field of view onto a 4:3 sensor area. This optical compression yields a shallow depth of field along the vertical axis while capturing wide horizontal vistas—allowing intimate close-ups of actors while keeping the imposing mountain valley present in the background.',
+          },
+          {
+            heading: '2. Embracing Optical Imperfections',
+            body: 'Modern cinema lenses often strive for clinical edge-to-edge sharpness. However, in neorealist storytelling, subtle barrel distortion, gentle corner falloff (vignetting), and painterly oval bokeh pull the viewer’s eye directly toward the emotional center of the frame.',
+          },
+          {
+            heading: '3. Flares and Himalayan Sunlight',
+            body: 'Himalayan sun angles are fierce. Anamorphic elements introduce horizontal streak flares when bright sunbeams glance off snowy ridges. By controlling flag positions and using 1/8 black diffusion, we converted harsh glare into poetic visual texture.',
+          },
+        ],
+        pullQuote:
+          'Lenses should never be mathematically clean. The best glass has scars, warmth, and organic soul that mirrors human imperfection.',
+        takeaways: [
+          'Anamorphic 2X squeeze provides expansive peripheral context without sacrificing intimate portraiture.',
+          'Vintage optical coatings introduce organic warmth that softens harsh digital sensor readouts.',
+          'Use subtle front matte-box flagging to tame extreme mountain flare without killing anamorphic character.',
+          'Test lens sets thoroughly in open-gate shooting modes to inspect edge distortion before field deployment.',
+        ],
+      },
+    },
+    {
+      id: 'cross-border-coproduction',
+      title: 'Australia–Nepal Co-Productions: Navigating Treaties & Terrains',
+      category: 'Industry & Logistics',
+      date: 'Apr 2026',
+      readTime: '6 min read',
+      author: 'Bibek Karki',
+      authorRole: 'Executive Producer',
+      excerpt:
+        'A strategic breakdown of international film permits, currency regulations, remote fixer networks, and tier-one festival distribution pipelines.',
+      image: '/images/bts-virtual-stage.jpg',
+      link: '/blog',
+      featured: false,
+      tags: ['Co-Production', 'Film Permits', 'Distribution', 'Festival Strategy'],
+      specs: {
+        corridors: 'Sydney (NSW) ⇄ Kathmandu (Bagmati)',
+        treaties: 'Bilateral Cultural & Film Incentive Frameworks',
+        festivals: 'Cannes, Berlin, Venice, Busan, Sydney Film Festival',
+        compliance: 'Ministry of Information & National Parks Clearance',
+      },
+      content: {
+        intro:
+          'Bridging the film industries of Australia and Nepal unlocks an extraordinary creative synergy: world-class post-production and technology infrastructure in Sydney combined with breathtaking raw narrative topography and indigenous talent in South Asia. Yet successful execution demands rigorous legal, financial, and logistical navigation.',
+        sections: [
+          {
+            heading: '1. Clearing Remote Mountain Permits',
+            body: 'Shooting in Nepal’s restricted national park zones—such as upper Mustang, Dolpo, or Solukhumbu—involves multiple government clearances, including the Ministry of Information and Communications, local municipal councils, and conservation authorities. Securing permits weeks in advance through bonded local fixers is paramount.',
+          },
+          {
+            heading: '2. Currency Regulations and Financial Structuring',
+            body: 'Co-production financing must navigate foreign exchange regulations between the Australian Dollar (AUD) and Nepalese Rupee (NPR). Establishing escrow accounts and partnering with vetted local production entities ensures transparent crew payments and compliance with international tax incentives.',
+          },
+          {
+            heading: '3. Tier-One Film Festival Pathways',
+            body: 'International co-productions that successfully weave diaspora and indigenous narratives carry tremendous resonance with festival programmers at Cannes, Berlinale, Venice, and Busan. Early rough-cut screenings with international sales agents must be planned into post-production schedules.',
+          },
+        ],
+        pullQuote:
+          'A successful international co-production is 30% creative vision and 70% rigorous cross-border logistics and mutual cultural respect.',
+        takeaways: [
+          'Engage certified local line producers early to navigate multi-tier national park filming permits.',
+          'Structure transparent multi-currency accounting to safeguard international investor capital.',
+          'Pair Australian technical supervision with seasoned Sherpa and mountain logistics coordinators.',
+          'Target tier-one festival submission windows during early offline editorial assembly.',
+        ],
+      },
+    },
+    {
+      id: 'soundstage-commercial-workflows',
+      title: 'High-Speed Commercial Direction: From Wireless Village to Final Cut',
+      category: 'Directing Craft',
+      date: 'Mar 2026',
+      readTime: '5 min read',
+      author: 'Dinesh Shrestha',
+      authorRole: 'Commercial Director',
+      excerpt:
+        'Managing agency client expectations, multicam live monitoring, and lighting setups during 12-hour high-turnaround studio soundstage days.',
+      image: '/images/bts-commercial.jpg',
+      link: '/blog',
+      featured: false,
+      tags: ['Commercials', 'Soundstage', 'Agency Workflows', 'Lighting Rigs'],
+      specs: {
+        stage: 'Stage 4 Soundstage, Sydney',
+        cameras: 'Dual RED V-Raptor 8K VV Packages',
+        videoVillage: 'Wireless Teradek 4K HDR Zero-Delay',
+        clientFeed: 'Encrypted Remote Live Streaming to Agency Executives',
+      },
+      content: {
+        intro:
+          'On a commercial soundstage, time is measured in tens of thousands of dollars per hour. The commercial director must operate as a master of dual disciplines: extracting charismatic, truthful performance from actors while keeping agency creatives, client brand directors, and lighting gaffers aligned in real time.',
+        sections: [
+          {
+            heading: '1. The Wireless Video Village Architecture',
+            body: 'A clean video village keeps the set calm. We route zero-delay 4K wireless feeds to three distinct monitoring pods: the Director/DOP monitor for lighting and blocking, the Agency monitor calibrated with precise color LUTs, and an encrypted remote web feed for overseas brand stakeholders.',
+          },
+          {
+            heading: '2. Directing Actors Under Tight Clocks',
+            body: 'Commercials demand rapid trust. Rather than overwhelming talent with corporate brief directives, we translate brand messaging into visceral human objectives. Doing two rapid exploratory takes before locking into script specifics unlocks unexpected authenticity.',
+          },
+          {
+            heading: '3. Rapid Lighting Turnarounds with DMX Lighting Rigs',
+            body: 'Re-lighting a set between wide master shots and punchy product macros can consume hours. By pre-rigging motorized overhead softboxes connected to iPad DMX lighting consoles, our gaffer recalls pre-programmed lighting presets in minutes.',
+          },
+        ],
+        pullQuote:
+          'Commercial directing is about making split-second decisions with absolute clarity so that every frame radiates prestige and intention.',
+        takeaways: [
+          'Separate Director and Client video village monitors to maintain focused on-set communication.',
+          'Pre-program overhead studio lights with DMX digital consoles for five-minute setup changes.',
+          'Translate corporate agency briefs into clear, active emotional intentions for on-camera talent.',
+          'Record synchronized scratch audio and metadata markers to accelerate post-production turnarounds.',
+        ],
+      },
     },
   ],
 

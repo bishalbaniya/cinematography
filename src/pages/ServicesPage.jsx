@@ -393,6 +393,11 @@ export default function ServicesPage() {
 
   return (
     <main className="services-page">
+      {/* Dynamic Floating Ambient Random Lights matching the theme */}
+      <div className="services-ambient-glow services-ambient-glow--1" aria-hidden="true" />
+      <div className="services-ambient-glow services-ambient-glow--2" aria-hidden="true" />
+      <div className="services-ambient-glow services-ambient-glow--3" aria-hidden="true" />
+
       {/* 1. Hero Section with Glowing Accents */}
       <section className="services-hero" aria-label="Services Overview">
         <div className="container">
@@ -464,23 +469,19 @@ export default function ServicesPage() {
             {services.map((service) => {
               const ServiceIcon = service.icon;
               return (
-                <article key={service.number} className="sp-card cinematic-card">
+                <article key={service.title} className="sp-card cinematic-card">
                   {/* Card Top Glow & Ambient Flare */}
                   <div
                     className="sp-card__ambient-glow"
                     style={{ background: `radial-gradient(circle at 50% 0%, ${service.accentGlow} 0%, transparent 70%)` }}
                   />
 
-                  {/* Header Row: Big Icon Badge + Meta + Title */}
+                  {/* Header Row: Category Kicker + (Icon Badge & Title on Same Line) */}
                   <div className="sp-card__top">
-                    <div className="sp-card__icon-badge">
-                      <ServiceIcon />
-                    </div>
-
-                    <div className="sp-card__meta">
-                      <div className="sp-card__meta-row">
-                        <span className="sp-card__category">{service.category}</span>
-                        <span className="sp-card__number">{service.number}</span>
+                    <span className="sp-card__category">{service.category}</span>
+                    <div className="sp-card__heading-row">
+                      <div className="sp-card__icon-badge">
+                        <ServiceIcon />
                       </div>
                       <h2 className="sp-card__title">{service.title}</h2>
                     </div>
@@ -554,11 +555,10 @@ export default function ServicesPage() {
 
           <div className="practice-grid">
             <div className="practice-card cinematic-card">
-              <div className="practice-card__top">
+              <div className="practice-card__header">
                 <div className="practice-card__icon"><Icons.Drama /></div>
-                <div className="practice-card__num">01</div>
+                <h3 className="practice-card__title">Character &amp; Performance</h3>
               </div>
-              <h3 className="practice-card__title">Character &amp; Performance</h3>
               <p className="practice-card__desc">
                 Directing from character objectives, emotional vulnerability, and unspoken subtext. We create an environment where actors make specific, truthful, and deeply connected choices without theatrical artificiality.
               </p>
@@ -569,11 +569,10 @@ export default function ServicesPage() {
             </div>
 
             <div className="practice-card cinematic-card">
-              <div className="practice-card__top">
+              <div className="practice-card__header">
                 <div className="practice-card__icon"><Icons.Camera /></div>
-                <div className="practice-card__num">02</div>
+                <h3 className="practice-card__title">Visual Storytelling</h3>
               </div>
-              <h3 className="practice-card__title">Visual Storytelling</h3>
               <p className="practice-card__desc">
                 Framing, composition, camera movement, and silence serve dramatic progression rather than decoration. Restrained cinematography designed to mirror the internal psychology of the narrative.
               </p>
@@ -584,11 +583,10 @@ export default function ServicesPage() {
             </div>
 
             <div className="practice-card cinematic-card">
-              <div className="practice-card__top">
+              <div className="practice-card__header">
                 <div className="practice-card__icon"><Icons.Script /></div>
-                <div className="practice-card__num">03</div>
+                <h3 className="practice-card__title">Dramaturgy &amp; Story</h3>
               </div>
-              <h3 className="practice-card__title">Dramaturgy &amp; Story</h3>
               <p className="practice-card__desc">
                 Developing screenplays with rigorous structural progression, dimensional character arcs, and thematic clarity. Exploring cross-cultural tensions, migration, identity, and family dynamics.
               </p>
