@@ -231,7 +231,7 @@
   backdrop-filter: blur(32px);
   -webkit-backdrop-filter: blur(32px);
   z-index: 180;
-  padding: calc(81px + 1.25rem) var(--gutter) 2rem;
+  padding: calc(81px + 2.5rem) var(--gutter) 2rem;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
