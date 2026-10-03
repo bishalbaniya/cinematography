@@ -8,7 +8,7 @@
   left: 0;
   right: 0;
   height: 98px;
-  z-index: 120;
+  z-index: 200;
   background: transparent;
   transition: height var(--duration-normal) var(--ease-out),
               background var(--duration-normal) var(--ease-out),
@@ -172,15 +172,16 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   width: 44px;
   height: 44px;
   padding: 10px;
-  z-index: 160;
+  z-index: 220;
   background: rgba(229, 142, 38, 0.08);
   border: 1px solid rgba(229, 142, 38, 0.28);
   border-radius: 8px;
   cursor: pointer;
+  position: relative;
   transition: all var(--duration-fast) var(--ease-out);
 }
 
@@ -190,9 +191,9 @@
 }
 
 .header__menu-btn--open {
-  background: rgba(229, 142, 38, 0.18);
+  background: rgba(229, 142, 38, 0.2);
   border-color: var(--gold-vibrant);
-  box-shadow: 0 0 12px rgba(229, 142, 38, 0.3);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
 }
 
 .header__menu-btn-line {
@@ -201,19 +202,22 @@
   height: 2px;
   background: var(--gold-light);
   border-radius: 2px;
-  transition: transform var(--duration-normal) var(--ease-out),
-              background-color var(--duration-fast) var(--ease-out),
-              opacity var(--duration-fast) var(--ease-out);
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
 .header__menu-btn--open .header__menu-btn-line:first-child {
-  transform: translateY(3.5px) rotate(45deg);
+  transform: translateY(4px) rotate(45deg);
   background: var(--gold-vibrant);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
 }
 
 .header__menu-btn--open .header__menu-btn-line:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
+  transform: translateY(-4px) rotate(-45deg);
   background: var(--gold-vibrant);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
 }
 
 /* ─── Mobile Menu Drawer ───────────── */
@@ -224,8 +228,8 @@
   background: rgba(10, 12, 17, 0.985);
   backdrop-filter: blur(32px);
   -webkit-backdrop-filter: blur(32px);
-  z-index: 140;
-  padding-top: 81px;
+  z-index: 180;
+  padding-top: calc(81px + 1.25rem);
   padding-bottom: max(2rem, env(safe-area-inset-bottom, 2rem));
   padding-left: var(--gutter);
   padding-right: var(--gutter);
@@ -345,8 +349,10 @@
     height: 81px;
   }
   .header--menu-open {
-    background: rgba(10, 12, 17, 0.98);
-    border-bottom: 1px solid rgba(229, 142, 38, 0.2);
+    background: rgba(10, 12, 17, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(229, 142, 38, 0.15);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
   }
   .header__logo-img {
