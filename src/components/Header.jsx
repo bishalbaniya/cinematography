@@ -151,12 +151,6 @@ export default function Header() {
               <span>→</span>
             </Link>
           </nav>
-
-          {/* Location & Brand Footer inside drawer */}
-          <div className="mobile-menu__footer">
-            <span className="mobile-menu__footer-tagline">FILM PRODUCTION SERVICES</span>
-            <span className="mobile-menu__footer-locations">SYDNEY (SYD) &bull; KATHMANDU (KTM)</span>
-          </div>
         </div>
       </div>
     </>
