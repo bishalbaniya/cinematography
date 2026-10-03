@@ -171,73 +171,70 @@
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
+  align-items: center;
+  gap: 5px;
   width: 44px;
   height: 44px;
-  padding: 8px;
-  z-index: 110;
-}
-
-.header__menu-btn-line {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--gold-light);
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.header__menu-btn--open .header__menu-btn-line:first-child {
-  transform: translateY(4px) rotate(45deg);
-}
-
-.header__menu-btn--open .header__menu-btn-line:last-child {
-  transform: translateY(-4px) rotate(-45deg);
-}
-
-/* ─── Mobile Menu ──────────────────── */
-.mobile-menu {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 12, 17, 0.98);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  z-index: 110;
-  padding: 5rem var(--gutter) 3rem;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--duration-normal) var(--ease-out);
-}
-
-.mobile-menu__close-btn {
-  position: absolute;
-  top: 1.5rem;
-  right: var(--gutter);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
-  background: rgba(229, 142, 38, 0.12);
-  border: 1px solid rgba(229, 142, 38, 0.35);
-  color: var(--gold-light);
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding: 10px;
+  z-index: 160;
+  background: rgba(229, 142, 38, 0.08);
+  border: 1px solid rgba(229, 142, 38, 0.28);
+  border-radius: 8px;
   cursor: pointer;
   transition: all var(--duration-fast) var(--ease-out);
 }
 
-.mobile-menu__close-btn:hover {
-  background: var(--gold-vibrant);
-  color: #000;
+.header__menu-btn:hover {
+  background: rgba(229, 142, 38, 0.16);
   border-color: var(--gold-vibrant);
-  box-shadow: 0 0 16px rgba(229, 142, 38, 0.4);
+}
+
+.header__menu-btn--open {
+  background: rgba(229, 142, 38, 0.18);
+  border-color: var(--gold-vibrant);
+  box-shadow: 0 0 12px rgba(229, 142, 38, 0.3);
+}
+
+.header__menu-btn-line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--gold-light);
+  border-radius: 2px;
+  transition: transform var(--duration-normal) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
+              opacity var(--duration-fast) var(--ease-out);
+}
+
+.header__menu-btn--open .header__menu-btn-line:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+  background: var(--gold-vibrant);
+}
+
+.header__menu-btn--open .header__menu-btn-line:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+  background: var(--gold-vibrant);
+}
+
+/* ─── Mobile Menu Drawer ───────────── */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 17, 0.985);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  z-index: 140;
+  padding-top: 81px;
+  padding-bottom: max(2rem, env(safe-area-inset-bottom, 2rem));
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: opacity var(--duration-normal) var(--ease-out);
 }
 
 .mobile-menu--open {
@@ -245,27 +242,101 @@
   pointer-events: auto;
 }
 
+.mobile-menu__ambient-glow {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(229, 142, 38, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.mobile-menu__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(100% - 10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 0 1rem;
+  margin: auto 0;
+}
+
 .mobile-menu__nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: clamp(1rem, 3.2vh, 1.8rem);
+  width: 100%;
 }
 
 .mobile-menu__link {
   font-family: var(--font-cinematic);
-  font-size: 2.4rem;
-  letter-spacing: 0.08em;
-  color: var(--text-white);
-  transition: color var(--duration-fast) var(--ease-out);
+  font-size: clamp(2rem, 5.5vh, 2.75rem);
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  position: relative;
+  transition: color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-.mobile-menu__link:hover {
+.mobile-menu__link:hover,
+.mobile-menu__link--active {
   color: var(--gold-vibrant);
+  transform: scale(1.04);
+}
+
+.mobile-menu__link--active::before {
+  content: '✦';
+  font-size: 0.75rem;
+  color: var(--gold-vibrant);
+  filter: drop-shadow(0 0 6px var(--gold-vibrant));
 }
 
 .mobile-menu__cta {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+  width: 100%;
+  max-width: 280px;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(229, 142, 38, 0.35);
+}
+
+.mobile-menu__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(229, 142, 38, 0.15);
+  width: 100%;
+  max-width: 280px;
+}
+
+.mobile-menu__footer-tagline {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.mobile-menu__footer-locations {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  text-transform: uppercase;
 }
 
 /* ─── Responsive ───────────────────── */
@@ -273,14 +344,19 @@
   .header {
     height: 81px;
   }
+  .header--menu-open {
+    background: rgba(10, 12, 17, 0.98);
+    border-bottom: 1px solid rgba(229, 142, 38, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  }
   .header__logo-img {
-    height: 62px;
+    height: 58px;
   }
   .header--scrolled {
     height: 68px;
   }
   .header--scrolled .header__logo-img {
-    height: 51px;
+    height: 48px;
   }
   .header__nav,
   .header__action {
