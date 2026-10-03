@@ -15,7 +15,6 @@ export default function PersonProfilePage() {
     } else {
       document.title = 'Profile Not Found — Gyan CineArt';
     }
-    window.scrollTo(0, 0);
   }, [person]);
 
   if (!person) {

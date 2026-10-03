@@ -10,7 +10,6 @@ export default function AboutPage() {
 
   useEffect(() => {
     document.title = 'About & People — Gyan CineArt';
-    window.scrollTo(0, 0);
   }, []);
 
   return (

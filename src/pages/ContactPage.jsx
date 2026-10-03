@@ -16,7 +16,6 @@ export default function ContactPage() {
 
   useEffect(() => {
     document.title = 'Contact — Gyan CineArt';
-    window.scrollTo(0, 0);
   }, []);
 
   const handleChange = (e) => {

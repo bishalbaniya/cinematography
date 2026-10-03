@@ -190,7 +190,6 @@ const services = [
     tagline: 'Character-Driven Narratives • Naturalistic Performance • Screenplay Treatments',
     summary: 'Directorial practice centered on character motivation, unspoken subtext, and emotionally complex human relationships rather than surface dialogue.',
     icon: Icons.Clapper,
-    accentGlow: 'rgba(245, 158, 11, 0.35)',
     capabilities: [
       {
         icon: Icons.Drama,
@@ -223,7 +222,6 @@ const services = [
     tagline: 'RED Authorized Partner Workflows • ARRI Systems • High-Altitude Terrains',
     summary: 'Approaching visual composition and naturalistic lighting as dramatic structure—delivering cinematic immersion in extreme remote environments and urban locations.',
     icon: Icons.Camera,
-    accentGlow: 'rgba(234, 88, 12, 0.35)',
     capabilities: [
       {
         icon: Icons.FilmRoll,
@@ -256,7 +254,6 @@ const services = [
     tagline: 'LED Volume Stages • Real-Time In-Camera VFX (ICVFX) • Virtual Pre-vis',
     summary: 'Merging live-action cinema lighting and optics with photorealistic real-time digital environments powered by Epic Games Unreal Engine.',
     icon: Icons.Virtual,
-    accentGlow: 'rgba(59, 130, 246, 0.35)',
     capabilities: [
       {
         icon: Icons.Cpu,
@@ -289,7 +286,6 @@ const services = [
     tagline: 'Brand Storytelling • Director-Led Commercials • Creative Campaigns',
     summary: 'High-profile commercial campaigns for advertising studios and global brands, uniting cinematic visual fidelity with strategic audience engagement.',
     icon: Icons.Commercial,
-    accentGlow: 'rgba(245, 158, 11, 0.35)',
     capabilities: [
       {
         icon: Icons.Clapper,
@@ -322,7 +318,6 @@ const services = [
     tagline: 'DaVinci Resolve Color • Editorial Montage • Dolby Master Delivery',
     summary: 'Meticulous post-production suites designed to protect narrative rhythm, look integrity, and emotional impact through to theatrical delivery.',
     icon: Icons.Palette,
-    accentGlow: 'rgba(168, 85, 247, 0.35)',
     capabilities: [
       {
         icon: Icons.Cut,
@@ -355,7 +350,6 @@ const services = [
     tagline: 'Australia–Nepal Infrastructure • Festival Roadmaps • Production Logistics',
     summary: 'Strategic packaging, location logistics, and festival pathways connecting filmmakers across Australia, South Asia, and premier international markets.',
     icon: Icons.Globe,
-    accentGlow: 'rgba(16, 185, 129, 0.35)',
     capabilities: [
       {
         icon: Icons.Globe,
@@ -388,7 +382,6 @@ export default function ServicesPage() {
 
   useEffect(() => {
     document.title = 'Filmmaking Services & Production Practice — Gyan CineArt';
-    window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -463,19 +456,13 @@ export default function ServicesPage() {
       </section>
 
       {/* 2. Core Services Grid (Visual Cards with Glowing Icons & Capability Micro-Cards) */}
-      <section className="services-showcase-section section" aria-label="Core Services">
+      <section className="services-showcase-section" aria-label="Core Services">
         <div className="container">
           <div className="services-cards-grid">
             {services.map((service) => {
               const ServiceIcon = service.icon;
               return (
                 <article key={service.title} className="sp-card cinematic-card">
-                  {/* Card Top Glow & Ambient Flare */}
-                  <div
-                    className="sp-card__ambient-glow"
-                    style={{ background: `radial-gradient(circle at 50% 0%, ${service.accentGlow} 0%, transparent 70%)` }}
-                  />
-
                   {/* Header Row: Category Kicker + (Icon Badge & Title on Same Line) */}
                   <div className="sp-card__top">
                     <span className="sp-card__category">{service.category}</span>
@@ -614,8 +601,10 @@ export default function ServicesPage() {
 
           <div className="pipeline-flow-grid">
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__num">PHASE 01</div>
-              <div className="pipeline-step__icon"><Icons.Script /></div>
+              <div className="pipeline-step__header">
+                <div className="pipeline-step__icon"><Icons.Script /></div>
+                <span className="pipeline-step__num">PHASE 01</span>
+              </div>
               <h3 className="pipeline-step__title">Development &amp; Script</h3>
               <p className="pipeline-step__desc">Concept ideation, beat outlining, treatments, and final shooting screenplay revisions.</p>
             </div>
@@ -623,8 +612,10 @@ export default function ServicesPage() {
             <div className="pipeline-step-arrow">➔</div>
 
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__num">PHASE 02</div>
-              <div className="pipeline-step__icon"><Icons.Layers /></div>
+              <div className="pipeline-step__header">
+                <div className="pipeline-step__icon"><Icons.Layers /></div>
+                <span className="pipeline-step__num">PHASE 02</span>
+              </div>
               <h3 className="pipeline-step__title">Pre-Production &amp; Tech-Vis</h3>
               <p className="pipeline-step__desc">Casting, rehearsals, location scouting, virtual pre-vis, and crew logistics.</p>
             </div>
@@ -632,8 +623,10 @@ export default function ServicesPage() {
             <div className="pipeline-step-arrow">➔</div>
 
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__num">PHASE 03</div>
-              <div className="pipeline-step__icon"><Icons.Camera /></div>
+              <div className="pipeline-step__header">
+                <div className="pipeline-step__icon"><Icons.Camera /></div>
+                <span className="pipeline-step__num">PHASE 03</span>
+              </div>
               <h3 className="pipeline-step__title">Principal Photography</h3>
               <p className="pipeline-step__desc">Directorial execution, RED &amp; ARRI systems, disciplined lighting, and on-set operations.</p>
             </div>
@@ -641,8 +634,10 @@ export default function ServicesPage() {
             <div className="pipeline-step-arrow">➔</div>
 
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__num">PHASE 04</div>
-              <div className="pipeline-step__icon"><Icons.Virtual /></div>
+              <div className="pipeline-step__header">
+                <div className="pipeline-step__icon"><Icons.Virtual /></div>
+                <span className="pipeline-step__num">PHASE 04</span>
+              </div>
               <h3 className="pipeline-step__title">Virtual &amp; VFX Stages</h3>
               <p className="pipeline-step__desc">Unreal Engine 5 LED volume stages, real-time ICVFX, and CG environment integration.</p>
             </div>
@@ -650,8 +645,10 @@ export default function ServicesPage() {
             <div className="pipeline-step-arrow">➔</div>
 
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__num">PHASE 05</div>
-              <div className="pipeline-step__icon"><Icons.Palette /></div>
+              <div className="pipeline-step__header">
+                <div className="pipeline-step__icon"><Icons.Palette /></div>
+                <span className="pipeline-step__num">PHASE 05</span>
+              </div>
               <h3 className="pipeline-step__title">Post, Color &amp; DCP</h3>
               <p className="pipeline-step__desc">Editorial montage, DaVinci Resolve color mastering, Dolby sound, and theatrical delivery.</p>
             </div>

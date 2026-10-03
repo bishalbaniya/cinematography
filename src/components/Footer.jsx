@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { siteData } from '../data/siteData';
 import './Footer.css';
 
@@ -28,8 +28,11 @@ const socialIcons = {
 };
 
 export default function Footer() {
+  const location = useLocation();
   const handleLogoClick = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (

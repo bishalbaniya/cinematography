@@ -73,7 +73,6 @@ export default function ProjectCaseStudyPage() {
     } else {
       document.title = 'Project Not Found — Gyan CineArt';
     }
-    window.scrollTo(0, 0);
   }, [project]);
 
   if (!project) {

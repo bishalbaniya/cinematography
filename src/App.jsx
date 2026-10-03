@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CinematicParticles from './components/CinematicParticles';
@@ -13,13 +12,7 @@ import ProjectCaseStudyPage from './pages/ProjectCaseStudyPage';
 import ContactPage from './pages/ContactPage';
 import BlogPage from './pages/BlogPage';
 
-function ScrollReset() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-}
+
 
 function ConditionalHeader() {
   const { pathname } = useLocation();
@@ -40,7 +33,6 @@ function ConditionalFooter() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollReset />
       <CinematicParticles />
       <ConditionalHeader />
       <Routes>

@@ -16,7 +16,6 @@ export default function PlaceholderPage() {
 
   useEffect(() => {
     document.title = `${heading} — Gyan CineArt`;
-    window.scrollTo(0, 0);
   }, [heading]);
 
   return (

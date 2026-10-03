@@ -69,7 +69,6 @@ export default function PortfolioPage() {
 
   useEffect(() => {
     document.title = 'Portfolio & Selected Works — Gyan CineArt';
-    window.scrollTo(0, 0);
   }, []);
 
   const projects = siteData.projects || [];

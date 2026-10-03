@@ -46,7 +46,7 @@ export default function Header() {
             to="/"
             className="header__logo"
             aria-label="Gyan CineArt — Home"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onClick={() => { if (location.pathname === '/') { window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
           >
             <img
               src="/images/logo.webp"
