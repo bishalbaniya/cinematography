@@ -19,6 +19,7 @@ export default function ProjectItem({ project, reverse = false }) {
             className="project-card__img"
             style={{ objectPosition: project.imagePosition || (project.id === 'prakash' ? 'top center' : 'center') }}
             loading="lazy"
+            decoding="async"
           />
           <div className="project-card__image-overlay" />
           <span className="project-card__badge-role">{project.role}</span>

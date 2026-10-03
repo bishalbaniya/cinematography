@@ -49,6 +49,10 @@ export default function Footer() {
               src="/images/logo.webp"
               alt="Gyan CineArt — Film Production Services"
               className="footer__logo-img"
+              width="180"
+              height="52"
+              loading="lazy"
+              decoding="async"
             />
           </Link>
           <p className="footer__brand-desc">

@@ -202,6 +202,8 @@ export default function ProjectCaseStudyPage() {
                 alt={project.alt || project.title}
                 className="project-study__portrait-img"
                 style={{ objectPosition: project.imagePosition || 'center' }}
+                fetchPriority="high"
+                decoding="async"
               />
               <div className="project-study__portrait-gradient-overlay" />
               <div className="project-study__portrait-glow" />
@@ -317,7 +319,7 @@ export default function ProjectCaseStudyPage() {
               {project.btsGallery.map((item, btsIdx) => (
                 <div key={btsIdx} className="project-study__bts-photo-card cinematic-card">
                   <div className="project-study__bts-photo-wrap">
-                    <img src={item.src} alt={item.caption || project.title} loading="lazy" />
+                    <img src={item.src} alt={item.caption || project.title} loading="lazy" decoding="async" />
                   </div>
                 </div>
               ))}
@@ -388,7 +390,7 @@ export default function ProjectCaseStudyPage() {
 
             <div className="modal-trailer-view">
               <div className="modal-trailer__player">
-                <img src={project.image} alt={project.title} className="modal-trailer__poster" />
+                <img src={project.image} alt={project.title} className="modal-trailer__poster" loading="lazy" decoding="async" />
                 <div className="modal-trailer__backdrop">
                   <div className="play-pulse-circle">
                     <Icons.Play />

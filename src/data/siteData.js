@@ -14,7 +14,10 @@ export const siteData = {
   },
 
   hero: {
-    image: '/images/hero.jpeg',
+    image: '/images/hero.webp',
+    imageAvif: '/images/hero.avif',
+    srcsetWebp: '/images/hero-768.webp 768w, /images/hero-1280.webp 1280w, /images/hero.webp 1920w',
+    srcsetAvif: '/images/hero-768.avif 768w, /images/hero-1280.avif 1280w, /images/hero.avif 1920w',
     alt: 'Film production behind the scenes — cinematic lighting on set',
   },
 
@@ -115,7 +118,7 @@ export const siteData = {
       tools: ['ARRI Alexa Mini LF', 'Ultra Primes', 'High-Altitude Rigging', 'DCI 4K DCP'],
       btsGallery: [
         {
-          src: '/images/bts-jumla.jpg',
+          src: '/images/bts-jumla.webp',
           caption: 'High-Altitude ARRI Rigging & Village Scene Rehearsal in Jumla',
           sub: 'Directorial blocking in sub-zero Himalayan mountain weather with ARRI Alexa Mini LF'
         },
@@ -157,7 +160,7 @@ export const siteData = {
       tools: ['Cinema Verité Camera Rig', 'Prime Glass', 'Live Operating Suite Audio', 'DaVinci Resolve'],
       btsGallery: [
         {
-          src: '/images/bts-heart-box.jpg',
+          src: '/images/bts-heart-box.webp',
           caption: 'Cinema Verité Inside St Vincent’s Cardiac Surgical Theatre',
           sub: 'Filming A/Prof. Kumud Dhital during revolutionary DCD heart perfusion'
         },
@@ -198,7 +201,7 @@ export const siteData = {
       tools: ['Unreal Engine 5', 'RED V-Raptor', 'LED Volume Stages', 'OptiTrack', 'DMX Lighting'],
       btsGallery: [
         {
-          src: '/images/bts-virtual-stage.jpg',
+          src: '/images/bts-virtual-stage.webp',
           caption: 'Real-Time ICVFX on Curved LED Volume with RED Tracking',
           sub: 'Unreal Engine 5 photorealistic parallax and synchronized studio lighting'
         },
@@ -239,17 +242,17 @@ export const siteData = {
       tools: ['Final Draft', 'Directorial Rehearsal Methods', 'Anamorphic Cinema Glass', '4K Master'],
       btsGallery: [
         {
-          src: '/images/bts-commercial.jpg',
+          src: '/images/bts-commercial.webp',
           caption: 'Directorial Actor Coaching & Rehearsal Framework in Sydney Studio',
           sub: 'Developing emotional subtext and dramatic progression prior to principal photography'
         },
         {
-          src: '/images/hero.jpeg',
+          src: '/images/hero.webp',
           caption: 'Cinematic Mood Board & Visual Atmosphere Development',
           sub: 'Exploring the visual language of diaspora isolation and cultural belonging'
         }
       ],
-      image: '/images/hero.jpeg',
+      image: '/images/hero.webp',
       alt: 'Silence Between Us — Feature Film in Development',
       link: '/portfolio',
       featured: true,
@@ -280,7 +283,7 @@ export const siteData = {
       tools: ['RED Komodo', 'ARRI Alexa Mini', 'DaVinci Resolve Studio', 'Studio Lighting Rigs'],
       btsGallery: [
         {
-          src: '/images/bts-commercial.jpg',
+          src: '/images/bts-commercial.webp',
           caption: 'High-End Studio Multicam Setup & Wireless Video Village',
           sub: 'Precision lighting grid and real-time client monitor village'
         },
@@ -321,7 +324,7 @@ export const siteData = {
       tools: ['Ruggedized RED Packages', 'Solar Generator Stations', 'Local Fixer Network', 'Drone 4K HDR'],
       btsGallery: [
         {
-          src: '/images/bts-jumla.jpg',
+          src: '/images/bts-jumla.webp',
           caption: 'Field Expedition Camera Unit on Steep Mountain Terrain',
           sub: 'Off-grid battery conditioning and ruggedized cinema rigging at high altitudes'
         },
@@ -898,7 +901,7 @@ export const siteData = {
       authorRole: 'Director of Photography',
       excerpt:
         'Why vintage glass coatings, oval bokeh, and controlled horizontal flares elevate emotional tension in remote mountain environments.',
-      image: '/images/bts-jumla.jpg',
+      image: '/images/bts-jumla.webp',
       link: '/blog',
       featured: false,
       tags: ['Lenses', 'Anamorphic', 'Optical Distortion', 'Film Emulation'],
@@ -945,7 +948,7 @@ export const siteData = {
       authorRole: 'Executive Producer',
       excerpt:
         'A strategic breakdown of international film permits, currency regulations, remote fixer networks, and tier-one festival distribution pipelines.',
-      image: '/images/bts-virtual-stage.jpg',
+      image: '/images/bts-virtual-stage.webp',
       link: '/blog',
       featured: false,
       tags: ['Co-Production', 'Film Permits', 'Distribution', 'Festival Strategy'],
@@ -992,7 +995,7 @@ export const siteData = {
       authorRole: 'Commercial Director',
       excerpt:
         'Managing agency client expectations, multicam live monitoring, and lighting setups during 12-hour high-turnaround studio soundstage days.',
-      image: '/images/bts-commercial.jpg',
+      image: '/images/bts-commercial.webp',
       link: '/blog',
       featured: false,
       tags: ['Commercials', 'Soundstage', 'Agency Workflows', 'Lighting Rigs'],

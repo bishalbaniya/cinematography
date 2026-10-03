@@ -15,12 +15,28 @@ export default function Hero() {
     <section className={`hero ${loaded ? 'hero--loaded' : ''}`} aria-label="Hero">
       {/* Background image with cinematic warm lighting */}
       <div className="hero__bg">
-        <img
-          src={siteData.hero.image}
-          alt={siteData.hero.alt}
-          className="hero__bg-img"
-          fetchPriority="high"
-        />
+        <picture className="hero__picture">
+          <source
+            type="image/avif"
+            srcSet={siteData.hero.srcsetAvif}
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet={siteData.hero.srcsetWebp}
+            sizes="100vw"
+          />
+          <img
+            src={siteData.hero.image}
+            alt={siteData.hero.alt}
+            className="hero__bg-img"
+            fetchPriority="high"
+            decoding="async"
+            width="1920"
+            height="1280"
+            onLoad={() => setLoaded(true)}
+          />
+        </picture>
         <div className="hero__overlay" />
       </div>
 

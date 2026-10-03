@@ -46,7 +46,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`header ${scrolled ? 'header--scrolled' : ''} ${loaded ? 'header--loaded' : ''}`}
+        className={`header ${scrolled ? 'header--scrolled' : ''} ${loaded ? 'header--loaded' : ''} ${menuOpen ? 'header--menu-open' : ''}`}
         role="banner"
       >
         <div className="header__inner container">
@@ -55,12 +55,18 @@ export default function Header() {
             to="/"
             className="header__logo"
             aria-label="Gyan CineArt — Home"
-            onClick={() => handleSamePageScroll('/')}
+            onClick={() => {
+              if (menuOpen) setMenuOpen(false);
+              handleSamePageScroll('/');
+            }}
           >
             <img
               src="/images/logo.webp"
               alt="Gyan CineArt — Film Production Services"
               className="header__logo-img"
+              width="180"
+              height="52"
+              decoding="async"
             />
           </Link>
 
@@ -90,13 +96,14 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle — Single clean X button when open */}
           <button
+            type="button"
             className={`header__menu-btn ${menuOpen ? 'header__menu-btn--open' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             <span className="header__menu-btn-line" />
             <span className="header__menu-btn-line" />
@@ -112,43 +119,45 @@ export default function Header() {
         aria-modal="true"
         aria-label="Navigation menu"
       >
-        <button
-          type="button"
-          className="mobile-menu__close-btn"
-          onClick={() => setMenuOpen(false)}
-          aria-label="Close menu"
-        >
-          <span>✕</span>
-          <span>CLOSE</span>
-        </button>
+        {/* Ambient background glow */}
+        <div className="mobile-menu__ambient-glow" aria-hidden="true" />
 
-        <nav className="mobile-menu__nav" aria-label="Mobile navigation">
-          {navLinks.map((item, i) => (
+        <div className="mobile-menu__content">
+          <nav className="mobile-menu__nav" aria-label="Mobile navigation">
+            {navLinks.map((item, i) => (
+              <Link
+                key={item.label}
+                to={item.path}
+                className={`mobile-menu__link ${location.pathname === item.path ? 'mobile-menu__link--active' : ''}`}
+                style={{ transitionDelay: menuOpen ? `${0.08 + i * 0.05}s` : '0s' }}
+                onClick={() => {
+                  setMenuOpen(false);
+                  handleSamePageScroll(item.path);
+                }}
+              >
+                {item.label}
+              </Link>
+            ))}
+
             <Link
-              key={item.label}
-              to={item.path}
-              className={`mobile-menu__link ${location.pathname === item.path ? 'mobile-menu__link--active' : ''}`}
-              style={{ transitionDelay: menuOpen ? `${0.1 + i * 0.08}s` : '0s' }}
+              to="/contact"
+              className="btn-gold-primary mobile-menu__cta"
               onClick={() => {
                 setMenuOpen(false);
-                handleSamePageScroll(item.path);
+                handleSamePageScroll('/contact');
               }}
             >
-              {item.label}
+              <span>GET IN TOUCH</span>
+              <span>→</span>
             </Link>
-          ))}
-          <Link
-            to="/contact"
-            className="btn-gold-primary mobile-menu__cta"
-            onClick={() => {
-              setMenuOpen(false);
-              handleSamePageScroll('/contact');
-            }}
-          >
-            <span>GET IN TOUCH</span>
-            <span>→</span>
-          </Link>
-        </nav>
+          </nav>
+
+          {/* Location & Brand Footer inside drawer */}
+          <div className="mobile-menu__footer">
+            <span className="mobile-menu__footer-tagline">FILM PRODUCTION SERVICES</span>
+            <span className="mobile-menu__footer-locations">SYDNEY (SYD) &bull; KATHMANDU (KTM)</span>
+          </div>
+        </div>
       </div>
     </>
   );

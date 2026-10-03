@@ -145,6 +145,8 @@ export default function BlogPage() {
                   alt={featuredArticle.title}
                   className="featured-card__img"
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                 />
                 <div className="featured-card__overlay" />
                 <span className="featured-card__badge">
@@ -238,6 +240,7 @@ export default function BlogPage() {
                     alt={article.title}
                     className="item-card__img"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="item-card__overlay" />
                   <span className="item-card__badge">{article.category}</span>
@@ -388,6 +391,8 @@ export default function BlogPage() {
               <img
                 src={activeArticle.image}
                 alt={activeArticle.title}
+                loading="lazy"
+                decoding="async"
               />
               <div className="blog-modal-hero-gradient" />
             </div>

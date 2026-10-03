@@ -30,6 +30,7 @@ function PersonCard({ person, reverse = false }) {
             alt={person.alt || person.name}
             className="person-card__img"
             loading="lazy"
+            decoding="async"
           />
           <div className="person-card__image-overlay" />
           <span className="person-card__badge-role">{person.role}</span>

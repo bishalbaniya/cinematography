@@ -44,6 +44,7 @@ export default function BlogSection() {
                   alt={post.title}
                   className="blog-card__img"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="blog-card__overlay" />
                 <span className="blog-card__badge">{post.category}</span>

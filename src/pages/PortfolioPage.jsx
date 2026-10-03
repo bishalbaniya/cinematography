@@ -188,6 +188,7 @@ export default function PortfolioPage() {
                       className="portfolio-card__image"
                       style={{ objectPosition: project.imagePosition || 'center' }}
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="portfolio-card__overlay" />
                     <span className="portfolio-card__role-badge">{project.role}</span>
@@ -311,7 +312,7 @@ export default function PortfolioPage() {
             {modalType === 'trailer' ? (
               <div className="modal-trailer-view">
                 <div className="modal-trailer__player">
-                  <img src={selectedProject.image} alt={selectedProject.title} className="modal-trailer__poster" />
+                  <img src={selectedProject.image} alt={selectedProject.title} className="modal-trailer__poster" loading="lazy" decoding="async" />
                   <div className="modal-trailer__backdrop">
                     <div className="play-pulse-circle">
                       <Icons.Play />
@@ -345,7 +346,7 @@ export default function PortfolioPage() {
 
                 {/* Hero Banner (Compact & Crisp) */}
                 <div className="modal-hero-image">
-                  <img src={selectedProject.image} alt={selectedProject.title} />
+                  <img src={selectedProject.image} alt={selectedProject.title} loading="lazy" decoding="async" />
                   <div className="modal-hero-gradient" />
                 </div>
 
@@ -422,7 +423,7 @@ export default function PortfolioPage() {
                       {selectedProject.btsGallery.map((item, btsIdx) => (
                         <div key={btsIdx} className="modal-bts-card">
                           <div className="modal-bts-img-wrap">
-                            <img src={item.src} alt={item.caption || selectedProject.title} loading="lazy" />
+                            <img src={item.src} alt={item.caption || selectedProject.title} loading="lazy" decoding="async" />
                           </div>
                         </div>
                       ))}

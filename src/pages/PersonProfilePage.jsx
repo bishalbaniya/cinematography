@@ -113,6 +113,8 @@ export default function PersonProfilePage() {
                 src={person.image}
                 alt={person.alt || person.name}
                 className="person-profile__portrait-img"
+                fetchPriority="high"
+                decoding="async"
               />
               <div className="person-profile__portrait-gradient-overlay" />
               <div className="person-profile__portrait-glow" />

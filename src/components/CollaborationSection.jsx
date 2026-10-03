@@ -39,6 +39,7 @@ export default function CollaborationSection() {
             alt={collaboration.imageAlt}
             className="collab__img"
             loading="lazy"
+            decoding="async"
           />
           {/* Decorative overlay with location route badge */}
           <div className="collab__image-overlay">
