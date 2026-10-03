@@ -7,6 +7,7 @@ import BackToTop from './components/BackToTop';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import PersonProfilePage from './pages/PersonProfilePage';
+import ServicesPage from './pages/ServicesPage';
 import ContactPage from './pages/ContactPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 
@@ -45,7 +46,7 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/people/:id" element={<PersonProfilePage />} />
         <Route path="/people" element={<Navigate to="/about" replace />} />
-        <Route path="/services" element={<PlaceholderPage />} />
+        <Route path="/services" element={<ServicesPage />} />
         <Route path="/portfolio" element={<PlaceholderPage />} />
         <Route path="/work" element={<Navigate to="/portfolio" replace />} />
         <Route path="/blog" element={<PlaceholderPage />} />

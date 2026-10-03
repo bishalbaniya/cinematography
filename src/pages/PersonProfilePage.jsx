@@ -67,14 +67,15 @@ export default function PersonProfilePage() {
         {/* 1. Header Hero Area */}
         <div className="person-profile__hero">
           <div className="person-profile__hero-info">
-            {person.currentProject && (
-              <div className="person-profile__eyebrow">
-                <span className="person-profile__eyebrow-accent">✦</span>
-                <span>{person.currentProject.title}</span>
-                <span className="person-profile__eyebrow-sep">|</span>
-                <span className="person-profile__eyebrow-role">{person.currentProject.role}</span>
-              </div>
-            )}
+            <div className="person-profile__eyebrow">
+              <span className="person-profile__eyebrow-pill">{person.department || 'CINEMA ARTIST'}</span>
+              {person.experience && (
+                <span className="person-profile__eyebrow-exp">{person.experience}</span>
+              )}
+              {person.location && (
+                <span className="person-profile__eyebrow-loc">📍 {person.location}</span>
+              )}
+            </div>
 
             <h1 className="cinema-heading person-profile__name">
               {person.name}<span className="accent-dot">.</span>
@@ -84,23 +85,43 @@ export default function PersonProfilePage() {
               <span className="person-profile__role-main">{person.role}</span>
             </div>
 
+            {person.labels && person.labels.length > 0 && (
+              <div className="person-profile__labels-row">
+                {person.labels.map((lbl) => (
+                  <span key={lbl} className="person-profile__label-tag">{lbl}</span>
+                ))}
+              </div>
+            )}
+
             {/* Narrative Bio Paragraphs */}
             <div className="person-profile__bio-paragraphs">
               {(person.paragraphs || [person.shortBio]).map((p, idx) => (
-                <p key={idx} className="person-profile__bio-p">{p}</p>
+                <p
+                  key={idx}
+                  className={`person-profile__bio-p ${idx === 0 ? 'person-profile__bio-p--lead' : ''}`}
+                >
+                  {p}
+                </p>
               ))}
             </div>
           </div>
 
           {/* Portrait Image */}
           <div className="person-profile__portrait-wrap">
+            <div className="person-profile__portrait-backdrop-glow" />
             <div className="person-profile__portrait-card">
               <img
                 src={person.image}
                 alt={person.alt || person.name}
                 className="person-profile__portrait-img"
               />
+              <div className="person-profile__portrait-gradient-overlay" />
               <div className="person-profile__portrait-glow" />
+              {person.department && (
+                <div className="person-profile__portrait-corner-badge">
+                  <span>{person.department}</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -132,14 +153,16 @@ export default function PersonProfilePage() {
                 </svg>
               </div>
               <div>
-                <span className="person-profile__section-eyebrow">CURRENT PROJECT</span>
+                <span className="person-profile__section-eyebrow">FEATURE IN DEVELOPMENT</span>
                 <h2 className="person-profile__card-title">{person.currentProject.title}</h2>
               </div>
               {person.currentProject.status && (
                 <span className="person-profile__status-badge">{person.currentProject.status}</span>
               )}
             </div>
-            <p className="person-profile__project-role">ROLE: {person.currentProject.role}</p>
+            <p className="person-profile__project-role">
+              <span className="person-profile__role-tag">ROLE &amp; RESPONSIBILITY:</span> {person.currentProject.role}
+            </p>
             <p className="person-profile__project-desc">{person.currentProject.desc}</p>
           </section>
         )}
@@ -161,11 +184,13 @@ export default function PersonProfilePage() {
                 </svg>
               </div>
               <div>
-                <span className="person-profile__section-eyebrow">FEATURE FILM EXPERIENCE</span>
+                <span className="person-profile__section-eyebrow">FEATURE FILM &amp; PRODUCTION CREDITS</span>
                 <h2 className="person-profile__card-title">{person.featureExperience.title}</h2>
               </div>
             </div>
-            <p className="person-profile__project-role">{person.featureExperience.role}</p>
+            <p className="person-profile__project-role">
+              <span className="person-profile__role-tag">CREDIT:</span> {person.featureExperience.role}
+            </p>
             <p className="person-profile__project-desc">{person.featureExperience.desc}</p>
 
             {/* Awards Laurels */}
