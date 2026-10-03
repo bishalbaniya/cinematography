@@ -29,9 +29,13 @@ const socialIcons = {
 
 export default function Footer() {
   const location = useLocation();
-  const handleLogoClick = () => {
-    if (location.pathname === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const handleNavClick = (path) => () => {
+    if (location.pathname === path) {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
     }
   };
 
@@ -40,7 +44,7 @@ export default function Footer() {
       <div className="footer__inner container">
         {/* Brand */}
         <div className="footer__brand">
-          <Link to="/" className="footer__logo" aria-label="Gyan CineArt — Home" onClick={handleLogoClick}>
+          <Link to="/" className="footer__logo" aria-label="Gyan CineArt — Home" onClick={handleNavClick('/')}>
             <img
               src="/images/logo.webp"
               alt="Gyan CineArt — Film Production Services"
@@ -55,11 +59,11 @@ export default function Footer() {
         {/* Navigation */}
         <nav className="footer__col" aria-label="Footer navigation">
           <span className="footer__col-heading">EXPLORE</span>
-          <Link to="/about" className="footer__link">About Gyan CineArt</Link>
-          <Link to="/services" className="footer__link">Production Services</Link>
-          <Link to="/portfolio" className="footer__link">Film Portfolio</Link>
-          <Link to="/blog" className="footer__link">Blog</Link>
-          <Link to="/contact" className="footer__link">Contact &amp; Bookings</Link>
+          <Link to="/about" className="footer__link" onClick={handleNavClick('/about')}>About Gyan CineArt</Link>
+          <Link to="/services" className="footer__link" onClick={handleNavClick('/services')}>Production Services</Link>
+          <Link to="/portfolio" className="footer__link" onClick={handleNavClick('/portfolio')}>Film Portfolio</Link>
+          <Link to="/blog" className="footer__link" onClick={handleNavClick('/blog')}>Blog</Link>
+          <Link to="/contact" className="footer__link" onClick={handleNavClick('/contact')}>Contact &amp; Bookings</Link>
         </nav>
 
         {/* Social */}

@@ -34,6 +34,15 @@ export default function Header() {
 
   const navLinks = siteData.nav;
 
+  const handleSamePageScroll = (path) => {
+    if (location.pathname === path) {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
     <>
       <header
@@ -46,7 +55,7 @@ export default function Header() {
             to="/"
             className="header__logo"
             aria-label="Gyan CineArt — Home"
-            onClick={() => { if (location.pathname === '/') { window.scrollTo({ top: 0, behavior: 'smooth' }); } }}
+            onClick={() => handleSamePageScroll('/')}
           >
             <img
               src="/images/logo.webp"
@@ -62,6 +71,7 @@ export default function Header() {
                 key={item.label}
                 to={item.path}
                 className={`header__nav-link ${location.pathname === item.path ? 'header__nav-link--active' : ''}`}
+                onClick={() => handleSamePageScroll(item.path)}
               >
                 {item.label}
               </Link>
@@ -70,7 +80,11 @@ export default function Header() {
 
           {/* Action Button */}
           <div className="header__action">
-            <Link to="/contact" className="header__contact-btn">
+            <Link
+              to="/contact"
+              className="header__contact-btn"
+              onClick={() => handleSamePageScroll('/contact')}
+            >
               <span>GET IN TOUCH</span>
               <span className="header__contact-arrow">→</span>
             </Link>
@@ -115,7 +129,10 @@ export default function Header() {
               to={item.path}
               className={`mobile-menu__link ${location.pathname === item.path ? 'mobile-menu__link--active' : ''}`}
               style={{ transitionDelay: menuOpen ? `${0.1 + i * 0.08}s` : '0s' }}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setMenuOpen(false);
+                handleSamePageScroll(item.path);
+              }}
             >
               {item.label}
             </Link>
@@ -123,7 +140,10 @@ export default function Header() {
           <Link
             to="/contact"
             className="btn-gold-primary mobile-menu__cta"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => {
+              setMenuOpen(false);
+              handleSamePageScroll('/contact');
+            }}
           >
             <span>GET IN TOUCH</span>
             <span>→</span>

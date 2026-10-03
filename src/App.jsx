@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CinematicParticles from './components/CinematicParticles';
@@ -11,8 +12,6 @@ import PortfolioPage from './pages/PortfolioPage';
 import ProjectCaseStudyPage from './pages/ProjectCaseStudyPage';
 import ContactPage from './pages/ContactPage';
 import BlogPage from './pages/BlogPage';
-
-
 
 function ConditionalHeader() {
   const { pathname } = useLocation();
@@ -33,6 +32,7 @@ function ConditionalFooter() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <CinematicParticles />
       <ConditionalHeader />
       <Routes>
