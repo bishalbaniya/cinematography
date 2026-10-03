@@ -231,9 +231,9 @@
   backdrop-filter: blur(32px);
   -webkit-backdrop-filter: blur(32px);
   z-index: 180;
-  padding: 81px var(--gutter) 1.5rem;
+  padding: calc(81px + 1.25rem) var(--gutter) 2rem;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   opacity: 0;
   pointer-events: none;
@@ -248,25 +248,24 @@
 
 .mobile-menu__ambient-glow {
   position: absolute;
-  top: 35%;
+  top: 30%;
   left: 50%;
-  transform: translate(-50%, -35%);
-  width: 260px;
-  height: 260px;
+  transform: translate(-50%, -30%);
+  width: 320px;
+  height: 320px;
   background: radial-gradient(circle, rgba(229, 142, 38, 0.12) 0%, transparent 70%);
   pointer-events: none;
-  filter: blur(40px);
+  filter: blur(50px);
 }
 
 .mobile-menu__content {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 340px;
-  height: 100%;
+  max-width: 380px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
 }
 
@@ -274,24 +273,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(0.7rem, 2vh, 1.35rem);
+  justify-content: flex-start;
+  gap: clamp(1.1rem, 2.7vh, 1.85rem);
   width: 100%;
 }
 
 .mobile-menu__link {
   font-family: var(--font-cinematic);
-  font-size: clamp(1.65rem, 4.2vh, 2.25rem);
-  line-height: 1.05;
-  letter-spacing: 0.1em;
+  font-size: clamp(2.1rem, 4.8vh, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: 0.12em;
   color: var(--text-secondary);
   position: relative;
   transition: color var(--duration-fast) var(--ease-out),
               transform var(--duration-fast) var(--ease-out);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.1rem 0;
+  gap: 0.6rem;
+  padding: 0.2rem 0;
 }
 
 .mobile-menu__link:hover,
@@ -302,17 +301,18 @@
 
 .mobile-menu__link--active::before {
   content: '✦';
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--gold-vibrant);
-  filter: drop-shadow(0 0 6px var(--gold-vibrant));
+  filter: drop-shadow(0 0 8px var(--gold-vibrant));
 }
 
 .mobile-menu__cta {
-  margin-top: clamp(0.75rem, 2vh, 1.35rem);
+  margin-top: clamp(1.2rem, 3.2vh, 2.2rem);
   width: 100%;
-  max-width: 260px;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.82rem;
+  max-width: 280px;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
   justify-content: center;
   box-shadow: 0 6px 24px rgba(229, 142, 38, 0.35);
 }
