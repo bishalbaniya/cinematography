@@ -78,6 +78,13 @@ export const siteData = {
       description:
         'Strategic festival submissions, trailer production, theatrical delivery, and international digital distribution.',
     },
+    {
+      id: 'virtual-production',
+      number: '06',
+      title: 'Virtual Production & ICVFX',
+      description:
+        'In-camera visual effects (ICVFX) powered by Unreal Engine 5 on real-time LED volume stages in Sydney.',
+    },
   ],
 
   stats: [
@@ -117,6 +124,7 @@ export const siteData = {
       year: '2022',
       runtime: '135 Mins',
       cameraOptics: 'ARRI Alexa Mini LF · Ultra Primes',
+      trailerYoutubeUrl: 'https://www.youtube.com/embed/GCaqNxKXwNw?autoplay=1&rel=0&modestbranding=1',
       description:
         'A critically acclaimed social drama following a young man from a remote Himalayan village who dreams of becoming a schoolteacher, battling systemic barriers, institutional corruption, and caste prejudice in Nepal’s rugged Karnali region.',
       impact:
@@ -129,16 +137,12 @@ export const siteData = {
       ],
       tools: ['ARRI Alexa Mini LF', 'Ultra Primes', 'High-Altitude Rigging', 'DCI 4K DCP'],
       btsGallery: [
-        {
-          src: '/images/bts-jumla.webp',
-          caption: 'High-Altitude ARRI Rigging & Village Scene Rehearsal in Jumla',
-          sub: 'Directorial blocking in sub-zero Himalayan mountain weather with ARRI Alexa Mini LF'
-        },
-        {
-          src: '/images/prakash-real.webp',
-          caption: 'On-Location Directorial Unit & Mountain Community Logistics',
-          sub: 'Authentic village casting and local community collaboration in Karnali'
-        }
+        { src: '/images/bts-jumla.webp', caption: 'High-Altitude ARRI Rigging in Jumla' },
+        { src: '/images/prakash-real.webp', caption: 'On-Location Directorial Unit & Mountain Community Logistics' },
+        { src: '/images/project-01.webp', caption: 'High Himalayan Mountain Ridge Logistics' },
+        { src: '/images/bts-heart-box.webp', caption: 'Cinema Verité Field Rigging' },
+        { src: '/images/bts-commercial.webp', caption: 'Directorial Coaching & Scene Rehearsals' },
+        { src: '/images/hero.webp', caption: 'Atmospheric Lighting & Mountain Blocking' },
       ],
       image: '/images/prakash-real.webp',
       imagePosition: 'top center',
@@ -171,16 +175,12 @@ export const siteData = {
       ],
       tools: ['Cinema Verité Camera Rig', 'Prime Glass', 'Live Operating Suite Audio', 'DaVinci Resolve'],
       btsGallery: [
-        {
-          src: '/images/bts-heart-box.webp',
-          caption: 'Cinema Verité Inside St Vincent’s Cardiac Surgical Theatre',
-          sub: 'Filming A/Prof. Kumud Dhital during revolutionary DCD heart perfusion'
-        },
-        {
-          src: '/images/heart-in-a-box-real.webp',
-          caption: 'Sterile Operating Environment & Observational Cinematography',
-          sub: 'Unobtrusive handheld camera discipline in high-stakes cardiac procedures'
-        }
+        { src: '/images/bts-heart-box.webp', caption: 'Cinema Verité Inside St Vincent’s Cardiac Surgical Theatre' },
+        { src: '/images/heart-in-a-box-real.webp', caption: 'Sterile Operating Environment & Observational Cinematography' },
+        { src: '/images/bts-commercial.webp', caption: 'Hospital Unit Production Logistics & Sound Monitoring' },
+        { src: '/images/hero-1.webp', caption: 'Surgeon Interview Setup & Precision Low-Light Keying' },
+        { src: '/images/bts-virtual-stage.webp', caption: 'Medical Case Study Optical Review' },
+        { src: '/images/multimatte-real.webp', caption: 'Directorial Monitoring Station' },
       ],
       image: '/images/heart-in-a-box-real.webp',
       alt: 'Documentary Heart in a Box — St Vincent’s Hospital Sydney',
@@ -212,16 +212,12 @@ export const siteData = {
       ],
       tools: ['Unreal Engine 5', 'RED V-Raptor', 'LED Volume Stages', 'OptiTrack', 'DMX Lighting'],
       btsGallery: [
-        {
-          src: '/images/bts-virtual-stage.webp',
-          caption: 'Real-Time ICVFX on Curved LED Volume with RED Tracking',
-          sub: 'Unreal Engine 5 photorealistic parallax and synchronized studio lighting'
-        },
-        {
-          src: '/images/multimatte-real.webp',
-          caption: 'OptiTrack Optical Sensor Alignment & Director Workstation',
-          sub: 'Zero-latency camera tracking and real-time in-camera composite monitoring'
-        }
+        { src: '/images/bts-virtual-stage.webp', caption: 'Real-Time ICVFX on Curved LED Volume' },
+        { src: '/images/multimatte-real.webp', caption: 'OptiTrack Optical Sensor Alignment & Director Station' },
+        { src: '/images/bts-commercial.webp', caption: 'High-End Studio Multicam Setup & Wireless Video Village' },
+        { src: '/images/hero.webp', caption: 'Unreal Engine 5 Real-Time Rendering Calibration' },
+        { src: '/images/bts-heart-box.webp', caption: 'Studio Audio Monitoring & Zero-Latency Video Feed' },
+        { src: '/images/hero-1.webp', caption: 'Interactive LED Lighting Synchronized with Camera Tracker' },
       ],
       image: '/images/multimatte-real.webp',
       alt: 'Creative Direction at Multimatte — Virtual Production Studio',
@@ -253,16 +249,12 @@ export const siteData = {
       ],
       tools: ['Final Draft', 'Directorial Rehearsal Methods', 'Anamorphic Cinema Glass', '4K Master'],
       btsGallery: [
-        {
-          src: '/images/bts-commercial.webp',
-          caption: 'Directorial Actor Coaching & Rehearsal Framework in Sydney Studio',
-          sub: 'Developing emotional subtext and dramatic progression prior to principal photography'
-        },
-        {
-          src: '/images/hero.webp',
-          caption: 'Cinematic Mood Board & Visual Atmosphere Development',
-          sub: 'Exploring the visual language of diaspora isolation and cultural belonging'
-        }
+        { src: '/images/bts-commercial.webp', caption: 'Directorial Actor Coaching & Rehearsal Framework' },
+        { src: '/images/hero.webp', caption: 'Cinematic Mood Board & Visual Atmosphere Development' },
+        { src: '/images/bts-virtual-stage.webp', caption: 'Pre-Production Stage Walkthrough' },
+        { src: '/images/hero-1.webp', caption: 'Sydney Urban Location Scouting' },
+        { src: '/images/project-01.webp', caption: 'Diaspora Character Scene Blocking' },
+        { src: '/images/prakash-real.webp', caption: 'Cross-Border Camera Package Evaluation' },
       ],
       image: '/images/hero.webp',
       alt: 'Silence Between Us — Feature Film in Development',
@@ -294,16 +286,12 @@ export const siteData = {
       ],
       tools: ['RED Komodo', 'ARRI Alexa Mini', 'DaVinci Resolve Studio', 'Studio Lighting Rigs'],
       btsGallery: [
-        {
-          src: '/images/bts-commercial.webp',
-          caption: 'High-End Studio Multicam Setup & Wireless Video Village',
-          sub: 'Precision lighting grid and real-time client monitor village'
-        },
-        {
-          src: '/images/hero-1.webp',
-          caption: 'Brand Narrative Framing & Optical Look Development',
-          sub: 'Custom LUT pipeline calibrated for broadcast and streaming deliveries'
-        }
+        { src: '/images/bts-commercial.webp', caption: 'High-End Studio Multicam Setup & Wireless Video Village' },
+        { src: '/images/hero-1.webp', caption: 'Brand Narrative Framing & Optical Look Development' },
+        { src: '/images/bts-virtual-stage.webp', caption: 'LED Volume Keying & Interactive Lighting Rig' },
+        { src: '/images/multimatte-real.webp', caption: 'Real-Time Client Village & Director Monitored Feeds' },
+        { src: '/images/bts-heart-box.webp', caption: 'Commercial Precision Lighting Setup' },
+        { src: '/images/hero.webp', caption: 'Motion Control Track & High-Speed Optical Capture' },
       ],
       image: '/images/hero-1.webp',
       alt: 'Commercial & Branded Visual Media — Sydney Advertising Studios',
@@ -335,16 +323,12 @@ export const siteData = {
       ],
       tools: ['Ruggedized RED Packages', 'Solar Generator Stations', 'Local Fixer Network', 'Drone 4K HDR'],
       btsGallery: [
-        {
-          src: '/images/bts-jumla.webp',
-          caption: 'Field Expedition Camera Unit on Steep Mountain Terrain',
-          sub: 'Off-grid battery conditioning and ruggedized cinema rigging at high altitudes'
-        },
-        {
-          src: '/images/project-01.webp',
-          caption: 'Remote Himalayan Location Logistics & Cultural Engagement',
-          sub: 'Working directly with mountain communities and local fixers'
-        }
+        { src: '/images/bts-jumla.webp', caption: 'Field Expedition Camera Unit on Steep Mountain Terrain' },
+        { src: '/images/project-01.webp', caption: 'Remote Himalayan Location Logistics & Cultural Engagement' },
+        { src: '/images/prakash-real.webp', caption: 'High-Altitude Cold Weather Battery Conditioning' },
+        { src: '/images/hero.webp', caption: 'Karnali Valley Wide-Vista Packable Cinema Rigging' },
+        { src: '/images/bts-heart-box.webp', caption: 'Sub-Zero Optical Maintenance & Fog-Resistant Filters' },
+        { src: '/images/bts-commercial.webp', caption: 'Mountain Community Liaison & Sherpa Unit Coordination' },
       ],
       image: '/images/project-01.webp',
       alt: 'High-Altitude Himalayan Cinema Expedition — Karnali Region, Nepal',

@@ -8,17 +8,21 @@
   left: 0;
   right: 0;
   height: 98px;
-  z-index: 200;
-  background: transparent;
+  z-index: 500;
+  background: rgba(12, 13, 16, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   transition: height var(--duration-normal) var(--ease-out),
               background var(--duration-normal) var(--ease-out),
-              backdrop-filter var(--duration-normal) var(--ease-out),
               box-shadow var(--duration-normal) var(--ease-out);
 }
 
 .header--scrolled {
   height: 77px;
-  background: #0c0d10;
+  background: rgba(12, 13, 16, 0.98);
+  border-bottom-color: rgba(227, 189, 134, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
 }
 
 .header__inner {

@@ -23,8 +23,7 @@ function ServiceCard({ service, index }) {
 }
 
 export default function ServicesSection() {
-  const topTier = siteData.services.slice(0, 2);
-  const bottomTier = siteData.services.slice(2, 5);
+  const services = siteData.services || [];
 
   return (
     <section className="services" id="services" aria-label="Film Production Services Overview">
@@ -36,19 +35,11 @@ export default function ServicesSection() {
           </h2>
         </div>
 
-        {/* 5-Service Grid: 2 Top Tier + 3 Bottom Tier */}
-        <div className="services__layout">
-          <div className="services__row services__row--two">
-            {topTier.map((service, i) => (
-              <ServiceCard key={service.id} service={service} index={i} />
-            ))}
-          </div>
-
-          <div className="services__row services__row--three">
-            {bottomTier.map((service, i) => (
-              <ServiceCard key={service.id} service={service} index={i + 2} />
-            ))}
-          </div>
+        {/* 6-Service Balanced 3x2 Editorial Grid */}
+        <div className="services__grid">
+          {services.map((service, i) => (
+            <ServiceCard key={service.id} service={service} index={i} />
+          ))}
         </div>
 
         {/* CTA to detailed services subpage */}

@@ -60,18 +60,10 @@ export default function ProjectItem({ project, reverse = false }) {
 
         {/* Buttons matching Reference Image 2 */}
         <div className="project-card__actions">
-          <Link to={project.link} className="btn-gold-primary">
+          <Link to={`/portfolio/${project.id}`} className="btn-gold-primary">
             <span>VIEW PROJECT DETAILS</span>
             <span>→</span>
           </Link>
-          <button
-            type="button"
-            className="btn-gold-outline"
-            onClick={() => alert(`Opening preview trailer for ${project.title}`)}
-          >
-            <span>WATCH TRAILER</span>
-            <span>▶</span>
-          </button>
         </div>
       </div>
     </article>

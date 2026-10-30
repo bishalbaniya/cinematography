@@ -215,8 +215,9 @@ ul, ol {
   color: var(--text-white);
 }
 
-.cinema-heading .accent-dot {
-  color: inherit;
+.cinema-heading .accent-dot,
+.accent-dot {
+  color: var(--gold) !important;
 }
 
 /* Quiet section kicker, not a pill */

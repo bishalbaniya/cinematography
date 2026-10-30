@@ -518,7 +518,6 @@ export default function ServicesPage() {
           <div className="practice-grid">
             <div className="practice-card cinematic-card">
               <div className="practice-card__header">
-                <div className="practice-card__icon"><Icons.Drama /></div>
                 <h3 className="practice-card__title">Character &amp; Performance</h3>
               </div>
               <p className="practice-card__desc">
@@ -532,7 +531,6 @@ export default function ServicesPage() {
 
             <div className="practice-card cinematic-card">
               <div className="practice-card__header">
-                <div className="practice-card__icon"><Icons.Camera /></div>
                 <h3 className="practice-card__title">Visual Storytelling</h3>
               </div>
               <p className="practice-card__desc">
@@ -546,7 +544,6 @@ export default function ServicesPage() {
 
             <div className="practice-card cinematic-card">
               <div className="practice-card__header">
-                <div className="practice-card__icon"><Icons.Script /></div>
                 <h3 className="practice-card__title">Dramaturgy &amp; Story</h3>
               </div>
               <p className="practice-card__desc">
@@ -575,54 +572,31 @@ export default function ServicesPage() {
 
           <div className="pipeline-flow-grid">
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__header">
-                <div className="pipeline-step__icon"><Icons.Script /></div>
-                <span className="pipeline-step__num">PHASE 01</span>
-              </div>
+              <span className="pipeline-step__num">PHASE 01</span>
               <h3 className="pipeline-step__title">Development &amp; Script</h3>
               <p className="pipeline-step__desc">Concept ideation, beat outlining, treatments, and final shooting screenplay revisions.</p>
             </div>
 
-            <div className="pipeline-step-arrow">→</div>
-
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__header">
-                <div className="pipeline-step__icon"><Icons.Layers /></div>
-                <span className="pipeline-step__num">PHASE 02</span>
-              </div>
+              <span className="pipeline-step__num">PHASE 02</span>
               <h3 className="pipeline-step__title">Pre-Production &amp; Tech-Vis</h3>
               <p className="pipeline-step__desc">Casting, rehearsals, location scouting, virtual pre-vis, and crew logistics.</p>
             </div>
 
-            <div className="pipeline-step-arrow">→</div>
-
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__header">
-                <div className="pipeline-step__icon"><Icons.Camera /></div>
-                <span className="pipeline-step__num">PHASE 03</span>
-              </div>
+              <span className="pipeline-step__num">PHASE 03</span>
               <h3 className="pipeline-step__title">Principal Photography</h3>
               <p className="pipeline-step__desc">Directorial execution, RED &amp; ARRI systems, disciplined lighting, and on-set operations.</p>
             </div>
 
-            <div className="pipeline-step-arrow">→</div>
-
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__header">
-                <div className="pipeline-step__icon"><Icons.Virtual /></div>
-                <span className="pipeline-step__num">PHASE 04</span>
-              </div>
+              <span className="pipeline-step__num">PHASE 04</span>
               <h3 className="pipeline-step__title">Virtual &amp; VFX Stages</h3>
               <p className="pipeline-step__desc">Unreal Engine 5 LED volume stages, real-time ICVFX, and CG environment integration.</p>
             </div>
 
-            <div className="pipeline-step-arrow">→</div>
-
             <div className="pipeline-step-card cinematic-card">
-              <div className="pipeline-step__header">
-                <div className="pipeline-step__icon"><Icons.Palette /></div>
-                <span className="pipeline-step__num">PHASE 05</span>
-              </div>
+              <span className="pipeline-step__num">PHASE 05</span>
               <h3 className="pipeline-step__title">Post, Color &amp; DCP</h3>
               <p className="pipeline-step__desc">Editorial montage, DaVinci Resolve color mastering, Dolby sound, and theatrical delivery.</p>
             </div>
@@ -646,19 +620,16 @@ export default function ServicesPage() {
             <div className="hubs-grid">
               <div className="hub-item">
                 <div className="hub-item__header">
-                  <div className="hub-pin"><Icons.Pin /></div>
-                  <div>
-                    <span className="hub-city">SYDNEY, AUSTRALIA</span>
-                    <span className="hub-sub">Creative Direction &amp; Post Suites</span>
-                  </div>
+                  <span className="hub-sub">Australia Hub</span>
+                  <span className="hub-city">SYDNEY</span>
                 </div>
                 <p className="hub-desc">
                   Screenplay development, commercial campaign direction, Unreal Engine virtual production direction, and editorial/color grading suites.
                 </p>
                 <div className="hub-capabilities">
-                  <span className="hub-tag"><Icons.Check /> Commercial Production</span>
-                  <span className="hub-tag"><Icons.Check /> Virtual Production Studios</span>
-                  <span className="hub-tag"><Icons.Check /> Color &amp; Master Suites</span>
+                  <span className="hub-tag"><span className="hub-tag-bullet">✦</span> Commercial Production</span>
+                  <span className="hub-tag"><span className="hub-tag-bullet">✦</span> Virtual Production Studios</span>
+                  <span className="hub-tag"><span className="hub-tag-bullet">✦</span> Color &amp; Master Suites</span>
                 </div>
               </div>
 
@@ -666,19 +637,16 @@ export default function ServicesPage() {
 
               <div className="hub-item">
                 <div className="hub-item__header">
-                  <div className="hub-pin"><Icons.Pin /></div>
-                  <div>
-                    <span className="hub-city">KATHMANDU, NEPAL</span>
-                    <span className="hub-sub">High-Altitude Production &amp; Gear</span>
-                  </div>
+                  <span className="hub-sub">Nepal &amp; Himalaya Hub</span>
+                  <span className="hub-city">KATHMANDU</span>
                 </div>
                 <p className="hub-desc">
                   Feature production coordination, high-altitude mountain location scouting, RED Authorized rental workflows, and cross-border logistical support.
                 </p>
                 <div className="hub-capabilities">
-                  <span className="hub-tag"><Icons.Check /> RED Authorized Rental Workflows</span>
-                  <span className="hub-tag"><Icons.Check /> High-Altitude Expedition Crews</span>
-                  <span className="hub-tag"><Icons.Check /> Local Fixers &amp; Permits</span>
+                  <span className="hub-tag"><span className="hub-tag-bullet">✦</span> RED Authorized Rental Workflows</span>
+                  <span className="hub-tag"><span className="hub-tag-bullet">✦</span> High-Altitude Expedition Crews</span>
+                  <span className="hub-tag"><span className="hub-tag-bullet">✦</span> Local Fixers &amp; Permits</span>
                 </div>
               </div>
             </div>
@@ -691,9 +659,7 @@ export default function ServicesPage() {
         <div className="container">
           <div className="services-cta-card cinematic-card">
             <div className="services-cta-content">
-              <div className="services-cta-icon-badge">
-                <Icons.Clapper />
-              </div>
+              <span className="services-cta-badge">Directorial &amp; Production Collaboration</span>
               <h2 className="cinema-heading services-cta-title">
                 BRING YOUR VISION TO SCREEN<span className="accent-dot">.</span>
               </h2>
@@ -702,11 +668,11 @@ export default function ServicesPage() {
               </p>
               <div className="services-cta-actions">
                 <Link to="/contact" className="btn-gold-primary">
-                  <span>GET IN TOUCH</span>
+                  <span>DISCUSS YOUR PRODUCTION</span>
                   <span>→</span>
                 </Link>
-                <Link to="/about" className="btn-cinema-outline">
-                  <span>ABOUT &amp; CREATIVE TEAM</span>
+                <Link to="/portfolio" className="btn-cinema-outline">
+                  <span>VIEW SELECTED WORKS</span>
                 </Link>
               </div>
             </div>

@@ -58,12 +58,23 @@ const Icons = {
       <line x1="6" y1="6" x2="18" y2="18"/>
     </svg>
   ),
+  ChevronLeft: () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  ),
+  ChevronRight: () => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  ),
 };
 
 export default function ProjectCaseStudyPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [showTrailer, setShowTrailer] = useState(false);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(null); // Index for BTS lightbox with swipe/keys
 
   const handleClose = () => {
     if (window.history.length > 1) {
@@ -74,6 +85,50 @@ export default function ProjectCaseStudyPage() {
   };
 
   const project = siteData.projects?.find((p) => p.id === id);
+  const btsList = project?.btsGallery || [];
+
+  const handlePrevPhoto = (e) => {
+    e?.stopPropagation();
+    setActivePhotoIndex((prev) => (prev > 0 ? prev - 1 : btsList.length - 1));
+  };
+
+  const handleNextPhoto = (e) => {
+    e?.stopPropagation();
+    setActivePhotoIndex((prev) => (prev < btsList.length - 1 ? prev + 1 : 0));
+  };
+
+  // Lock body scroll cleanly when lightbox is open
+  useEffect(() => {
+    if (activePhotoIndex !== null || showTrailer) {
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+  }, [activePhotoIndex, showTrailer]);
+
+  // Handle ESC, Left Arrow, and Right Arrow keys
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActivePhotoIndex(null);
+        setShowTrailer(false);
+      } else if (e.key === 'ArrowLeft') {
+        setActivePhotoIndex((prev) => {
+          if (prev === null || btsList.length === 0) return null;
+          return prev > 0 ? prev - 1 : btsList.length - 1;
+        });
+      } else if (e.key === 'ArrowRight') {
+        setActivePhotoIndex((prev) => {
+          if (prev === null || btsList.length === 0) return null;
+          return prev < btsList.length - 1 ? prev + 1 : 0;
+        });
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [btsList.length]);
 
   useEffect(() => {
     if (project) {
@@ -103,45 +158,6 @@ export default function ProjectCaseStudyPage() {
 
   return (
     <main className="project-study-page">
-      {/* Dynamic Floating Ambient Random Lights */}
-      <div className="project-study-ambient-glow project-study-ambient-glow--1" aria-hidden="true" />
-      <div className="project-study-ambient-glow project-study-ambient-glow--2" aria-hidden="true" />
-      <div className="project-study-ambient-glow project-study-ambient-glow--3" aria-hidden="true" />
-
-      {/* Top Navigation & Breadcrumb Bar (Identical to People Full View) */}
-      <div className="project-study__top-bar">
-        <div className="container project-study__top-bar-inner">
-          <button
-            type="button"
-            className="project-study__back-link"
-            onClick={handleClose}
-          >
-            <span className="back-arrow">←</span>
-            <span>BACK TO PORTFOLIO</span>
-          </button>
-
-          <div className="project-study__top-actions">
-            <button
-              type="button"
-              className="project-study__trailer-btn"
-              onClick={() => setShowTrailer(true)}
-            >
-              <Icons.Play />
-              <span>PREVIEW REEL</span>
-            </button>
-
-            <button
-              type="button"
-              className="project-study__close-action"
-              onClick={handleClose}
-              aria-label="Close project view and return to portfolio"
-            >
-              <span>✕ CLOSE</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
       {/* Main Full-Page Case Study Content (matching PersonProfilePage layout) */}
       <div className="container project-study__container">
 
@@ -151,13 +167,13 @@ export default function ProjectCaseStudyPage() {
             <div className="project-study__eyebrow">
               <span className="project-study__eyebrow-pill">{project.category}</span>
               {project.year && (
-                <span className="project-study__eyebrow-year">{project.year}</span>
+                <span className="project-study__eyebrow-item">{project.year}</span>
               )}
               {project.runtime && (
-                <span className="project-study__eyebrow-runtime">⏱ {project.runtime}</span>
+                <span className="project-study__eyebrow-item">{project.runtime}</span>
               )}
               {project.location && (
-                <span className="project-study__eyebrow-loc">📍 {project.location}</span>
+                <span className="project-study__eyebrow-item">{project.location}</span>
               )}
             </div>
 
@@ -176,13 +192,6 @@ export default function ProjectCaseStudyPage() {
                 ))}
               </div>
             )}
-
-            {/* Narrative Core Paragraphs */}
-            <div className="project-study__bio-paragraphs">
-              <p className="project-study__bio-p project-study__bio-p--lead">
-                {project.description}
-              </p>
-            </div>
 
             {/* Quick Actions Strip */}
             <div className="project-study__hero-actions">
@@ -222,6 +231,29 @@ export default function ProjectCaseStudyPage() {
             </div>
           </div>
         </div>
+
+        {/* Narrative Core Section (Beneath hero & poster for deep reading) */}
+        {project.description && (
+          <section className="project-study__card cinematic-card project-study__synopsis-card">
+            <div className="project-study__card-header">
+              <div className="project-study__icon-badge">
+                <Icons.Film />
+              </div>
+              <div>
+                <span className="project-study__section-eyebrow">NARRATIVE SYNOPSIS</span>
+                <h2 className="project-study__card-title">PROJECT OVERVIEW &amp; STORY</h2>
+              </div>
+            </div>
+
+            <div className="project-study__narrative-content">
+              {(Array.isArray(project.description) ? project.description : [project.description]).map((paragraph, pIdx) => (
+                <p key={pIdx} className="project-study__narrative-p">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 2. Key Production Metadata Grid Card */}
         <section className="project-study__card cinematic-card project-study__specs-card">
@@ -307,37 +339,54 @@ export default function ProjectCaseStudyPage() {
         )}
 
         {/* 5. DEDICATED BEHIND THE SCENES & ON-SET FIELD PHOTOGRAPHY */}
-        {project.btsGallery && project.btsGallery.length > 0 && (
+        {btsList.length > 0 && (
           <section className="project-study__card cinematic-card project-study__bts-card">
             <div className="project-study__card-header">
               <div className="project-study__icon-badge">
                 <Icons.Camera />
               </div>
               <div>
-                <span className="project-study__section-eyebrow">PRODUCTION STILLS &amp; FIELD RIGGING</span>
-                <h2 className="project-study__card-title">BEHIND THE SCENES &amp; FIELD PHOTOGRAPHY</h2>
+                <span className="project-study__section-eyebrow">PRODUCTION STILLS</span>
+                <h2 className="project-study__card-title">BEHIND THE SCENES PHOTOGRAPHY</h2>
               </div>
             </div>
 
-            <p className="project-study__bts-intro">
-              Authentic on-set documentary photography capturing field camera packages, lighting rigs, direct rehearsals, and location logistics.
-            </p>
-
             <div className="project-study__bts-gallery">
-              {project.btsGallery.map((item, btsIdx) => (
-                <div key={btsIdx} className="project-study__bts-photo-card cinematic-card">
+              {btsList.map((item, btsIdx) => (
+                <figure
+                  key={btsIdx}
+                  className="project-study__bts-photo-card"
+                  onClick={() => setActivePhotoIndex(btsIdx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActivePhotoIndex(btsIdx);
+                    }
+                  }}
+                  aria-label={`View photo ${btsIdx + 1} of ${btsList.length}: ${item.caption || project.title}`}
+                >
                   <div className="project-study__bts-photo-wrap">
-                    <img src={item.src} alt={item.caption || project.title} loading="lazy" decoding="async" />
-                  </div>
-                  {item.caption && (
-                    <div className="project-study__bts-caption-box">
-                      <span className="project-study__bts-caption-title">{item.caption}</span>
-                      {item.sub && (
-                        <span className="project-study__bts-caption-sub">{item.sub}</span>
-                      )}
+                    <img
+                      src={item.src}
+                      alt={item.caption || project.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="project-study__bts-photo-overlay">
+                      <span className="bts-zoom-badge">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="15 3 21 3 21 9"/>
+                          <polyline points="9 21 3 21 3 15"/>
+                          <line x1="21" y1="3" x2="14" y2="10"/>
+                          <line x1="3" y1="21" x2="10" y2="14"/>
+                        </svg>
+                        <span>VIEW FULL</span>
+                      </span>
                     </div>
-                  )}
-                </div>
+                  </div>
+                </figure>
               ))}
             </div>
           </section>
@@ -378,12 +427,15 @@ export default function ProjectCaseStudyPage() {
               Whether developing a narrative feature, documentary series, or virtual production, our team operates seamlessly across Sydney, Kathmandu, and global locations.
             </p>
             <div className="project-study__cta-actions">
-              <Link to="/contact" className="btn-gold-primary">
-                <span>DISCUSS YOUR PROJECT</span>
-                <span>→</span>
-              </Link>
-              <Link to="/portfolio" className="btn-cinema-outline">
-                <span>BROWSE MORE WORKS</span>
+              <button
+                type="button"
+                className="btn-gold-primary"
+                onClick={handleClose}
+              >
+                <span>← RETURN TO PORTFOLIO</span>
+              </button>
+              <Link to="/contact" className="btn-cinema-outline">
+                <span>DISCUSS YOUR PROJECT →</span>
               </Link>
             </div>
           </div>
@@ -391,7 +443,64 @@ export default function ProjectCaseStudyPage() {
 
       </div>
 
-      {/* Preview Reel Modal Drawer */}
+      {/* High-Resolution BTS Photo Lightbox Modal with Swipe & Keyboard Support */}
+      {activePhotoIndex !== null && btsList[activePhotoIndex] && (
+        <div
+          className="bts-lightbox-overlay"
+          onClick={() => setActivePhotoIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={btsList[activePhotoIndex].caption || 'Production Still'}
+        >
+          <div
+            className="bts-lightbox-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="bts-lightbox-close"
+              onClick={() => setActivePhotoIndex(null)}
+              aria-label="Close photo view (Esc)"
+            >
+              <Icons.Close />
+            </button>
+
+            {/* Left navigation arrow button */}
+            {btsList.length > 1 && (
+              <button
+                type="button"
+                className="bts-lightbox-nav bts-lightbox-nav--prev"
+                onClick={handlePrevPhoto}
+                aria-label="Previous photo (Left arrow)"
+              >
+                <Icons.ChevronLeft />
+              </button>
+            )}
+
+            {/* Right navigation arrow button */}
+            {btsList.length > 1 && (
+              <button
+                type="button"
+                className="bts-lightbox-nav bts-lightbox-nav--next"
+                onClick={handleNextPhoto}
+                aria-label="Next photo (Right arrow)"
+              >
+                <Icons.ChevronRight />
+              </button>
+            )}
+
+            <div className="bts-lightbox-img-wrap">
+              <img
+                src={btsList[activePhotoIndex].src}
+                alt={btsList[activePhotoIndex].caption || project.title}
+                className="bts-lightbox-img"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Preview Reel Modal Drawer — Real YouTube Player when available */}
       {showTrailer && (
         <div className="project-study-modal-overlay" onClick={() => setShowTrailer(false)}>
           <div className="project-study-modal-content cinematic-card" onClick={(e) => e.stopPropagation()}>
@@ -405,26 +514,34 @@ export default function ProjectCaseStudyPage() {
             </button>
 
             <div className="modal-trailer-view">
-              <div className="modal-trailer__player">
-                <img src={project.image} alt={project.title} className="modal-trailer__poster" loading="lazy" decoding="async" />
-                <div className="modal-trailer__backdrop">
-                  <div className="play-pulse-circle">
-                    <Icons.Play />
+              {project.trailerYoutubeUrl ? (
+                <div className="modal-trailer__player modal-trailer__player--youtube">
+                  <iframe
+                    src={project.trailerYoutubeUrl}
+                    title={`${project.title} — Official Trailer`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                    className="modal-trailer__iframe"
+                  />
+                </div>
+              ) : (
+                <div className="modal-trailer__player">
+                  <img src={project.image} alt={project.title} className="modal-trailer__poster" loading="lazy" decoding="async" />
+                  <div className="modal-trailer__backdrop">
+                    <div className="play-pulse-circle">
+                      <Icons.Play />
+                    </div>
+                    <span className="trailer-notice">CINEMATIC PREVIEW STREAM</span>
+                    <span className="trailer-title">{project.title}</span>
                   </div>
-                  <span className="trailer-notice">CINEMATIC PREVIEW STREAM</span>
-                  <span className="trailer-title">{project.title}</span>
+                  <div className="modal-trailer__timeline-bar">
+                    <span className="stream-time">00:00</span>
+                    <div className="stream-track"><div className="stream-progress" /></div>
+                    <span className="stream-time">{project.runtime || '02:30'}</span>
+                  </div>
                 </div>
-                <div className="modal-trailer__timeline-bar">
-                  <span className="stream-time">00:00</span>
-                  <div className="stream-track"><div className="stream-progress" /></div>
-                  <span className="stream-time">02:30</span>
-                </div>
-              </div>
-              <div className="modal-trailer__info">
-                <div className="meta-badge">{project.category}</div>
-                <h3 className="modal-trailer__h3">{project.title}</h3>
-                <p>{project.impact || project.description}</p>
-              </div>
+              )}
             </div>
           </div>
         </div>

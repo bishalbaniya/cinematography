@@ -6,7 +6,7 @@
 .project-study-page {
   min-height: 100vh;
   background-color: var(--bg-primary);
-  padding-top: 0;
+  padding-top: var(--header-height, 100px);
   padding-bottom: 8rem;
   position: relative;
   z-index: 2;
@@ -17,13 +17,11 @@
 
 /* ─── Top Navigation Bar ─────────────── */
 .project-study__top-bar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  padding: 1.1rem 0;
-  margin-bottom: 2.5rem;
+  position: relative;
+  padding: 1.25rem 0 2rem;
+  margin-bottom: 2rem;
   border-bottom: 1px solid rgba(227, 189, 134, 0.12);
-  background: rgba(12, 13, 16, 0.96);
+  background: transparent;
 }
 
 .project-study__top-bar-inner {
@@ -145,25 +143,31 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .project-study__eyebrow-pill {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
 }
 
-.project-study__eyebrow-year,
-.project-study__eyebrow-runtime,
-.project-study__eyebrow-loc {
+.project-study__eyebrow-item {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.82rem;
+  font-weight: 400;
   color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.project-study__eyebrow-item::before {
+  content: '·';
+  margin-right: 0.85rem;
+  color: rgba(255, 255, 255, 0.2);
 }
 
 .project-study__name {
@@ -422,16 +426,28 @@
 
 /* 5. BTS Gallery */
 .project-study__bts-intro {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.7;
-  margin: -0.5rem 0 1rem 0;
+  margin: -0.5rem 0 1.25rem 0;
 }
 
 .project-study__bts-gallery {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .project-study__bts-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .project-study__bts-gallery {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-study__bts-photo-card {
@@ -440,6 +456,16 @@
   background: var(--bg-surface);
   display: flex;
   flex-direction: column;
+  margin: 0;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+}
+
+.project-study__bts-photo-card:hover {
+  border-color: rgba(201, 146, 74, 0.4);
+  background: var(--bg-elevated);
 }
 
 .project-study__bts-photo-wrap {
@@ -447,17 +473,50 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  background: #000000;
 }
 
 .project-study__bts-photo-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s var(--ease-out);
+  transition: transform 0.7s var(--ease-out);
+  display: block;
 }
 
 .project-study__bts-photo-card:hover .project-study__bts-photo-wrap img {
-  transform: scale(1.04);
+  transform: scale(1.03);
+}
+
+.project-study__bts-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 13, 16, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.project-study__bts-photo-card:hover .project-study__bts-photo-overlay {
+  opacity: 1;
+}
+
+.bts-zoom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(12, 13, 16, 0.9);
+  border: 1px solid rgba(201, 146, 74, 0.4);
+  border-radius: 2px;
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .project-study__bts-caption-box {
@@ -465,7 +524,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  background: var(--bg-surface);
 }
 
 .project-study__bts-caption-title {
@@ -480,6 +538,136 @@
   font-size: 0.82rem;
   color: var(--text-muted);
   line-height: 1.5;
+}
+
+/* ─── BTS Lightbox Modal ────────────── */
+.bts-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(4, 6, 10, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.bts-lightbox-content {
+  position: relative;
+  max-width: 1100px;
+  width: auto;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95);
+}
+
+.bts-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  background: rgba(12, 13, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.bts-lightbox-close:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #12100c;
+}
+
+/* Lightbox Prev / Next Navigation Arrows */
+.bts-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 2px;
+  background: rgba(12, 13, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.bts-lightbox-nav:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #12100c;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.bts-lightbox-nav--prev {
+  left: 1rem;
+}
+
+.bts-lightbox-nav--next {
+  right: 1rem;
+}
+
+.bts-lightbox-img-wrap {
+  width: 100%;
+  max-height: 85vh;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bts-lightbox-img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* ─── Narrative Content (Beneath Poster) ──────────── */
+.project-study__synopsis-card {
+  padding: 2.75rem 3rem;
+}
+
+.project-study__narrative-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.project-study__narrative-p {
+  font-size: 1.12rem;
+  line-height: 1.85;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.project-study__narrative-p:first-child {
+  font-size: 1.22rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  border-left: 2px solid var(--gold);
+  padding-left: 1.25rem;
 }
 
 /* 6. Tools Cloud */
@@ -618,7 +806,19 @@
   overflow: hidden;
   border-radius: 2px;
   background: #000000;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.modal-trailer__player--youtube {
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-trailer__iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
 }
 
 .modal-trailer__poster {

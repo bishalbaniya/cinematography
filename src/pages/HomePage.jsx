@@ -18,14 +18,14 @@ export default function HomePage() {
       {/* 3. Brand & Creative Philosophy (Creative Vision: TURNING IDEAS INTO STORIES THAT INSPIRE) */}
       <BrandIntro />
 
-      {/* 4. What We Do (Film Production Services) */}
-      <ServicesSection />
-
-      {/* 5. Selected Projects / Featured Filmography (Portfolio) */}
+      {/* 4. Selected Projects / Featured Filmography (Portfolio) */}
       <ProjectShowcase />
 
-      {/* 6. Australia & Nepal Global Collaboration Hubs */}
+      {/* 5. Australia & Nepal Global Collaboration Hubs */}
       <CollaborationSection />
+
+      {/* 6. What We Do (Film Production Services — placed just before CTA) */}
+      <ServicesSection />
 
       {/* 7. Sleek Home CTA leading to dedicated Contact Page */}
       <HomeCTA />

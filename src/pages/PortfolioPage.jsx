@@ -75,8 +75,6 @@ const filterCategories = [
 export default function PortfolioPage() {
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('all');
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [modalType, setModalType] = useState(null);
   const [viewMode, setViewMode] = useState('list'); // 'list' or 'grid'
   const [heroRef, heroVisible] = useInView();
 
@@ -89,18 +87,6 @@ export default function PortfolioPage() {
   const filteredProjects = activeFilter === 'all'
     ? projects
     : projects.filter((p) => p.tag === activeFilter);
-
-  const openModal = (project, type) => {
-    setSelectedProject(project);
-    setModalType(type);
-    document.body.style.overflow = 'hidden';
-  };
-
-  const closeModal = () => {
-    setSelectedProject(null);
-    setModalType(null);
-    document.body.style.overflow = 'unset';
-  };
 
   return (
     <main className="portfolio-page">
@@ -331,17 +317,6 @@ export default function PortfolioPage() {
                           <span>VIEW CASE STUDY</span>
                           <span>→</span>
                         </Link>
-                        <button
-                          type="button"
-                          className="btn-cinema-outline btn-compact"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            openModal(project, 'trailer');
-                          }}
-                        >
-                          <span className="btn-icon"><Icons.Play /></span>
-                          <span>PREVIEW REEL</span>
-                        </button>
                       </div>
                     </div>
                   </article>
@@ -376,170 +351,6 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
-
-      {/* 6. Interactive Modal Drawer for Case Study & Trailer */}
-      {selectedProject && (
-        <div className="portfolio-modal-overlay" onClick={closeModal}>
-          <div
-            className={`portfolio-modal-content cinematic-card ${modalType === 'trailer' ? 'portfolio-modal-content--trailer' : 'portfolio-modal-content--casestudy'}`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button type="button" className="portfolio-modal-close" onClick={closeModal} aria-label="Close modal">
-              <Icons.Close />
-            </button>
-
-            {modalType === 'trailer' ? (
-              <div className="modal-trailer-view">
-                <div className="modal-trailer__player">
-                  <img src={selectedProject.image} alt={selectedProject.title} className="modal-trailer__poster" loading="lazy" decoding="async" />
-                  <div className="modal-trailer__backdrop">
-                    <div className="play-pulse-circle">
-                      <Icons.Play />
-                    </div>
-                    <span className="trailer-notice">CINEMATIC PREVIEW STREAM</span>
-                    <span className="trailer-title">{selectedProject.title}</span>
-                  </div>
-                  <div className="modal-trailer__timeline-bar">
-                    <span className="stream-time">00:00</span>
-                    <div className="stream-track"><div className="stream-progress" /></div>
-                    <span className="stream-time">02:30</span>
-                  </div>
-                </div>
-                <div className="modal-trailer__info">
-                  <div className="meta-badge">{selectedProject.category}</div>
-                  <h3 className="modal-trailer__h3">{selectedProject.title}</h3>
-                  <p>{selectedProject.impact || selectedProject.description}</p>
-                </div>
-              </div>
-            ) : (
-              <div className="modal-case-study-view">
-                {/* Header */}
-                <div className="modal-header">
-                  <div className="modal-header__top">
-                    <span className="modal-badge">{selectedProject.category}</span>
-                    {selectedProject.year && <span className="modal-year-pill">{selectedProject.year}</span>}
-                  </div>
-                  <h2 className="cinema-heading modal-title">{selectedProject.title}</h2>
-                  <div className="modal-role-pill">{selectedProject.role}</div>
-                </div>
-
-                {/* Hero Banner (Compact & Crisp) */}
-                <div className="modal-hero-image">
-                  <img src={selectedProject.image} alt={selectedProject.title} loading="lazy" decoding="async" />
-                  <div className="modal-hero-gradient" />
-                </div>
-
-                {/* Specs Metadata Bar */}
-                <div className="modal-meta-grid">
-                  <div className="modal-meta-item">
-                    <span className="meta-label">DIRECTOR</span>
-                    <span className="meta-val">{selectedProject.director || 'Gyan Thapa'}</span>
-                  </div>
-                  <div className="modal-meta-item">
-                    <span className="meta-label">LOCATION</span>
-                    <span className="meta-val">{selectedProject.location || 'Australia / Nepal'}</span>
-                  </div>
-                  <div className="modal-meta-item">
-                    <span className="meta-label">CAMERA &amp; OPTICS</span>
-                    <span className="meta-val">{selectedProject.cameraOptics || 'RED / ARRI Certified'}</span>
-                  </div>
-                  <div className="modal-meta-item">
-                    <span className="meta-label">RUNTIME &amp; FORMAT</span>
-                    <span className="meta-val">{selectedProject.runtime || 'Feature Length'}</span>
-                  </div>
-                </div>
-
-                {/* Narrative Core Section */}
-                <div className="modal-body-section">
-                  <h3 className="modal-section-title">
-                    <span className="accent-bar" />
-                    <span>NARRATIVE CORE &amp; VISION</span>
-                  </h3>
-                  <p className="modal-lead-text">{selectedProject.description}</p>
-                </div>
-
-                {/* Directorial Execution */}
-                {selectedProject.highlights && (
-                  <div className="modal-body-section">
-                    <h3 className="modal-section-title">
-                      <span className="accent-bar" />
-                      <span>DIRECTORIAL &amp; TECHNICAL EXECUTION</span>
-                    </h3>
-                    <ul className="modal-highlights-list">
-                      {selectedProject.highlights.map((h, i) => (
-                        <li key={i}>
-                          <Icons.Spark />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Critical Acclaim & Industry Impact */}
-                {selectedProject.impact && (
-                  <div className="modal-body-section modal-awards-box">
-                    <div className="awards-header">
-                      <Icons.Trophy />
-                      <h4>Critical Acclaim &amp; Industry Impact</h4>
-                    </div>
-                    <p>{selectedProject.impact}</p>
-                  </div>
-                )}
-
-                {/* DEDICATED BEHIND THE SCENES ON-SET PHOTOS SECTION */}
-                {selectedProject.btsGallery && selectedProject.btsGallery.length > 0 && (
-                  <div className="modal-body-section modal-bts-section">
-                    <h3 className="modal-section-title">
-                      <span className="accent-bar" />
-                      <span className="icon-wrap"><Icons.Camera /></span>
-                      <span>BEHIND THE SCENES &amp; FIELD PHOTOGRAPHY</span>
-                    </h3>
-                    <p className="modal-bts-desc">
-                      Exclusive on-set production stills capturing field camera rigs, directorial coaching, and technical execution.
-                    </p>
-                    <div className="modal-bts-gallery">
-                      {selectedProject.btsGallery.map((item, btsIdx) => (
-                        <div key={btsIdx} className="modal-bts-card">
-                          <div className="modal-bts-img-wrap">
-                            <img src={item.src} alt={item.caption || selectedProject.title} loading="lazy" decoding="async" />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Technical Tools */}
-                {selectedProject.tools && (
-                  <div className="modal-body-section">
-                    <h3 className="modal-section-title">
-                      <span className="accent-bar" />
-                      <span>TECHNICAL WORKFLOW &amp; TOOLS</span>
-                    </h3>
-                    <div className="modal-tools-grid">
-                      {selectedProject.tools.map((tool) => (
-                        <span key={tool} className="portfolio-tool-pill">{tool}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Modal Footer Actions */}
-                <div className="modal-actions">
-                  <Link to="/contact" className="btn-gold-primary" onClick={closeModal}>
-                    <span>DISCUSS SIMILAR PRODUCTIONS</span>
-                    <span>→</span>
-                  </Link>
-                  <button type="button" className="btn-cinema-outline" onClick={closeModal}>
-                    <span>CLOSE FULL VIEW</span>
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </main>
   );
 }

@@ -12,29 +12,14 @@ import PortfolioPage from './pages/PortfolioPage';
 import ProjectCaseStudyPage from './pages/ProjectCaseStudyPage';
 import ContactPage from './pages/ContactPage';
 import BlogPage from './pages/BlogPage';
-
-function ConditionalHeader() {
-  const { pathname } = useLocation();
-  if (pathname.startsWith('/people/') || pathname.startsWith('/portfolio/')) {
-    return null;
-  }
-  return <Header />;
-}
-
-function ConditionalFooter() {
-  const { pathname } = useLocation();
-  if (pathname.startsWith('/people/') || pathname.startsWith('/portfolio/')) {
-    return null;
-  }
-  return <Footer />;
-}
+import BlogPostPage from './pages/BlogPostPage';
 
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
       <CinematicParticles />
-      <ConditionalHeader />
+      <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
@@ -45,9 +30,10 @@ export default function App() {
         <Route path="/portfolio/:id" element={<ProjectCaseStudyPage />} />
         <Route path="/work" element={<Navigate to="/portfolio" replace />} />
         <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:id" element={<BlogPostPage />} />
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
-      <ConditionalFooter />
+      <Footer />
       <BackToTop />
     </BrowserRouter>
   );

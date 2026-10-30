@@ -46,29 +46,6 @@ export default function PersonProfilePage() {
 
   return (
     <main className="person-profile-page">
-      {/* Top Navigation & Breadcrumb Bar (Below site header) */}
-      <div className="person-profile__top-bar">
-        <div className="container person-profile__top-bar-inner">
-          <button
-            type="button"
-            className="person-profile__back-link"
-            onClick={handleClose}
-          >
-            <span className="back-arrow">←</span>
-            <span>BACK TO ABOUT &amp; TEAM</span>
-          </button>
-
-          <button
-            type="button"
-            className="person-profile__close-action"
-            onClick={handleClose}
-            aria-label="Close profile and return to about page"
-          >
-            <span>✕ CLOSE</span>
-          </button>
-        </div>
-      </div>
-
       {/* Main Full-Page Profile Content */}
       <div className="container person-profile__container">
 
@@ -81,7 +58,7 @@ export default function PersonProfilePage() {
                 <span className="person-profile__eyebrow-exp">{person.experience}</span>
               )}
               {person.location && (
-                <span className="person-profile__eyebrow-loc">📍 {person.location}</span>
+                <span className="person-profile__eyebrow-loc">{person.location}</span>
               )}
             </div>
 
@@ -100,18 +77,6 @@ export default function PersonProfilePage() {
                 ))}
               </div>
             )}
-
-            {/* Narrative Bio Paragraphs */}
-            <div className="person-profile__bio-paragraphs">
-              {(person.paragraphs || [person.shortBio]).map((p, idx) => (
-                <p
-                  key={idx}
-                  className={`person-profile__bio-p ${idx === 0 ? 'person-profile__bio-p--lead' : ''}`}
-                >
-                  {p}
-                </p>
-              ))}
-            </div>
           </div>
 
           {/* Portrait Image */}
@@ -135,6 +100,22 @@ export default function PersonProfilePage() {
             </div>
           </div>
         </div>
+
+        {/* Narrative Bio Story (Below picture without any heading for deep multi-paragraph reading) */}
+        {person.paragraphs && person.paragraphs.length > 0 && (
+          <section className="person-profile__bio-story" aria-label="Filmmaker Biography & Narrative">
+            <div className="person-profile__bio-flow">
+              {person.paragraphs.map((p, idx) => (
+                <p
+                  key={idx}
+                  className={`person-profile__bio-p ${idx === 0 ? 'person-profile__bio-p--lead' : ''}`}
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 2. Creative / Director's Approach */}
         {person.approachText && (
@@ -331,6 +312,23 @@ export default function PersonProfilePage() {
             </div>
           </div>
         )}
+
+        {/* 9. Bottom Navigation Actions */}
+        <div className="person-profile__bottom-actions">
+          <button
+            type="button"
+            className="btn-gold-primary"
+            onClick={handleClose}
+          >
+            <span>← RETURN TO ABOUT &amp; TEAM</span>
+          </button>
+          <Link
+            to="/contact"
+            className="btn-cinema-outline"
+          >
+            <span>COLLABORATE WITH {person.name.toUpperCase()} →</span>
+          </Link>
+        </div>
 
       </div>
     </main>

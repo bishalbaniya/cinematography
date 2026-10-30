@@ -52,6 +52,22 @@ export default function ScrollToTop() {
       }
     }
 
+    const restoreBlogY = sessionStorage.getItem('blog_scroll_pos');
+    if (pathname === '/blog' && restoreBlogY !== null) {
+      sessionStorage.removeItem('blog_scroll_pos');
+      const targetY = parseInt(restoreBlogY, 10);
+      if (!isNaN(targetY)) {
+        window.scrollTo({
+          top: targetY,
+          left: 0,
+          behavior: 'instant',
+        });
+        document.documentElement.scrollTop = targetY;
+        document.body.scrollTop = targetY;
+        return;
+      }
+    }
+
     // If a hash anchor is present (e.g. #section-id), scroll to that element
     if (hash) {
       const element = document.getElementById(hash.replace('#', ''));
