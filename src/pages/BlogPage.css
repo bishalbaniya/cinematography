@@ -79,27 +79,18 @@
 
 .blog-featured-card {
   display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  max-width: 1080px;
+  grid-template-columns: 1.15fr 1fr;
+  max-width: 1180px;
   margin: 0 auto;
-  border-radius: 20px;
-  background: linear-gradient(145deg, rgba(22, 27, 40, 0.95) 0%, rgba(12, 15, 24, 0.98) 100%);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  border-top: 1px solid rgba(251, 191, 36, 0.6);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 35px rgba(245, 158, 11, 0.1);
+  border-radius: 2px;
+  background: var(--bg-card);
   overflow: hidden;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.blog-featured-card:hover {
-  border-color: #f59e0b;
-  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.85), 0 0 45px rgba(245, 158, 11, 0.2);
 }
 
 .featured-card__media {
   position: relative;
-  min-height: 280px;
-  max-height: 330px;
+  min-height: 430px;
+  max-height: 470px;
   overflow: hidden;
   cursor: pointer;
 }
@@ -129,18 +120,16 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(9, 11, 16, 0.88);
-  border: 1px solid rgba(245, 158, 11, 0.5);
-  color: #fbbf24;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+  background: rgba(9, 11, 16, 0.82);
+  border: none;
+  color: var(--text-secondary);
   font-family: var(--font-sans, system-ui);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .spark-icon {
@@ -159,17 +148,16 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: #94a3b8;
 }
 
 .featured-card__cat {
   font-family: var(--font-sans, system-ui);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #fbbf24;
+  font-size: 0.86rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
 }
 
 .meta-sep {
@@ -184,9 +172,10 @@
 }
 
 .featured-card__title {
-  font-size: clamp(1.35rem, 2vw, 1.8rem);
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.05;
   color: #ffffff;
   margin: 0;
   cursor: pointer;
@@ -198,7 +187,7 @@
 }
 
 .featured-card__excerpt {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: #cbd5e1;
   margin: 0;
@@ -215,16 +204,15 @@
 }
 
 .spec-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 6px;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(245, 158, 11, 0.25);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #fde68a;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.spec-chip + .spec-chip::before {
+  content: '·';
+  margin-right: 0.5rem;
+  color: var(--text-muted);
 }
 
 .featured-card__footer {
@@ -267,7 +255,7 @@
 }
 
 .author-role {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   color: #94a3b8;
 }
 
@@ -276,7 +264,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 1.3rem;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
 }
 
 /* ─── 2. Journal Articles Grid ────────────────────────── */
@@ -293,22 +281,17 @@
 }
 
 .blog-item-card {
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(20, 24, 36, 0.9) 0%, rgba(11, 14, 22, 0.95) 100%);
-  border: 1px solid rgba(245, 158, 11, 0.22);
-  border-top: 1px solid rgba(251, 191, 36, 0.35);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  border-radius: 2px;
+  background: var(--bg-card);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all 0.35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  transition: background-color 0.35s var(--ease-out);
   cursor: pointer;
 }
 
 .blog-item-card:hover {
-  border-color: #f59e0b;
-  transform: translateY(-6px);
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8), 0 0 35px rgba(245, 158, 11, 0.18);
+  background: var(--bg-card-hover);
 }
 
 .item-card__media {
@@ -344,7 +327,7 @@
   border: 1px solid rgba(245, 158, 11, 0.4);
   color: #fbbf24;
   font-family: var(--font-sans, system-ui);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   backdrop-filter: blur(8px);
@@ -363,7 +346,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: #94a3b8;
 }
 
@@ -389,7 +372,7 @@
 }
 
 .item-card__excerpt {
-  font-size: 0.92rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: #cbd5e1;
   margin: 0;
@@ -407,13 +390,9 @@
 }
 
 .tag-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #fde68a;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(245, 158, 11, 0.2);
-  padding: 0.2rem 0.55rem;
-  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .item-card__footer {
@@ -426,7 +405,7 @@
 }
 
 .author-mini-name {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: #94a3b8;
 }
@@ -435,7 +414,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #fbbf24;
@@ -530,7 +509,7 @@
 
 .dispatch-sub__label {
   font-family: var(--font-sans, system-ui);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   color: #fbbf24;
@@ -710,7 +689,7 @@
 
 .blog-modal-badge {
   font-family: var(--font-sans, system-ui);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -737,7 +716,7 @@
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #cbd5e1;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -802,7 +781,7 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-sans, system-ui);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   color: #fbbf24;
@@ -822,7 +801,7 @@
 }
 
 .spec-bar-label {
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #94a3b8;
@@ -847,11 +826,10 @@
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-sans, system-ui);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  color: #fbbf24;
-  text-transform: uppercase;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-white);
   margin: 0;
 }
 
@@ -950,10 +928,10 @@
 
 .takeaways-header h4 {
   font-family: var(--font-sans, system-ui);
-  font-size: 0.84rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #fbbf24;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-white);
   margin: 0;
 }
 
@@ -992,7 +970,7 @@
 }
 
 .blog-tool-pill {
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: #fde68a;
   background: rgba(245, 158, 11, 0.1);
@@ -1032,7 +1010,7 @@
 }
 
 .author-card-kicker {
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   color: #fbbf24;
@@ -1077,8 +1055,8 @@
     grid-template-columns: 1fr;
   }
   .featured-card__media {
-    min-height: 240px;
-    max-height: 280px;
+    min-height: 260px;
+    max-height: 300px;
   }
   .featured-card__body {
     padding: 1.5rem 1.5rem;

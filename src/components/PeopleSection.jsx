@@ -33,7 +33,6 @@ function PersonCard({ person, reverse = false }) {
             decoding="async"
           />
           <div className="person-card__image-overlay" />
-          <span className="person-card__badge-role">{person.role}</span>
         </div>
       </div>
 
@@ -79,8 +78,7 @@ function PersonCard({ person, reverse = false }) {
 
 export default function PeopleSection({
   showHeader = true,
-  title = 'KEY CREATIVE VOICES',
-  badge = 'Directors • Producers • Cinematographers'
+  title = 'KEY CREATIVE VOICES'
 }) {
   const people = siteData.people || [];
 
@@ -89,7 +87,6 @@ export default function PeopleSection({
       <div className="container">
         {showHeader && (
           <div className="people-section__header">
-            <div className="label-badge">{badge}</div>
             <h2 className="cinema-heading people-section__title">
               {title}<span className="accent-dot">.</span>
             </h2>

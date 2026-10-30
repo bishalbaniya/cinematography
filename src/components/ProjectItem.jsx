@@ -8,7 +8,7 @@ export default function ProjectItem({ project, reverse = false }) {
   return (
     <article
       ref={ref}
-      className={`project-card cinematic-card ${reverse ? 'project-card--reverse' : ''} ${visible ? 'project-card--visible' : ''}`}
+      className={`project-card ${reverse ? 'project-card--reverse' : ''} ${visible ? 'project-card--visible' : ''}`}
     >
       {/* Image Showcase */}
       <div className="project-card__visual">
@@ -22,19 +22,17 @@ export default function ProjectItem({ project, reverse = false }) {
             decoding="async"
           />
           <div className="project-card__image-overlay" />
-          <span className="project-card__badge-role">{project.role}</span>
         </div>
       </div>
 
       {/* Meta & Narrative Content */}
       <div className="project-card__details">
-        <div className="project-card__top">
-          <span className="project-card__category">{project.category}</span>
-        </div>
-
         <h3 className="project-card__title">
           {project.title}
         </h3>
+
+        <span className="project-card__category">{project.category}</span>
+        <span className="project-card__role">{project.role}</span>
 
         {/* Film Credits Metadata */}
         <div className="project-card__specs">

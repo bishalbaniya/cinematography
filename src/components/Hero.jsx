@@ -42,13 +42,6 @@ export default function Hero() {
 
       {/* Hero Content */}
       <div className="hero__content container">
-        {/* Top Tagline Badge */}
-        <div className="hero__tagline">
-          <div className="label-badge">
-            <span>{siteData.brand.heroTagline}</span>
-          </div>
-        </div>
-
         {/* Static Statement Heading */}
         <div className="hero__statement">
           <h1 className="hero__statement-lines">

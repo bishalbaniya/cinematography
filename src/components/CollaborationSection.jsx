@@ -10,18 +10,16 @@ export default function CollaborationSection() {
     <section className="collab" aria-label="International Collaboration">
       <div ref={ref} className={`collab__inner container ${visible ? 'collab--visible' : ''}`}>
         <div className="collab__text">
-          <div className="label-badge">Cross-Border Production</div>
           <h2 className="cinema-heading collab__headline">
             AUSTRALIA<br />
             & NEPAL<span className="accent-dot">.</span>
           </h2>
-          <div className="collab__rule" />
           <p className="collab__desc">{collaboration.description}</p>
 
           {/* Location badges styled as glowing cards */}
           <div className="collab__locations">
             {collaboration.locations.map((loc) => (
-              <div key={loc.code} className="collab__location cinematic-card">
+              <div key={loc.code} className="collab__location">
                 <span className="collab__location-code">{loc.code}</span>
                 <div className="collab__location-info">
                   <span className="collab__location-city">{loc.city}</span>
@@ -33,7 +31,7 @@ export default function CollaborationSection() {
           </div>
         </div>
 
-        <div className="collab__image-wrap cinematic-card">
+        <div className="collab__image-wrap">
           <img
             src={collaboration.image}
             alt={collaboration.imageAlt}
@@ -44,7 +42,7 @@ export default function CollaborationSection() {
           {/* Decorative overlay with location route badge */}
           <div className="collab__image-overlay">
             <span className="collab__image-overlay-text">SYD ⟷ KTM</span>
-            <span className="collab__image-sub">GLOBAL CINEMATOGRAPHY PIPELINE</span>
+            <span className="collab__image-sub">Sydney to Kathmandu</span>
           </div>
         </div>
       </div>

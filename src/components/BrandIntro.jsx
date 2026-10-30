@@ -11,26 +11,21 @@ export default function BrandIntro() {
     <section className="brand-intro" id="about" aria-label="About Gyan CineArt">
       <div className="container">
         <div ref={ref} className={`brand-intro__content ${visible ? 'brand-intro__content--visible' : ''}`}>
-          <div className="label-badge">Creative Vision</div>
-
           <h2 className="cinema-heading brand-intro__statement">
             TURNING IDEAS INTO<br />
             STORIES THAT INSPIRE<span className="accent-dot">.</span>
           </h2>
         </div>
 
-        {/* 3 Values with glowing amber cards */}
+        {/* 3 Values */}
         <div ref={valRef} className={`brand-intro__values ${valVisible ? 'brand-intro__values--visible' : ''}`}>
           {siteData.values.map((value, i) => (
             <div
               key={value.title}
-              className="brand-intro__value cinematic-card"
+              className="brand-intro__value"
               style={{ transitionDelay: `${0.15 + i * 0.12}s` }}
             >
-              <div className="brand-intro__value-header">
-                <span className="brand-intro__value-num">0{i + 1}</span>
-                <h3 className="brand-intro__value-title">{value.title}</h3>
-              </div>
+              <h3 className="brand-intro__value-title">{value.title}</h3>
               <span className="brand-intro__value-tagline">{value.tagline}</span>
               <p className="brand-intro__value-desc">{value.description}</p>
             </div>

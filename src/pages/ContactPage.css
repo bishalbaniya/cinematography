@@ -90,11 +90,10 @@
 }
 
 .contact-method__label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--gold-vibrant);
-  text-transform: uppercase;
+  font-size: 0.86rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
 }
 
 .contact-method__value {
@@ -109,16 +108,15 @@
 }
 
 .contact-method__desc {
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: var(--text-muted);
 }
 
 /* ─── Right Column: Message Form Card ─ */
 .contact-page__card {
-  padding: 3.25rem 2.75rem;
-  background: rgba(18, 20, 28, 0.85);
-  border: 1px solid rgba(229, 142, 38, 0.38);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(229, 142, 38, 0.15);
+  padding: 2.75rem 2.5rem;
+  background: var(--bg-card);
+  border-radius: 2px;
 }
 
 .contact-card__header {
@@ -126,34 +124,22 @@
   align-items: center;
   gap: 1.25rem;
   margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(229, 142, 38, 0.2);
 }
 
 .contact-card__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid var(--border-gold);
-  background: rgba(229, 142, 38, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold-vibrant);
-  flex-shrink: 0;
+  display: none;
 }
 
 .contact-card__title {
   font-family: var(--font-sans);
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-light);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-white);
 }
 
 .contact-card__subtitle {
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: var(--text-muted);
 }
 
@@ -176,12 +162,13 @@
 
 .form-input {
   width: 100%;
-  padding: 0.95rem 1.15rem;
-  background: rgba(12, 14, 20, 0.7);
-  border: 1px solid rgba(229, 142, 38, 0.25);
-  border-radius: 8px;
+  padding: 0.9rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text-white);
   transition: all var(--duration-fast) var(--ease-out);
 }

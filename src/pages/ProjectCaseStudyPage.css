@@ -96,7 +96,7 @@
   padding: 0.55rem 1.35rem;
   border-radius: 9999px;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -138,7 +138,7 @@
   padding: 0.55rem 1.25rem;
   border-radius: 9999px;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -166,7 +166,7 @@
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -220,7 +220,7 @@
 
 .project-study__eyebrow-pill {
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -280,7 +280,7 @@
 
 .project-study__label-tag {
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #e2e8f0;
   background: rgba(255, 255, 255, 0.06);
@@ -366,7 +366,7 @@
   border: 1px solid rgba(245, 158, 11, 0.5);
   color: #fbbf24;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -420,7 +420,7 @@
 .project-study__section-eyebrow {
   display: block;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -456,7 +456,7 @@
 
 .spec-box-lbl {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   color: #fbbf24;

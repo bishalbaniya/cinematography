@@ -12,7 +12,6 @@ export default function ProjectShowcase() {
       <div className="container">
         {/* Section Heading */}
         <div className="project-showcase__header">
-          <div className="label-badge">Featured Work</div>
           <h2 className="cinema-heading project-showcase__title">
             SELECTED PROJECTS<span className="accent-dot">.</span>
           </h2>

@@ -103,11 +103,6 @@ export default function PortfolioPage() {
             ref={heroRef}
             className={`portfolio-hero__content ${heroVisible ? 'portfolio-hero__content--visible' : ''}`}
           >
-            <div className="portfolio-hero__badge">
-              <span className="hero-badge__glow-dot" />
-              <span className="hero-badge__text">CURATED CASE STUDIES &amp; WORKS</span>
-            </div>
-
             <h1 className="cinema-heading portfolio-hero__title">
               OUR PORTFOLIO<span className="accent-dot">.</span>
             </h1>
@@ -198,6 +193,9 @@ export default function PortfolioPage() {
 
                 {/* Details Column */}
                 <div className="portfolio-card__body">
+                  {/* Title */}
+                  <h2 className="portfolio-card__title">{project.title}</h2>
+
                   {/* Category & Format Chips */}
                   <div className="portfolio-card__meta-top">
                     <span className="portfolio-card__category">{project.category}</span>
@@ -207,26 +205,20 @@ export default function PortfolioPage() {
                     </div>
                   </div>
 
-                  {/* Title */}
-                  <h2 className="portfolio-card__title">{project.title}</h2>
-
                   {/* Compact One-Line Specs Strip */}
                   <div className="portfolio-card__quick-specs">
                     {project.director && (
                       <span className="quick-spec-item">
-                        <Icons.Clapper />
                         <span><strong>Director:</strong> {project.director}</span>
                       </span>
                     )}
                     {project.location && (
                       <span className="quick-spec-item">
-                        <Icons.Pin />
                         <span><strong>Location:</strong> {project.location}</span>
                       </span>
                     )}
                     {project.cameraOptics && (
                       <span className="quick-spec-item">
-                        <Icons.Camera />
                         <span><strong>Optics:</strong> {project.cameraOptics}</span>
                       </span>
                     )}
@@ -237,10 +229,7 @@ export default function PortfolioPage() {
 
                   {/* Compact Impact & Award Pill */}
                   {project.impact && (
-                    <div className="portfolio-card__impact-chip">
-                      <span className="impact-chip-icon"><Icons.Trophy /></span>
-                      <span className="impact-chip-text">{project.impact}</span>
-                    </div>
+                    <p className="portfolio-card__impact">{project.impact}</p>
                   )}
 
                   {/* Interactive Action Buttons */}
@@ -276,8 +265,6 @@ export default function PortfolioPage() {
         <div className="container">
           <div className="portfolio-cta-card cinematic-card">
             <div className="portfolio-cta-content">
-              <div className="portfolio-cta-icon"><Icons.Clapper /></div>
-              <span className="portfolio-cta-badge">LET'S BUILD YOUR NEXT CINEMATIC PROJECT</span>
               <h2 className="cinema-heading portfolio-cta-title">
                 HAVE A STORY TO BRING TO LIFE<span className="accent-dot">?</span>
               </h2>

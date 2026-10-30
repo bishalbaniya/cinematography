@@ -1,20 +1,21 @@
 /* ═══════════════════════════════════════
-   Stats Bar Section
-   Exact styling from Reference Images
+   Stats Bar — flat figures on the page ground
    ═══════════════════════════════════════ */
 
 .stats-bar {
   position: relative;
   z-index: 2;
-  padding-top: 3.5rem; /* 1-2 lines breathing space after hero */
+  padding-top: 3.5rem;
   padding-bottom: 1.5rem;
 }
 
 .stats-bar__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  align-items: center;
+  gap: 2.5rem;
+  align-items: baseline;
+  padding-top: 2rem;
+  border-top: 0;
   opacity: 0;
   transform: translateY(20px);
   transition: opacity var(--duration-normal) var(--ease-out),
@@ -28,79 +29,35 @@
 
 .stats-bar__item {
   display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 1.25rem;
-  border-radius: var(--card-radius);
-  background: rgba(20, 22, 30, 0.5);
-  border: 1px solid rgba(229, 142, 38, 0.15);
-  transition: all 0.2s var(--ease-out);
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .stats-bar--visible .stats-bar__item {
   transition-delay: var(--enter-delay, 0s);
 }
 
-.stats-bar__icon {
-  color: var(--gold-vibrant);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 0.2s var(--ease-out);
-}
-
-.stats-bar__details {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
 .stats-bar__value {
   font-family: var(--font-cinematic);
-  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
-  font-weight: 700;
+  font-size: clamp(2.2rem, 3.4vw, 3.1rem);
+  font-weight: 400;
   color: var(--text-white);
   line-height: 1;
-  letter-spacing: 0.05em;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.015em;
 }
 
 .stats-bar__label {
   font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.86rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   color: var(--text-muted);
-  text-transform: uppercase;
-  transition: color 0.2s var(--ease-out);
-}
-
-/* Desktop Only Hover Effects */
-@media (hover: hover) and (pointer: fine) {
-  .stats-bar__item:hover {
-    transition-delay: 0s;
-    background: rgba(24, 27, 38, 0.85);
-    border-color: var(--border-gold);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(229, 142, 38, 0.15);
-  }
-
-  .stats-bar__item:hover .stats-bar__icon {
-    transition-delay: 0s;
-    transform: scale(1.1);
-  }
-
-  .stats-bar__item:hover .stats-bar__label {
-    transition-delay: 0s;
-    color: var(--gold-light);
-  }
 }
 
 @media (max-width: 992px) {
   .stats-bar__grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.15rem;
+    gap: 2rem;
   }
 }
 
@@ -113,10 +70,7 @@
 
 @media (max-width: 560px) {
   .stats-bar__grid {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-  }
-  .stats-bar__item {
-    padding: 1rem 1.15rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1.25rem;
   }
 }

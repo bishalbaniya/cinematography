@@ -18,7 +18,6 @@ export default function AboutPage() {
       <section className="about-hero" aria-label="About Gyan CineArt">
         <div className="container">
           <div ref={heroRef} className={`about-hero__content ${heroVisible ? 'about-hero__content--visible' : ''}`}>
-            <div className="label-badge">About Gyan CineArt</div>
             <h1 className="cinema-heading about-hero__title">
               WHO WE ARE<span className="accent-dot">.</span>
             </h1>
@@ -47,7 +46,6 @@ export default function AboutPage() {
       <section className="about-approach section" aria-label="Our 5-Step Filmmaking Approach">
         <div className="container">
           <div className="about-section__header">
-            <div className="label-badge">Production Pipeline</div>
             <h2 className="cinema-heading about-section__title">
               OUR APPROACH<span className="accent-dot">.</span>
             </h2>

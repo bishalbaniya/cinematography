@@ -5,11 +5,9 @@
 .footer {
   position: relative;
   z-index: 2;
-  background: rgba(11, 13, 18, 0.95);
-  border-top: 1px solid rgba(229, 142, 38, 0.25);
+  background: #0a0b0e;
   padding-top: var(--space-xl);
   padding-bottom: 2.5rem;
-  backdrop-filter: blur(16px);
 }
 
 .footer__inner {
@@ -17,7 +15,6 @@
   grid-template-columns: 1.8fr 1fr 1fr 1.3fr;
   gap: 3.5rem;
   padding-bottom: var(--space-lg);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* ─── Brand ────────────────────────── */
@@ -37,7 +34,6 @@
   height: 76px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 0 12px rgba(229, 142, 38, 0.25));
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
@@ -48,7 +44,7 @@
 }
 
 .footer__brand-desc {
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.7;
   color: var(--text-secondary);
@@ -64,11 +60,10 @@
 
 .footer__col-heading {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold-light);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
   margin-bottom: 0.5rem;
 }
 
@@ -105,12 +100,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(229, 142, 38, 0.22);
-  color: var(--gold-champagne);
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
   transition: all var(--duration-fast) var(--ease-out);
   flex-shrink: 0;
 }
@@ -127,10 +122,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .footer__social-link:hover .footer__social-icon {
-    background: rgba(229, 142, 38, 0.15);
-    border-color: var(--gold-vibrant);
-    color: var(--gold-vibrant);
-    box-shadow: 0 0 12px rgba(229, 142, 38, 0.35);
+    background: none;
+    color: var(--gold-light);
   }
 }
 
@@ -164,11 +157,10 @@
 
 .footer__tagline {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--gold-light);
+  font-size: 0.86rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-muted);
 }
 
 /* ─── Responsive ───────────────────── */

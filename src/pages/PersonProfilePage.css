@@ -47,7 +47,7 @@
   padding: 0.55rem 1.35rem;
   border-radius: 9999px;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -86,7 +86,7 @@
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -149,7 +149,7 @@
   border: 1px solid rgba(245, 158, 11, 0.55);
   color: #fef3c7;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -165,7 +165,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #f3f4f6;
   font-family: var(--font-sans);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -230,7 +230,7 @@
   border: 1px solid rgba(245, 158, 11, 0.3);
   color: #fde68a;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -347,7 +347,7 @@
   border: 1px solid rgba(245, 158, 11, 0.55);
   color: #fef3c7;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -411,7 +411,7 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -443,7 +443,7 @@
 
 .person-profile__status-badge {
   margin-left: auto;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -500,7 +500,7 @@
 
 .person-profile__laurels-title {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -737,12 +737,12 @@
     gap: 0.5rem;
   }
   .person-profile__back-link {
-    font-size: 0.74rem;
+    font-size: 0.82rem;
     padding: 0.45rem 1rem;
   }
   .person-profile__close-action {
     padding: 0.45rem 1rem;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -796,7 +796,7 @@
   }
   .person-profile__eyebrow-pill,
   .person-profile__eyebrow-exp {
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     padding: 0.3rem 0.75rem;
   }
 }

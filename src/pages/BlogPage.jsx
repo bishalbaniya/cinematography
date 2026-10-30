@@ -149,12 +149,17 @@ export default function BlogPage() {
                   decoding="async"
                 />
                 <div className="featured-card__overlay" />
-                <span className="featured-card__badge">
-                  <span className="spark-icon">✦</span> FEATURED DISPATCH
-                </span>
+                <span className="featured-card__badge">Featured</span>
               </div>
 
               <div className="featured-card__body">
+                <h1
+                  className="cinema-heading featured-card__title"
+                  onClick={() => setActiveArticle(featuredArticle)}
+                >
+                  {featuredArticle.title}
+                </h1>
+
                 <div className="featured-card__meta">
                   <span className="featured-card__cat">{featuredArticle.category}</span>
                   <span className="meta-sep">•</span>
@@ -167,33 +172,22 @@ export default function BlogPage() {
                   </span>
                 </div>
 
-                <h1
-                  className="cinema-heading featured-card__title"
-                  onClick={() => setActiveArticle(featuredArticle)}
-                >
-                  {featuredArticle.title}
-                </h1>
-
                 <p className="featured-card__excerpt">{featuredArticle.excerpt}</p>
 
                 {/* Specs Pill Summary */}
                 {featuredArticle.specs && (
                   <div className="featured-card__specs">
-                    <div className="spec-chip">
-                      <Icons.Camera />
-                      <span>{featuredArticle.specs.camera || featuredArticle.specs.engine}</span>
-                    </div>
+                    <span className="spec-chip">
+                      {featuredArticle.specs.camera || featuredArticle.specs.engine}
+                    </span>
                     {featuredArticle.specs.location && (
-                      <div className="spec-chip">
-                        <span>📍 {featuredArticle.specs.location}</span>
-                      </div>
+                      <span className="spec-chip">{featuredArticle.specs.location}</span>
                     )}
                   </div>
                 )}
 
                 <div className="featured-card__footer">
                   <div className="featured-card__author">
-                    <div className="author-avatar"><Icons.User /></div>
                     <div className="author-info">
                       <span className="author-name">{featuredArticle.author}</span>
                       <span className="author-role">{featuredArticle.authorRole}</span>
@@ -248,13 +242,9 @@ export default function BlogPage() {
 
                 <div className="item-card__body">
                   <div className="item-card__meta">
-                    <span className="item-card__time">
-                      <Icons.Clock /> {article.readTime}
-                    </span>
+                    <span className="item-card__time">{article.readTime}</span>
                     <span className="meta-sep">•</span>
-                    <span className="item-card__date">
-                      <Icons.Calendar /> {article.date}
-                    </span>
+                    <span className="item-card__date">{article.date}</span>
                   </div>
 
                   <h3 className="item-card__title">{article.title}</h3>
@@ -274,7 +264,7 @@ export default function BlogPage() {
                       <span className="author-mini-name">{article.author}</span>
                     </div>
                     <span className="item-card__read-link">
-                      <span>READ DISPATCH</span>
+                      <span>Read dispatch</span>
                       <Icons.ArrowRight />
                     </span>
                   </div>
@@ -293,7 +283,6 @@ export default function BlogPage() {
               <div className="dispatch-sub__icon">
                 <Icons.Mail />
               </div>
-              <span className="dispatch-sub__label">THE CINEMATIC FIELD LOG</span>
               <h2 className="cinema-heading dispatch-sub__title">
                 SUBSCRIBE TO PRODUCTION FIELD NOTES<span className="accent-dot">.</span>
               </h2>
@@ -445,8 +434,7 @@ export default function BlogPage() {
                 {activeArticle.content.takeaways && (
                   <div className="blog-modal-takeaways-box">
                     <div className="takeaways-header">
-                      <span className="spark-icon">✦</span>
-                      <h4>KEY TECHNICAL &amp; CREATIVE TAKEAWAYS</h4>
+                      <h4>Key technical &amp; creative takeaways</h4>
                     </div>
                     <ul className="takeaways-checklist">
                       {activeArticle.content.takeaways.map((item, tIdx) => (

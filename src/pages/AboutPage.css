@@ -35,8 +35,7 @@
   font-size: clamp(2.6rem, 4.8vw, 4.4rem);
   line-height: 1;
   color: var(--text-white);
-  letter-spacing: 0.04em;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.02em;
 }
 
 .about-hero__lead {
@@ -50,9 +49,9 @@
   align-items: stretch;
   gap: 1.25rem;
   padding: 1.1rem 1.5rem;
-  background: rgba(229, 142, 38, 0.06);
-  border: 1px solid rgba(229, 142, 38, 0.22);
-  border-radius: 10px;
+  background: var(--bg-card);
+  border: none;
+  border-radius: 2px;
   text-align: left;
   margin-top: 0.5rem;
 }
@@ -69,7 +68,7 @@
   font-size: 1rem;
   font-style: italic;
   line-height: 1.6;
-  color: var(--gold-champagne);
+  color: var(--text-secondary);
 }
 
 /* ─── Common Section Headers ───────── */

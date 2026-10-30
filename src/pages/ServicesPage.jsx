@@ -185,7 +185,7 @@ const Icons = {
 const services = [
   {
     number: '01',
-    category: 'DEVELOPMENT & DIRECTING',
+    category: 'Development & Directing',
     title: 'Film Directing & Story Dramaturgy',
     tagline: 'Character-Driven Narratives • Naturalistic Performance • Screenplay Treatments',
     summary: 'Directorial practice centered on character motivation, unspoken subtext, and emotionally complex human relationships rather than surface dialogue.',
@@ -217,7 +217,7 @@ const services = [
   },
   {
     number: '02',
-    category: 'CINEMATOGRAPHY & OPTICS',
+    category: 'Cinematography & Optics',
     title: 'Cinematography & Camera Systems',
     tagline: 'RED Authorized Partner Workflows • ARRI Systems • High-Altitude Terrains',
     summary: 'Approaching visual composition and naturalistic lighting as dramatic structure—delivering cinematic immersion in extreme remote environments and urban locations.',
@@ -249,7 +249,7 @@ const services = [
   },
   {
     number: '03',
-    category: 'ADVANCED CINEMA TECH',
+    category: 'Advanced Cinema Tech',
     title: 'Virtual Production & Unreal Engine',
     tagline: 'LED Volume Stages • Real-Time In-Camera VFX (ICVFX) • Virtual Pre-vis',
     summary: 'Merging live-action cinema lighting and optics with photorealistic real-time digital environments powered by Epic Games Unreal Engine.',
@@ -281,7 +281,7 @@ const services = [
   },
   {
     number: '04',
-    category: 'COMMERCIAL & AGENCY',
+    category: 'Commercial & Agency',
     title: 'Commercials & Branded Visual Media',
     tagline: 'Brand Storytelling • Director-Led Commercials • Creative Campaigns',
     summary: 'High-profile commercial campaigns for advertising studios and global brands, uniting cinematic visual fidelity with strategic audience engagement.',
@@ -313,7 +313,7 @@ const services = [
   },
   {
     number: '05',
-    category: 'POST-PRODUCTION & FINISH',
+    category: 'Post-production & Finish',
     title: 'Editorial, Color Grading & Sound Design',
     tagline: 'DaVinci Resolve Color • Editorial Montage • Dolby Master Delivery',
     summary: 'Meticulous post-production suites designed to protect narrative rhythm, look integrity, and emotional impact through to theatrical delivery.',
@@ -398,11 +398,6 @@ export default function ServicesPage() {
             ref={heroRef}
             className={`services-hero__content ${heroVisible ? 'services-hero__content--visible' : ''}`}
           >
-            <div className="services-hero__badge">
-              <span className="hero-badge__glow-dot" />
-              <span className="hero-badge__text">FILMMAKING &amp; PRODUCTION PRACTICE</span>
-            </div>
-
             <h1 className="cinema-heading services-hero__title">
               WHAT WE DO<span className="accent-dot">.</span>
             </h1>
@@ -414,39 +409,29 @@ export default function ServicesPage() {
             {/* Quick Capability Feature Row */}
             <div className="services-hero__feature-strip">
               <div className="feature-strip__item">
-                <div className="feature-strip__icon"><Icons.Clapper /></div>
                 <div className="feature-strip__info">
-                  <span className="feature-strip__label">DIRECTING &amp; STORY</span>
+                  <span className="feature-strip__label">Directing &amp; story</span>
                   <span className="feature-strip__sub">Character Dramaturgy</span>
                 </div>
               </div>
 
-              <div className="feature-strip__divider" />
-
               <div className="feature-strip__item">
-                <div className="feature-strip__icon"><Icons.Camera /></div>
                 <div className="feature-strip__info">
-                  <span className="feature-strip__label">RED &amp; ARRI SYSTEMS</span>
+                  <span className="feature-strip__label">RED &amp; ARRI systems</span>
                   <span className="feature-strip__sub">Naturalistic Optics</span>
                 </div>
               </div>
 
-              <div className="feature-strip__divider" />
-
               <div className="feature-strip__item">
-                <div className="feature-strip__icon"><Icons.Virtual /></div>
                 <div className="feature-strip__info">
-                  <span className="feature-strip__label">VIRTUAL PRODUCTION</span>
+                  <span className="feature-strip__label">Virtual production</span>
                   <span className="feature-strip__sub">Unreal Engine 5 ICVFX</span>
                 </div>
               </div>
 
-              <div className="feature-strip__divider" />
-
               <div className="feature-strip__item">
-                <div className="feature-strip__icon"><Icons.Globe /></div>
                 <div className="feature-strip__info">
-                  <span className="feature-strip__label">GLOBAL CO-PRODUCTIONS</span>
+                  <span className="feature-strip__label">Global co-productions</span>
                   <span className="feature-strip__sub">Sydney ⇄ Kathmandu</span>
                 </div>
               </div>
@@ -460,23 +445,18 @@ export default function ServicesPage() {
         <div className="container">
           <div className="services-cards-grid">
             {services.map((service) => {
-              const ServiceIcon = service.icon;
               return (
                 <article key={service.title} className="sp-card cinematic-card">
                   {/* Header Row: Category Kicker + (Icon Badge & Title on Same Line) */}
                   <div className="sp-card__top">
-                    <span className="sp-card__category">{service.category}</span>
                     <div className="sp-card__heading-row">
-                      <div className="sp-card__icon-badge">
-                        <ServiceIcon />
-                      </div>
                       <h2 className="sp-card__title">{service.title}</h2>
                     </div>
+                    <span className="sp-card__category">{service.category}</span>
                   </div>
 
                   {/* Tagline */}
                   <div className="sp-card__tagline">
-                    <span className="tagline-spark">✦</span>
                     <span>{service.tagline}</span>
                   </div>
 
@@ -486,12 +466,8 @@ export default function ServicesPage() {
                   {/* Visual Capability Micro-Cards Grid (2x2) */}
                   <div className="sp-card__capabilities-grid">
                     {service.capabilities.map((cap, idx) => {
-                      const CapIcon = cap.icon;
                       return (
                         <div key={idx} className="capability-micro-card">
-                          <div className="cap-micro__icon">
-                            <CapIcon />
-                          </div>
                           <div className="cap-micro__content">
                             <h3 className="cap-micro__title">{cap.title}</h3>
                             <p className="cap-micro__desc">{cap.desc}</p>
@@ -504,7 +480,7 @@ export default function ServicesPage() {
                   {/* Tools & Standards Pill Row */}
                   <div className="sp-card__footer">
                     <div className="sp-card__tools-row">
-                      <span className="tools-label">STANDARDS &amp; TOOLS:</span>
+                      <span className="tools-label">Standards &amp; tools</span>
                       <div className="tools-pills">
                         {service.tools.map((tool) => (
                           <span key={tool} className="tool-pill">
@@ -516,7 +492,7 @@ export default function ServicesPage() {
                     </div>
 
                     <div className="sp-card__scope-row">
-                      <span className="scope-label">DELIVERY SCOPE:</span>
+                      <span className="scope-label">Delivery scope</span>
                       <span className="scope-badge">{service.deliveryScope}</span>
                     </div>
                   </div>
@@ -531,7 +507,6 @@ export default function ServicesPage() {
       <section className="services-practice-section section" aria-label="Directing Practice Framework">
         <div className="container">
           <div className="practice-header">
-            <div className="label-badge">Directing Philosophy</div>
             <h2 className="cinema-heading practice-title">
               OUR DIRECTORIAL APPROACH<span className="accent-dot">.</span>
             </h2>
@@ -590,7 +565,6 @@ export default function ServicesPage() {
       <section className="services-pipeline-section section" aria-label="Production Pipeline">
         <div className="container">
           <div className="pipeline-header">
-            <div className="label-badge">Production Workflow</div>
             <h2 className="cinema-heading pipeline-title">
               THE 5-PHASE PRODUCTION PIPELINE<span className="accent-dot">.</span>
             </h2>
@@ -609,7 +583,7 @@ export default function ServicesPage() {
               <p className="pipeline-step__desc">Concept ideation, beat outlining, treatments, and final shooting screenplay revisions.</p>
             </div>
 
-            <div className="pipeline-step-arrow">➔</div>
+            <div className="pipeline-step-arrow">→</div>
 
             <div className="pipeline-step-card cinematic-card">
               <div className="pipeline-step__header">
@@ -620,7 +594,7 @@ export default function ServicesPage() {
               <p className="pipeline-step__desc">Casting, rehearsals, location scouting, virtual pre-vis, and crew logistics.</p>
             </div>
 
-            <div className="pipeline-step-arrow">➔</div>
+            <div className="pipeline-step-arrow">→</div>
 
             <div className="pipeline-step-card cinematic-card">
               <div className="pipeline-step__header">
@@ -631,7 +605,7 @@ export default function ServicesPage() {
               <p className="pipeline-step__desc">Directorial execution, RED &amp; ARRI systems, disciplined lighting, and on-set operations.</p>
             </div>
 
-            <div className="pipeline-step-arrow">➔</div>
+            <div className="pipeline-step-arrow">→</div>
 
             <div className="pipeline-step-card cinematic-card">
               <div className="pipeline-step__header">
@@ -642,7 +616,7 @@ export default function ServicesPage() {
               <p className="pipeline-step__desc">Unreal Engine 5 LED volume stages, real-time ICVFX, and CG environment integration.</p>
             </div>
 
-            <div className="pipeline-step-arrow">➔</div>
+            <div className="pipeline-step-arrow">→</div>
 
             <div className="pipeline-step-card cinematic-card">
               <div className="pipeline-step__header">
@@ -661,7 +635,6 @@ export default function ServicesPage() {
         <div className="container">
           <div className="hubs-card cinematic-card">
             <div className="hubs-header">
-              <span className="hubs-badge">CROSS-BORDER PRODUCTION BASES</span>
               <h2 className="cinema-heading hubs-title">
                 AUSTRALIA &amp; NEPAL INFRASTRUCTURE<span className="accent-dot">.</span>
               </h2>
@@ -721,7 +694,6 @@ export default function ServicesPage() {
               <div className="services-cta-icon-badge">
                 <Icons.Clapper />
               </div>
-              <span className="services-cta-badge">LET'S COLLABORATE</span>
               <h2 className="cinema-heading services-cta-title">
                 BRING YOUR VISION TO SCREEN<span className="accent-dot">.</span>
               </h2>

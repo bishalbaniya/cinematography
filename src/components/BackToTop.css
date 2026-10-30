@@ -9,9 +9,9 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: rgba(18, 20, 28, 0.88);
-  border: 1px solid rgba(229, 142, 38, 0.4);
-  color: var(--gold-champagne);
+  background: var(--bg-surface);
+  border: none;
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,15 +20,10 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(16px);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(229, 142, 38, 0.15);
   transition: opacity var(--duration-normal) var(--ease-out),
               visibility var(--duration-normal) var(--ease-out),
               transform var(--duration-normal) var(--ease-out),
-              border-color var(--duration-fast) var(--ease-out),
-              color var(--duration-fast) var(--ease-out),
-              box-shadow var(--duration-fast) var(--ease-out);
+              color var(--duration-fast) var(--ease-out);
 }
 
 .scroll-to-top--visible {
@@ -45,10 +40,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .scroll-to-top:hover {
-    border-color: var(--gold-vibrant);
-    color: var(--gold-vibrant);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 24px rgba(229, 142, 38, 0.4);
+    background: var(--bg-card-hover);
+    color: var(--text-white);
   }
 
   .scroll-to-top:hover .scroll-to-top__icon {

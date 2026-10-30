@@ -62,7 +62,7 @@ export default function Footer() {
 
         {/* Navigation */}
         <nav className="footer__col" aria-label="Footer navigation">
-          <span className="footer__col-heading">EXPLORE</span>
+          <span className="footer__col-heading">Explore</span>
           <Link to="/about" className="footer__link" onClick={handleNavClick('/about')}>About Gyan CineArt</Link>
           <Link to="/services" className="footer__link" onClick={handleNavClick('/services')}>Production Services</Link>
           <Link to="/portfolio" className="footer__link" onClick={handleNavClick('/portfolio')}>Film Portfolio</Link>
@@ -72,7 +72,7 @@ export default function Footer() {
 
         {/* Social */}
         <div className="footer__col">
-          <span className="footer__col-heading">CONNECT</span>
+          <span className="footer__col-heading">Connect</span>
           <div className="footer__social-list">
             {siteData.social.map((s) => (
               <a
@@ -92,7 +92,7 @@ export default function Footer() {
 
         {/* Contact */}
         <div className="footer__col">
-          <span className="footer__col-heading">CONTACT</span>
+          <span className="footer__col-heading">Contact</span>
           <a href={`tel:${siteData.contact.phone.replace(/\s+/g, '')}`} className="footer__link footer__link--highlight">
             {siteData.contact.phone}
           </a>
@@ -106,7 +106,7 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="footer__bottom container">
         <span className="footer__copy">© {new Date().getFullYear()} Gyan CineArt. All rights reserved.</span>
-        <span className="footer__tagline">STORIES BEYOND BORDERS</span>
+        <span className="footer__tagline">Stories beyond borders</span>
       </div>
     </footer>
   );

@@ -22,12 +22,12 @@ export const siteData = {
   },
 
   nav: [
-    { label: 'HOME', path: '/' },
-    { label: 'ABOUT', path: '/about' },
-    { label: 'SERVICES', path: '/services' },
-    { label: 'PORTFOLIO', path: '/portfolio' },
-    { label: 'BLOG', path: '/blog' },
-    { label: 'CONTACT', path: '/contact' },
+    { label: 'Home', path: '/' },
+    { label: 'About', path: '/about' },
+    { label: 'Services', path: '/services' },
+    { label: 'Portfolio', path: '/portfolio' },
+    { label: 'Blog', path: '/blog' },
+    { label: 'Contact', path: '/contact' },
   ],
 
   services: [

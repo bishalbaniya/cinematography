@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import './HomeCTA.css';
 
 export default function HomeCTA() {
@@ -10,9 +9,7 @@ export default function HomeCTA() {
   return (
     <section className="home-cta" aria-label="Start a Project">
       <div className="container">
-        <div ref={ref} className={`home-cta__inner cinematic-card ${visible ? 'home-cta--visible' : ''}`}>
-          <Badge variant="default">Collaborate With Us</Badge>
-
+        <div ref={ref} className={`home-cta__inner ${visible ? 'home-cta--visible' : ''}`}>
           <h2 className="cinema-heading home-cta__headline">
             LET'S CREATE SOMETHING AMAZING<span className="accent-dot">.</span>
           </h2>
