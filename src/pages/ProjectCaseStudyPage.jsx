@@ -65,6 +65,14 @@ export default function ProjectCaseStudyPage() {
   const navigate = useNavigate();
   const [showTrailer, setShowTrailer] = useState(false);
 
+  const handleClose = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/portfolio');
+    }
+  };
+
   const project = siteData.projects?.find((p) => p.id === id);
 
   useEffect(() => {
@@ -106,7 +114,7 @@ export default function ProjectCaseStudyPage() {
           <button
             type="button"
             className="project-study__back-link"
-            onClick={() => navigate('/portfolio')}
+            onClick={handleClose}
           >
             <span className="back-arrow">←</span>
             <span>BACK TO PORTFOLIO</span>
@@ -125,7 +133,7 @@ export default function ProjectCaseStudyPage() {
             <button
               type="button"
               className="project-study__close-action"
-              onClick={() => navigate('/portfolio')}
+              onClick={handleClose}
               aria-label="Close project view and return to portfolio"
             >
               <span>✕ CLOSE</span>
@@ -321,6 +329,14 @@ export default function ProjectCaseStudyPage() {
                   <div className="project-study__bts-photo-wrap">
                     <img src={item.src} alt={item.caption || project.title} loading="lazy" decoding="async" />
                   </div>
+                  {item.caption && (
+                    <div className="project-study__bts-caption-box">
+                      <span className="project-study__bts-caption-title">{item.caption}</span>
+                      {item.sub && (
+                        <span className="project-study__bts-caption-sub">{item.sub}</span>
+                      )}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

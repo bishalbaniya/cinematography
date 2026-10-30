@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { siteData } from '../data/siteData';
+import { useInView } from '../hooks/useAnimations';
 import './BlogPage.css';
 
 // SVG Icons
@@ -71,6 +72,7 @@ export default function BlogPage() {
   const [copiedLink, setCopiedLink] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [heroRef, heroVisible] = useInView();
 
   useEffect(() => {
     document.title = 'Cinema Journal & Production Logs — Gyan CineArt';
@@ -129,15 +131,32 @@ export default function BlogPage() {
 
   return (
     <main className="blog-page">
-      {/* Dynamic Floating Ambient Random Lights matching the theme */}
-      <div className="blog-ambient-glow blog-ambient-glow--1" aria-hidden="true" />
-      <div className="blog-ambient-glow blog-ambient-glow--2" aria-hidden="true" />
-      <div className="blog-ambient-glow blog-ambient-glow--3" aria-hidden="true" />
+      {/* Page Hero */}
+      <section className="blog-hero" aria-label="Cinema Journal">
+        <div className="container">
+          <div ref={heroRef} className={`blog-hero__content ${heroVisible ? 'blog-hero__content--visible' : ''}`}>
+            <h1 className="cinema-heading blog-hero__title">
+              CINEMA JOURNAL<span className="accent-dot">.</span>
+            </h1>
+            <p className="blog-hero__lead">
+              Technical deep-dives, field logs, and craft perspectives from the Gyan CineArt production team — cinematography, virtual production, and international co-production.
+            </p>
+            <div className="blog-hero__meta">
+              <span className="blog-hero__count">{ALL_ARTICLES.length} Dispatches</span>
+              <span className="blog-hero__sep">·</span>
+              <span className="blog-hero__cats">Behind The Lens · Tech & Craft · Directing · Industry</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Featured Article Banner */}
       {featuredArticle && (
-        <section className="blog-featured-section section" aria-label="Featured Dispatch">
+        <section className="blog-featured-section" aria-label="Featured Dispatch">
           <div className="container">
+            <div className="blog-section__header">
+              <h2 className="blog-section__label">Featured Dispatch</h2>
+            </div>
             <div className="blog-featured-card cinematic-card">
               <div className="featured-card__media" onClick={() => setActiveArticle(featuredArticle)}>
                 <img
@@ -212,6 +231,10 @@ export default function BlogPage() {
       {/* Journal Articles Grid */}
       <section className="blog-grid-section section" aria-label="Journal Articles">
         <div className="container">
+          <div className="blog-section__header">
+            <h2 className="blog-section__label">Latest Dispatches</h2>
+            <span className="blog-section__count">{gridArticles.length} articles</span>
+          </div>
           <div className="blog-cards-grid">
             {gridArticles.map((article) => (
               <article

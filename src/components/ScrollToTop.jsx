@@ -19,6 +19,39 @@ export default function ScrollToTop() {
   }, []);
 
   useLayoutEffect(() => {
+    // If returning from profile or case study with saved scroll position, restore it
+    const restoreAboutY = sessionStorage.getItem('about_scroll_pos');
+    if (pathname === '/about' && restoreAboutY !== null) {
+      sessionStorage.removeItem('about_scroll_pos');
+      const targetY = parseInt(restoreAboutY, 10);
+      if (!isNaN(targetY)) {
+        window.scrollTo({
+          top: targetY,
+          left: 0,
+          behavior: 'instant',
+        });
+        document.documentElement.scrollTop = targetY;
+        document.body.scrollTop = targetY;
+        return;
+      }
+    }
+
+    const restorePortfolioY = sessionStorage.getItem('portfolio_scroll_pos');
+    if (pathname === '/portfolio' && restorePortfolioY !== null) {
+      sessionStorage.removeItem('portfolio_scroll_pos');
+      const targetY = parseInt(restorePortfolioY, 10);
+      if (!isNaN(targetY)) {
+        window.scrollTo({
+          top: targetY,
+          left: 0,
+          behavior: 'instant',
+        });
+        document.documentElement.scrollTop = targetY;
+        document.body.scrollTop = targetY;
+        return;
+      }
+    }
+
     // If a hash anchor is present (e.g. #section-id), scroll to that element
     if (hash) {
       const element = document.getElementById(hash.replace('#', ''));

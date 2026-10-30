@@ -39,7 +39,7 @@ export default function AboutPage() {
       <PeopleSection
         showHeader={true}
         title="KEY CREATIVE VOICES"
-        badge="Directors • Producers • Cinematographers"
+        compact={true}
       />
 
       {/* 3. 5-Step Filmmaking Approach (Placed just before CTA) */}

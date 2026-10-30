@@ -7,17 +7,22 @@ function PersonCard({ person, reverse = false }) {
   const [ref, visible] = useInView();
   const navigate = useNavigate();
 
+  const handleOpenProfile = () => {
+    sessionStorage.setItem('about_scroll_pos', String(window.scrollY));
+    navigate(`/people/${person.id}`);
+  };
+
   return (
     <article
       ref={ref}
       className={`person-card cinematic-card ${reverse ? 'person-card--reverse' : ''} ${visible ? 'person-card--visible' : ''}`}
-      onClick={() => navigate(`/people/${person.id}`)}
+      onClick={handleOpenProfile}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          navigate(`/people/${person.id}`);
+          handleOpenProfile();
         }
       }}
       aria-label={`View full profile of ${person.name}, ${person.role}`}
@@ -65,7 +70,10 @@ function PersonCard({ person, reverse = false }) {
           <Link
             to={`/people/${person.id}`}
             className="btn-gold-primary"
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              sessionStorage.setItem('about_scroll_pos', String(window.scrollY));
+            }}
           >
             <span>VIEW FULL PROFILE</span>
             <span>→</span>
@@ -76,9 +84,55 @@ function PersonCard({ person, reverse = false }) {
   );
 }
 
+function PersonMiniCard({ person }) {
+  const [ref, visible] = useInView();
+  const navigate = useNavigate();
+
+  const handleOpenProfile = () => {
+    sessionStorage.setItem('about_scroll_pos', String(window.scrollY));
+    navigate(`/people/${person.id}`);
+  };
+
+  return (
+    <article
+      ref={ref}
+      className={`person-mini-card ${visible ? 'person-mini-card--visible' : ''}`}
+      onClick={handleOpenProfile}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleOpenProfile();
+        }
+      }}
+      aria-label={`View full profile of ${person.name}, ${person.role}`}
+    >
+      <div className="person-mini-card__image-wrap">
+        <img
+          src={person.image}
+          alt={person.alt || person.name}
+          className="person-mini-card__img"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="person-mini-card__hover-bar" />
+      </div>
+      <div className="person-mini-card__info">
+        <h3 className="person-mini-card__name">{person.name}</h3>
+        <p className="person-mini-card__role">{person.titleRole || person.role}</p>
+        {person.location && (
+          <p className="person-mini-card__location">{person.location}</p>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function PeopleSection({
   showHeader = true,
-  title = 'KEY CREATIVE VOICES'
+  title = 'KEY CREATIVE VOICES',
+  compact = false,
 }) {
   const people = siteData.people || [];
 
@@ -96,16 +150,23 @@ export default function PeopleSection({
           </div>
         )}
 
-        {/* People Cards List */}
-        <div className="people-section__list">
-          {people.map((person, i) => (
-            <PersonCard
-              key={person.id}
-              person={person}
-              reverse={i % 2 === 1}
-            />
-          ))}
-        </div>
+        {compact ? (
+          <div className="people-section__grid">
+            {people.map((person) => (
+              <PersonMiniCard key={person.id} person={person} />
+            ))}
+          </div>
+        ) : (
+          <div className="people-section__list">
+            {people.map((person, i) => (
+              <PersonCard
+                key={person.id}
+                person={person}
+                reverse={i % 2 === 1}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -10,9 +10,7 @@ const Icons = {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8H4Z"/>
       <path d="m4 11 2.3-4.6A2 2 0 0 1 8.1 5h7.8a2 2 0 0 1 1.8 1.1L20 11H4Z"/>
-      <path d="m6.5 5 3 6"/>
-      <path d="m11.5 5 3 6"/>
-      <path d="m16.5 5 2.5 5"/>
+      <path d="m6.5 5 3 6"/><path d="m11.5 5 3 6"/><path d="m16.5 5 2.5 5"/>
     </svg>
   ),
   Camera: () => (
@@ -50,6 +48,20 @@ const Icons = {
   Spark: () => (
     <span className="accent-spark" aria-hidden="true">✦</span>
   ),
+  Grid: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+    </svg>
+  ),
+  List: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+      <line x1="8" y1="18" x2="21" y2="18"/>
+      <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/>
+      <line x1="3" y1="18" x2="3.01" y2="18"/>
+    </svg>
+  ),
 };
 
 const filterCategories = [
@@ -64,7 +76,8 @@ export default function PortfolioPage() {
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
-  const [modalType, setModalType] = useState(null); // 'case-study' or 'trailer'
+  const [modalType, setModalType] = useState(null);
+  const [viewMode, setViewMode] = useState('list'); // 'list' or 'grid'
   const [heroRef, heroVisible] = useInView();
 
   useEffect(() => {
@@ -91,11 +104,6 @@ export default function PortfolioPage() {
 
   return (
     <main className="portfolio-page">
-      {/* Dynamic Floating Ambient Random Lights matching the theme */}
-      <div className="portfolio-ambient-glow portfolio-ambient-glow--1" aria-hidden="true" />
-      <div className="portfolio-ambient-glow portfolio-ambient-glow--2" aria-hidden="true" />
-      <div className="portfolio-ambient-glow portfolio-ambient-glow--3" aria-hidden="true" />
-
       {/* 1. Hero Section */}
       <section className="portfolio-hero" aria-label="Portfolio Overview">
         <div className="container">
@@ -104,7 +112,7 @@ export default function PortfolioPage() {
             className={`portfolio-hero__content ${heroVisible ? 'portfolio-hero__content--visible' : ''}`}
           >
             <h1 className="cinema-heading portfolio-hero__title">
-              OUR PORTFOLIO<span className="accent-dot">.</span>
+              SELECTED WORKS<span className="accent-dot">.</span>
             </h1>
 
             <p className="portfolio-hero__lead">
@@ -137,130 +145,214 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* 2. Interactive Filter Bar */}
+      {/* 2. Filter Bar + View Toggle */}
       <section className="portfolio-filter-section" aria-label="Project Categories">
         <div className="container">
-          <div className="portfolio-filter-bar">
-            {filterCategories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                className={`filter-btn ${activeFilter === cat.id ? 'filter-btn--active' : ''}`}
-                onClick={() => setActiveFilter(cat.id)}
-              >
-                <span>{cat.label}</span>
-              </button>
-            ))}
+          <div className="portfolio-filter-row">
+            <div className="portfolio-filter-bar">
+              {filterCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`filter-btn ${activeFilter === cat.id ? 'filter-btn--active' : ''}`}
+                  onClick={() => setActiveFilter(cat.id)}
+                >
+                  <span>{cat.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <span className="portfolio-results-count">{filteredProjects.length} projects</span>
+              <div className="portfolio-view-toggle">
+                <button
+                  type="button"
+                  className={`view-toggle-btn ${viewMode === 'list' ? 'view-toggle-btn--active' : ''}`}
+                  onClick={() => setViewMode('list')}
+                  aria-label="List view"
+                  title="List view"
+                >
+                  <Icons.List />
+                </button>
+                <button
+                  type="button"
+                  className={`view-toggle-btn ${viewMode === 'grid' ? 'view-toggle-btn--active' : ''}`}
+                  onClick={() => setViewMode('grid')}
+                  aria-label="Grid view"
+                  title="Grid view"
+                >
+                  <Icons.Grid />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Projects Showcase List */}
+      {/* 3. Projects Showcase */}
       <section className="portfolio-showcase-section section" aria-label="Selected Projects">
         <div className="container">
-          <div className="portfolio-showcase-grid">
-            {filteredProjects.map((project, idx) => (
-              <article
-                key={project.id}
-                className={`portfolio-card cinematic-card ${idx % 2 === 1 ? 'portfolio-card--reverse' : ''}`}
-                onClick={() => navigate(`/portfolio/${project.id}`)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    navigate(`/portfolio/${project.id}`);
-                  }
-                }}
-                aria-label={`View full case study of ${project.title}`}
-              >
-                {/* Visual Media Column */}
-                <div className="portfolio-card__visual">
-                  <div className="portfolio-card__image-wrap">
-                    <img
-                      src={project.image}
-                      alt={project.alt}
-                      className="portfolio-card__image"
-                      style={{ objectPosition: project.imagePosition || 'center' }}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="portfolio-card__overlay" />
-                    <span className="portfolio-card__role-badge">{project.role}</span>
-                    <span className="portfolio-card__number">{project.number}</span>
-                  </div>
-                </div>
+          {viewMode === 'grid' ? (
+            /* Grid Layout */
+            <div className="portfolio-showcase-grid portfolio-showcase-grid--grid">
+              {filteredProjects.length === 0 && (
+                <p className="portfolio-empty">No projects in this category.</p>
+              )}
+              {filteredProjects.map((project) => {
+                const handleOpenGridProject = () => {
+                  sessionStorage.setItem('portfolio_scroll_pos', String(window.scrollY));
+                  navigate(`/portfolio/${project.id}`);
+                };
 
-                {/* Details Column */}
-                <div className="portfolio-card__body">
-                  {/* Title */}
-                  <h2 className="portfolio-card__title">{project.title}</h2>
-
-                  {/* Category & Format Chips */}
-                  <div className="portfolio-card__meta-top">
-                    <span className="portfolio-card__category">{project.category}</span>
-                    <div className="portfolio-card__pills">
-                      {project.year && <span className="meta-pill">{project.year}</span>}
-                      {project.runtime && <span className="meta-pill">{project.runtime}</span>}
+                return (
+                  <article
+                    key={project.id}
+                    className="portfolio-grid-card"
+                    onClick={handleOpenGridProject}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleOpenGridProject();
+                      }
+                    }}
+                    aria-label={`View case study: ${project.title}`}
+                  >
+                    <div className="portfolio-grid-card__visual">
+                      <img
+                        src={project.image}
+                        alt={project.alt}
+                        className="portfolio-grid-card__image"
+                        style={{ objectPosition: project.imagePosition || 'center' }}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="portfolio-grid-card__overlay" />
+                      <span className="portfolio-grid-card__tag">{project.tag}</span>
                     </div>
-                  </div>
+                    <div className="portfolio-grid-card__body">
+                      <span className="portfolio-grid-card__meta">{project.year} · {project.category}</span>
+                      <h2 className="portfolio-grid-card__title">{project.title}</h2>
+                      <p className="portfolio-grid-card__role">{project.role}</p>
+                      <span className="portfolio-grid-card__cta">View Case Study →</span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            /* List Layout */
+            <div className="portfolio-showcase-grid">
+              {filteredProjects.length === 0 && (
+                <p className="portfolio-empty">No projects in this category.</p>
+              )}
+              {filteredProjects.map((project, idx) => {
+                const handleOpenProject = () => {
+                  sessionStorage.setItem('portfolio_scroll_pos', String(window.scrollY));
+                  navigate(`/portfolio/${project.id}`);
+                };
 
-                  {/* Compact One-Line Specs Strip */}
-                  <div className="portfolio-card__quick-specs">
-                    {project.director && (
-                      <span className="quick-spec-item">
-                        <span><strong>Director:</strong> {project.director}</span>
-                      </span>
-                    )}
-                    {project.location && (
-                      <span className="quick-spec-item">
-                        <span><strong>Location:</strong> {project.location}</span>
-                      </span>
-                    )}
-                    {project.cameraOptics && (
-                      <span className="quick-spec-item">
-                        <span><strong>Optics:</strong> {project.cameraOptics}</span>
-                      </span>
-                    )}
-                  </div>
+                return (
+                  <article
+                    key={project.id}
+                    className={`portfolio-card cinematic-card ${idx % 2 === 1 ? 'portfolio-card--reverse' : ''}`}
+                    onClick={handleOpenProject}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleOpenProject();
+                      }
+                    }}
+                    aria-label={`View full case study of ${project.title}`}
+                  >
+                    {/* Visual Media Column */}
+                    <div className="portfolio-card__visual">
+                      <div className="portfolio-card__image-wrap">
+                        <img
+                          src={project.image}
+                          alt={project.alt}
+                          className="portfolio-card__image"
+                          style={{ objectPosition: project.imagePosition || 'center' }}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="portfolio-card__overlay" />
+                        <span className="portfolio-card__role-badge">{project.tag}</span>
+                      </div>
+                    </div>
 
-                  {/* Concise Narrative Description */}
-                  <p className="portfolio-card__description">{project.description}</p>
+                    {/* Details Column */}
+                    <div className="portfolio-card__body">
+                      <div className="portfolio-card__meta-top">
+                        <span className="portfolio-card__category">{project.category}</span>
+                        <div className="portfolio-card__pills">
+                          {project.year && <span className="meta-pill">{project.year}</span>}
+                          {project.runtime && <span className="meta-pill">{project.runtime}</span>}
+                        </div>
+                      </div>
 
-                  {/* Compact Impact & Award Pill */}
-                  {project.impact && (
-                    <p className="portfolio-card__impact">{project.impact}</p>
-                  )}
+                      <h2 className="portfolio-card__title">{project.title}</h2>
 
-                  {/* Interactive Action Buttons */}
-                  <div className="portfolio-card__actions" onClick={(e) => e.stopPropagation()}>
-                    <Link
-                      to={`/portfolio/${project.id}`}
-                      className="btn-gold-primary btn-compact"
-                    >
-                      <span>VIEW FULL CASE STUDY</span>
-                      <span>→</span>
-                    </Link>
-                    <button
-                      type="button"
-                      className="btn-cinema-outline btn-compact"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openModal(project, 'trailer');
-                      }}
-                    >
-                      <span className="btn-icon"><Icons.Play /></span>
-                      <span>PREVIEW REEL</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                      <div className="portfolio-card__quick-specs">
+                        {project.director && (
+                          <span className="quick-spec-item">
+                            <strong>Director:</strong> {project.director}
+                          </span>
+                        )}
+                        {project.location && (
+                          <span className="quick-spec-item">
+                            <strong>Location:</strong> {project.location}
+                          </span>
+                        )}
+                        {project.cameraOptics && (
+                          <span className="quick-spec-item">
+                            <strong>Optics:</strong> {project.cameraOptics}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="portfolio-card__description">{project.description}</p>
+
+                      {project.impact && (
+                        <p className="portfolio-card__impact">{project.impact}</p>
+                      )}
+
+                      <div className="portfolio-card__actions" onClick={(e) => e.stopPropagation()}>
+                        <Link
+                          to={`/portfolio/${project.id}`}
+                          className="btn-gold-primary btn-compact"
+                          onClick={() => {
+                            sessionStorage.setItem('portfolio_scroll_pos', String(window.scrollY));
+                          }}
+                        >
+                          <span>VIEW CASE STUDY</span>
+                          <span>→</span>
+                        </Link>
+                        <button
+                          type="button"
+                          className="btn-cinema-outline btn-compact"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openModal(project, 'trailer');
+                          }}
+                        >
+                          <span className="btn-icon"><Icons.Play /></span>
+                          <span>PREVIEW REEL</span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 4. Pitch & Collaboration Call to Action */}
+      {/* 4. Collaboration Call to Action */}
       <section className="portfolio-cta-section section" aria-label="Collaboration Call to Action">
         <div className="container">
           <div className="portfolio-cta-card cinematic-card">
@@ -277,7 +369,7 @@ export default function PortfolioPage() {
                   <span>→</span>
                 </Link>
                 <Link to="/services" className="btn-cinema-outline">
-                  <span>EXPLORE PRODUCTION SERVICES</span>
+                  <span>EXPLORE SERVICES</span>
                 </Link>
               </div>
             </div>

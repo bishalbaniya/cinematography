@@ -3,6 +3,18 @@
    Single source of truth for content, navigation, and portfolio data.
    ═══════════════════════════════════════════════════════════════ */
 
+/* ═══════════════════════════════════════════════════════════════
+   CMS-READY DATA SCHEMA
+   ─────────────────────────────────────────────────────────────
+   projects[]  → portoflio cards + case study pages
+   blog[]      → article cards + reader modal
+   people[]    → team cards + full profile pages
+   
+   To wire a CMS: replace siteData.projects / siteData.blog with
+   API calls that return the same shape. Components read only
+   from siteData and never reference raw content directly.
+   ═══════════════════════════════════════════════════════════════ */
+
 export const siteData = {
   brand: {
     name: 'GYAN CINEART',

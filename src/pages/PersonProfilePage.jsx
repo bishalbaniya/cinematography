@@ -7,6 +7,15 @@ export default function PersonProfilePage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const handleClose = () => {
+    // If user opened profile from about page, go back to preserve history / scroll
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/about');
+    }
+  };
+
   const person = siteData.people?.find((p) => p.id === id);
 
   useEffect(() => {
@@ -43,7 +52,7 @@ export default function PersonProfilePage() {
           <button
             type="button"
             className="person-profile__back-link"
-            onClick={() => navigate('/about')}
+            onClick={handleClose}
           >
             <span className="back-arrow">←</span>
             <span>BACK TO ABOUT &amp; TEAM</span>
@@ -52,7 +61,7 @@ export default function PersonProfilePage() {
           <button
             type="button"
             className="person-profile__close-action"
-            onClick={() => navigate('/about')}
+            onClick={handleClose}
             aria-label="Close profile and return to about page"
           >
             <span>✕ CLOSE</span>
@@ -67,7 +76,7 @@ export default function PersonProfilePage() {
         <div className="person-profile__hero">
           <div className="person-profile__hero-info">
             <div className="person-profile__eyebrow">
-              <span className="person-profile__eyebrow-pill">{person.department || 'CINEMA ARTIST'}</span>
+              <span className="person-profile__eyebrow-pill">{person.department || 'Cinema Artist'}</span>
               {person.experience && (
                 <span className="person-profile__eyebrow-exp">{person.experience}</span>
               )}
