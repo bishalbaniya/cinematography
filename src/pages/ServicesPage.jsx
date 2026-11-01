@@ -96,6 +96,62 @@ const servicesData = [
   },
 ];
 
+function ServiceCardItem({ service, index }) {
+  const [ref, visible] = useInView();
+
+  return (
+    <article
+      ref={ref}
+      className={`sp-card ${visible ? 'sp-card--visible' : ''}`}
+      style={{ transitionDelay: visible ? `${0.1 + (index % 2) * 0.18}s` : '0s' }}
+    >
+      <div className="sp-card__inner">
+        {/* Top bar: Number & Category */}
+        <div className="sp-card__top">
+          <span className="sp-card__number">{service.number}</span>
+          <span className="sp-card__category">{service.category}</span>
+        </div>
+
+        {/* Title & Tagline */}
+        <h2 className="sp-card__title">{service.title}</h2>
+        <div className="sp-card__tagline">{service.tagline}</div>
+
+        {/* Summary */}
+        <p className="sp-card__summary">{service.summary}</p>
+
+        {/* Visual Capabilities List */}
+        <div className="sp-card__capabilities">
+          <span className="sp-card__cap-label">CORE CAPABILITIES</span>
+          <ul className="sp-card__cap-list">
+            {service.capabilities.map((cap, idx) => (
+              <li key={idx} className="sp-card__cap-item">
+                <span className="cap-spark">✦</span>
+                <span>{cap}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Tools & Scope Footer */}
+        <div className="sp-card__footer">
+          <div className="sp-card__tools">
+            <span className="sp-card__tools-lbl">Tools &amp; Standards:</span>
+            <div className="sp-card__tools-pills">
+              {service.tools.map((t) => (
+                <span key={t} className="sp-tool-pill">{t}</span>
+              ))}
+            </div>
+          </div>
+
+          <div className="sp-card__scope">
+            <span className="sp-scope-badge">{service.deliveryScope}</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function ServicesPage() {
   const [heroRef, heroVisible] = useInView();
 
@@ -155,52 +211,8 @@ export default function ServicesPage() {
       <section className="services-showcase-section" aria-label="Core Services">
         <div className="container">
           <div className="services-cards-grid">
-            {servicesData.map((service) => (
-              <article key={service.number} className="sp-card">
-                <div className="sp-card__inner">
-                  {/* Top bar: Number & Category */}
-                  <div className="sp-card__top">
-                    <span className="sp-card__number">{service.number}</span>
-                    <span className="sp-card__category">{service.category}</span>
-                  </div>
-
-                  {/* Title & Tagline */}
-                  <h2 className="sp-card__title">{service.title}</h2>
-                  <div className="sp-card__tagline">{service.tagline}</div>
-
-                  {/* Summary */}
-                  <p className="sp-card__summary">{service.summary}</p>
-
-                  {/* Visual Capabilities List */}
-                  <div className="sp-card__capabilities">
-                    <span className="sp-card__cap-label">CORE CAPABILITIES</span>
-                    <ul className="sp-card__cap-list">
-                      {service.capabilities.map((cap, idx) => (
-                        <li key={idx} className="sp-card__cap-item">
-                          <span className="cap-spark">✦</span>
-                          <span>{cap}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Tools & Scope Footer */}
-                  <div className="sp-card__footer">
-                    <div className="sp-card__tools">
-                      <span className="sp-card__tools-lbl">Tools &amp; Standards:</span>
-                      <div className="sp-card__tools-pills">
-                        {service.tools.map((t) => (
-                          <span key={t} className="sp-tool-pill">{t}</span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="sp-card__scope">
-                      <span className="sp-scope-badge">{service.deliveryScope}</span>
-                    </div>
-                  </div>
-                </div>
-              </article>
+            {servicesData.map((service, idx) => (
+              <ServiceCardItem key={service.number} service={service} index={idx} />
             ))}
           </div>
         </div>

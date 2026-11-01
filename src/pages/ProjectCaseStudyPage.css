@@ -623,15 +623,68 @@
   border-radius: 4px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+}
+
+.trailer-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.trailer-modal-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.trailer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.trailer-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.3rem 0.75rem;
+  border-radius: 2px;
+  transition: all 0.2s var(--ease-out);
+}
+
+.trailer-external-link:hover {
+  background: var(--gold);
+  color: #000;
+  border-color: var(--gold);
+}
+
+.external-arrow {
+  font-size: 0.85rem;
 }
 
 .trailer-modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  color: #fff;
-  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
   cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s;
+}
+
+.trailer-modal-close:hover {
+  color: #fff;
 }
 
 .trailer-player-wrap {

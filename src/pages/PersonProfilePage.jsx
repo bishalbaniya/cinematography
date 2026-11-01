@@ -261,7 +261,7 @@ export default function PersonProfilePage() {
         {/* 5. Adjacent Team Member Navigation */}
         <div className="person-profile__footer-nav">
           <Link
-            to={`/person/${prevPerson.id}`}
+            to={`/people/${prevPerson.id}`}
             className="adjacent-link adjacent-link--prev"
             onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
           >
@@ -276,7 +276,7 @@ export default function PersonProfilePage() {
             TEAM OVERVIEW
           </Link>
           <Link
-            to={`/person/${nextPerson.id}`}
+            to={`/people/${nextPerson.id}`}
             className="adjacent-link adjacent-link--next"
             onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
           >

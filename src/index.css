@@ -30,12 +30,13 @@
   --border-gold-subtle: rgba(227, 189, 134, 0.08);
   --border-gold-bright: rgba(227, 189, 134, 0.32);
 
-  /* Text — bone white, not pure white; readable secondary */
-  --text-white:      #f1f0ec;
-  --text-primary:    #e8e7e2;
-  --text-secondary:  #c4c4bf;
-  --text-muted:      #96968f;
-  --text-gold:       #d8a45c;
+  /* Text — High-contrast, crystal clear on dark OLED & cinema themes */
+  --text-white:      #ffffff;
+  --text-primary:    #f3f4f6;
+  --text-secondary:  #d1d5db;
+  --text-muted:      #9ca3af;
+  --text-gold:       #f5be72;
+  --gold-light:      #f6d5a8;
 
   /* Typography */
   --font-cinematic:  'Bebas Neue', 'Cinzel', Impact, sans-serif;
@@ -52,12 +53,14 @@
   --space-2xl: 9rem;
   --space-3xl: 13rem;
 
-  /* Transitions */
-  --ease-out:          cubic-bezier(0.16, 1, 0.3, 1);
+  /* Transitions — Luxury Cinematic Motion (Awwwards / Agency Tier) */
+  --ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out:       cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-luxury:       cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast:     0.25s;
-  --duration-normal:   0.5s;
-  --duration-slow:     0.9s;
+  --duration-normal:   0.55s;
+  --duration-reveal:   0.95s;
+  --duration-slow:     1.1s;
   --duration-cinematic:1.5s;
 
   /* Layout */

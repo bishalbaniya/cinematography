@@ -10,7 +10,7 @@ function ServiceCard({ service, index }) {
     <article
       ref={ref}
       className={`service-card ${visible ? 'service-card--visible' : ''}`}
-      style={{ transitionDelay: `${0.04 + (index % 3) * 0.08}s` }}
+      style={{ transitionDelay: visible ? `${0.12 + (index % 3) * 0.18}s` : '0s' }}
     >
       <div className="service-card__inner">
         <div className="service-card__top">

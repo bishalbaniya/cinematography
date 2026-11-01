@@ -43,30 +43,36 @@ function getVideoEmbed(rawUrl) {
 
   // Direct video file (mp4, webm, ogg)
   if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-    return { type: 'video', src: url };
+    return { type: 'video', src: url, directUrl: url };
   }
 
-  // YouTube match: watch?v=ID, youtu.be/ID, embed/ID, shorts/ID
-  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  // YouTube match: watch?v=ID, youtu.be/ID, embed/ID, shorts/ID, youtube-nocookie.com
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/|youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
   if (ytMatch && ytMatch[1]) {
+    const videoId = ytMatch[1];
     return {
       type: 'iframe',
-      src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1`,
+      src: `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&modestbranding=1`,
+      directUrl: `https://www.youtube.com/watch?v=${videoId}`,
+      platformName: 'YouTube',
     };
   }
 
   // Vimeo match: vimeo.com/ID or player.vimeo.com/video/ID
   const vimeoMatch = url.match(/(?:vimeo\.com\/(?:video\/)?|player\.vimeo\.com\/video\/)(\d+)/);
   if (vimeoMatch && vimeoMatch[1]) {
+    const videoId = vimeoMatch[1];
     return {
       type: 'iframe',
-      src: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&title=0&byline=0&portrait=0`,
+      src: `https://player.vimeo.com/video/${videoId}?autoplay=1&title=0&byline=0&portrait=0`,
+      directUrl: `https://vimeo.com/${videoId}`,
+      platformName: 'Vimeo',
     };
   }
 
-  // Fallback for any HTTP/HTTPS URL: treat as iframe embed
+  // Fallback for any other valid HTTP/HTTPS URL
   if (/^https?:\/\//i.test(url)) {
-    return { type: 'iframe', src: url };
+    return { type: 'iframe', src: url, directUrl: url, platformName: 'Direct Video' };
   }
 
   return null;
@@ -483,14 +489,35 @@ export default function ProjectCaseStudyPage() {
           aria-label="Cinematic trailer preview"
         >
           <div className="trailer-modal-box" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="trailer-modal-close"
-              onClick={() => setShowTrailer(false)}
-              aria-label="Close trailer"
-            >
-              <Icons.Close />
-            </button>
+            <div className="trailer-modal-header">
+              <span className="trailer-modal-badge">
+                {project.category || 'CINEMATIC PREVIEW'}
+              </span>
+
+              <div className="trailer-header-actions">
+                {videoSource?.directUrl && (
+                  <a
+                    href={videoSource.directUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="trailer-external-link"
+                    title={`Watch directly on ${videoSource.platformName || 'external platform'}`}
+                  >
+                    <span>Watch on {videoSource.platformName || 'YouTube'}</span>
+                    <span className="external-arrow">↗</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className="trailer-modal-close"
+                  onClick={() => setShowTrailer(false)}
+                  aria-label="Close trailer"
+                >
+                  <Icons.Close />
+                </button>
+              </div>
+            </div>
+
             <div className="trailer-player-wrap">
               {videoSource ? (
                 videoSource.type === 'video' ? (
@@ -506,7 +533,6 @@ export default function ProjectCaseStudyPage() {
                     src={videoSource.src}
                     title={`${project.title} — Official Trailer`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     className="trailer-player-iframe"
                   />

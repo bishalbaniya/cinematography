@@ -124,14 +124,14 @@
 }
 
 .author-name {
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-white);
 }
 
 .author-title {
-  font-size: 0.76rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  color: var(--gold-light);
 }
 
 /* ─── 2. Hero Visual Frame ─────────────────── */
@@ -169,8 +169,8 @@
   background: rgba(12, 13, 16, 0.85);
   border: 1px solid rgba(201, 146, 74, 0.3);
   border-radius: 2px;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-light);
@@ -192,9 +192,9 @@
 }
 
 .blog-post__lead {
-  font-size: 1.22rem;
+  font-size: 1.25rem;
   line-height: 1.85;
-  color: var(--text-primary);
+  color: #ffffff;
   font-weight: 400;
 }
 
@@ -209,7 +209,7 @@
 .pullquote-text {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   line-height: 1.6;
   color: var(--gold-light);
   margin: 0;
@@ -233,9 +233,9 @@
 }
 
 .blog-post__section-body {
-  font-size: 1.02rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text-primary);
   margin: 0;
 }
 

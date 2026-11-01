@@ -10,9 +10,9 @@
   padding: 0;
   margin-bottom: 5rem;
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity var(--duration-normal) var(--ease-out),
-              transform var(--duration-normal) var(--ease-out);
+  transform: translateY(14px);
+  transition: opacity var(--duration-reveal) var(--ease-luxury),
+              transform var(--duration-reveal) var(--ease-luxury);
 }
 
 .project-card--visible {

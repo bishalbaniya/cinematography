@@ -154,20 +154,20 @@
 }
 
 .profile-pill {
-  padding: 0.25rem 0.65rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.3rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .profile-pill--gold {
   color: var(--gold-light);
-  background: rgba(201, 146, 74, 0.08);
-  border-color: rgba(201, 146, 74, 0.25);
-  font-weight: 600;
+  background: rgba(201, 146, 74, 0.1);
+  border-color: rgba(201, 146, 74, 0.3);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -181,7 +181,7 @@
 }
 
 .person-profile__role-lead {
-  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-size: clamp(1.15rem, 1.55vw, 1.4rem);
   color: var(--gold-light);
   font-weight: 500;
   margin: 0;
@@ -197,11 +197,11 @@
 
 .person-label-tag {
   padding: 0.3rem 0.7rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2px;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+  font-size: 0.82rem;
+  color: var(--text-primary);
 }
 
 .person-profile__hero-actions {
@@ -224,7 +224,7 @@
 }
 
 .philosophy-kicker {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -232,8 +232,8 @@
 }
 
 .philosophy-text {
-  font-size: 0.96rem;
-  line-height: 1.7;
+  font-size: 1.05rem;
+  line-height: 1.75;
   color: var(--text-primary);
   margin: 0;
 }
@@ -255,7 +255,7 @@
 }
 
 .section-eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -274,20 +274,21 @@
 .person-profile__bio-flow {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  max-width: 860px;
+  gap: 1.35rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 .bio-lead {
-  font-size: 1.15rem;
-  line-height: 1.8;
-  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1.85;
+  color: #ffffff;
 }
 
 .bio-paragraph {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: var(--text-primary);
   margin: 0;
 }
 

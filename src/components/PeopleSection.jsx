@@ -3,7 +3,7 @@ import { useInView } from '../hooks/useAnimations';
 import { siteData } from '../data/siteData';
 import './PeopleSection.css';
 
-function PersonCard({ person, reverse = false }) {
+function PersonCard({ person, reverse = false, index = 0 }) {
   const [ref, visible] = useInView();
   const navigate = useNavigate();
 
@@ -16,6 +16,7 @@ function PersonCard({ person, reverse = false }) {
     <article
       ref={ref}
       className={`person-card cinematic-card ${reverse ? 'person-card--reverse' : ''} ${visible ? 'person-card--visible' : ''}`}
+      style={{ transitionDelay: visible ? `${0.12 + index * 0.20}s` : '0s' }}
       onClick={handleOpenProfile}
       role="button"
       tabIndex={0}
@@ -84,7 +85,7 @@ function PersonCard({ person, reverse = false }) {
   );
 }
 
-function PersonMiniCard({ person }) {
+function PersonMiniCard({ person, index = 0 }) {
   const [ref, visible] = useInView();
   const navigate = useNavigate();
 
@@ -97,6 +98,7 @@ function PersonMiniCard({ person }) {
     <article
       ref={ref}
       className={`person-mini-card ${visible ? 'person-mini-card--visible' : ''}`}
+      style={{ transitionDelay: visible ? `${0.12 + index * 0.20}s` : '0s' }}
       onClick={handleOpenProfile}
       role="button"
       tabIndex={0}
@@ -152,8 +154,8 @@ export default function PeopleSection({
 
         {compact ? (
           <div className="people-section__grid">
-            {people.map((person) => (
-              <PersonMiniCard key={person.id} person={person} />
+            {people.map((person, idx) => (
+              <PersonMiniCard key={person.id} person={person} index={idx} />
             ))}
           </div>
         ) : (
@@ -163,6 +165,7 @@ export default function PeopleSection({
                 key={person.id}
                 person={person}
                 reverse={i % 2 === 1}
+                index={i}
               />
             ))}
           </div>

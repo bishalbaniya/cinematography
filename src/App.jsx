@@ -24,7 +24,9 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/people/:id" element={<PersonProfilePage />} />
+        <Route path="/person/:id" element={<PersonProfilePage />} />
         <Route path="/people" element={<Navigate to="/about" replace />} />
+        <Route path="/person" element={<Navigate to="/about" replace />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/portfolio/:id" element={<ProjectCaseStudyPage />} />

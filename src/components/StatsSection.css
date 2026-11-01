@@ -17,9 +17,9 @@
   padding-top: 1rem;
   border-top: none;
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity var(--duration-normal) var(--ease-out),
-              transform var(--duration-normal) var(--ease-out);
+  transform: translateY(12px);
+  transition: opacity var(--duration-reveal) var(--ease-luxury),
+              transform var(--duration-reveal) var(--ease-luxury);
 }
 
 .stats-bar--visible {

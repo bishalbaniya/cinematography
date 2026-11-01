@@ -66,7 +66,11 @@ export default function AboutPage() {
 
             <div className="about-approach__grid">
               {siteData.approach.map((step, idx) => (
-                <div key={step.step || idx} className="about-step-node">
+                <div
+                  key={step.step || idx}
+                  className="about-step-node"
+                  style={{ transitionDelay: approachVisible ? `${0.12 + idx * 0.22}s` : '0s' }}
+                >
                   <div className="about-step-node__marker">
                     <span className="node-marker__dot" />
                     <span className="node-marker__label">PHASE {step.step || String(idx + 1).padStart(2, '0')}</span>

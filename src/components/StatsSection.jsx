@@ -13,7 +13,7 @@ export default function StatsSection() {
             <div
               key={stat.id || stat.label}
               className="stats-bar__item"
-              style={{ '--enter-delay': `${0.04 + i * 0.05}s` }}
+              style={{ '--enter-delay': `${0.12 + i * 0.18}s` }}
             >
               <span className="stats-bar__value">{stat.value}</span>
               <span className="stats-bar__label">{stat.label}</span>
