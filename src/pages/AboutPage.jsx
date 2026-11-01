@@ -42,10 +42,14 @@ export default function AboutPage() {
         compact={true}
       />
 
-      {/* 3. 5-Step Filmmaking Approach (Placed just before CTA) */}
+      {/* 3. 5-Step Filmmaking Approach (Cinematic Pipeline Flow) */}
       <section className="about-approach section" aria-label="Our 5-Step Filmmaking Approach">
         <div className="container">
           <div className="about-section__header">
+            <div className="about-section__eyebrow">
+              <span className="eyebrow-spark">✦</span>
+              <span>METHODOLOGY &amp; EXECUTION</span>
+            </div>
             <h2 className="cinema-heading about-section__title">
               OUR APPROACH<span className="accent-dot">.</span>
             </h2>
@@ -54,16 +58,30 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div ref={approachRef} className={`about-approach__list ${approachVisible ? 'about-approach__list--visible' : ''}`}>
-            {siteData.approach.map((step) => (
-              <div key={step.step} className="about-step-card cinematic-card">
-                <div className="about-step-num">{step.step}</div>
-                <div className="about-step-info">
-                  <h3 className="about-step-title">{step.title}</h3>
-                  <p className="about-step-desc">{step.desc}</p>
+          <div
+            ref={approachRef}
+            className={`about-approach__timeline ${approachVisible ? 'about-approach__timeline--visible' : ''}`}
+          >
+            <div className="about-approach__track" aria-hidden="true" />
+
+            <div className="about-approach__grid">
+              {siteData.approach.map((step, idx) => (
+                <div key={step.step || idx} className="about-step-node">
+                  <div className="about-step-node__marker">
+                    <span className="node-marker__dot" />
+                    <span className="node-marker__label">PHASE {step.step || String(idx + 1).padStart(2, '0')}</span>
+                  </div>
+
+                  <div className="about-step-card">
+                    <div className="about-step-card__top">
+                      <span className="about-step-num">{step.step || String(idx + 1).padStart(2, '0')}</span>
+                    </div>
+                    <h3 className="about-step-title">{step.title}</h3>
+                    <p className="about-step-desc">{step.desc}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>

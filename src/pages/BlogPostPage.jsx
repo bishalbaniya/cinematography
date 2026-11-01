@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { siteData } from '../data/siteData';
 import './BlogPostPage.css';
@@ -7,7 +7,19 @@ export default function BlogPostPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const article = siteData.blog?.find((a) => a.id === id);
+  const articles = siteData.blog || [];
+  const articleIndex = articles.findIndex((a) => a.id === id);
+  const article = articles[articleIndex];
+
+  const prevArticle = articleIndex > 0 ? articles[articleIndex - 1] : articles[articles.length - 1];
+  const nextArticle = articleIndex < articles.length - 1 ? articles[articleIndex + 1] : articles[0];
+
+  // Immediately scroll to top whenever article ID changes (Next / Previous clicks)
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [id]);
 
   useEffect(() => {
     if (article) {
@@ -17,18 +29,10 @@ export default function BlogPostPage() {
     }
   }, [article]);
 
-  const handleClose = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      navigate('/blog');
-    }
-  };
-
   if (!article) {
     return (
       <main className="blog-post-page">
-        <div className="container blog-post__not-found cinematic-card">
+        <div className="container blog-post__not-found">
           <h1 className="cinema-heading blog-post__not-found-title">
             DISPATCH NOT FOUND<span className="accent-dot">.</span>
           </h1>
@@ -45,12 +49,23 @@ export default function BlogPostPage() {
 
   return (
     <main className="blog-post-page">
-      {/* Main Dedicated Article Content Container */}
       <div className="container blog-post__container">
-        {/* 1. Article Header Masthead */}
+        
+        {/* Top Breadcrumb Navigation */}
+        <div className="blog-post__nav-bar">
+          <Link to="/blog" className="blog-post__back-link">
+            <span>←</span>
+            <span>BACK TO JOURNAL &amp; DISPATCHES</span>
+          </Link>
+          <span className="blog-post__nav-cat">{article.category}</span>
+        </div>
+
+        {/* 1. Article Masthead */}
         <header className="blog-post__header">
-          <div className="blog-post__category-bar">
+          <div className="blog-post__meta-strip">
             <span className="blog-post__category-pill">{article.category}</span>
+            {article.date && <span className="blog-post__meta-date">{article.date}</span>}
+            {article.readTime && <span className="blog-post__meta-read">{article.readTime}</span>}
           </div>
 
           <h1 className="cinema-heading blog-post__title">
@@ -58,20 +73,18 @@ export default function BlogPostPage() {
           </h1>
 
           <div className="blog-post__byline">
-            <div className="blog-post__author-block">
-              <span className="blog-post__author-name">{article.author}</span>
-              <span className="blog-post__author-role">{article.authorRole}</span>
+            <div className="author-avatar-badge">
+              <span>✦</span>
             </div>
-            <div className="blog-post__dates">
-              <span>PUBLISHED {article.date}</span>
-              <span>·</span>
-              <span>{article.readTime}</span>
+            <div className="author-info">
+              <span className="author-name">{article.author}</span>
+              <span className="author-title">{article.authorRole} · Gyan CineArt</span>
             </div>
           </div>
         </header>
 
         {/* 2. Full Widescreen Cinema Photography */}
-        <div className="blog-post__hero-visual">
+        <div className="blog-post__hero-frame">
           <img
             src={article.image}
             alt={article.title}
@@ -79,96 +92,110 @@ export default function BlogPostPage() {
             fetchPriority="high"
             decoding="async"
           />
+          <div className="blog-post__hero-overlay" />
+          <div className="blog-post__hero-badge">
+            <span>{article.category}</span>
+          </div>
         </div>
 
-        {/* 3. Technical Camera & Optics Specifications */}
-        {article.specs && (
-          <section className="blog-post__specs-table" aria-label="Production Gear Specifications">
-            <div className="blog-post__specs-header">PRODUCTION ARCHIVE SPECIFICATIONS</div>
-            <div className="blog-post__specs-grid">
-              {Object.entries(article.specs).map(([key, val]) => (
-                <div key={key} className="blog-post__spec-cell">
-                  <span className="spec-cell-label">{key}</span>
-                  <span className="spec-cell-val">{val}</span>
+        {/* 3. Deep Narrative Essay Flow */}
+        <div className="blog-post__reading-wrap">
+          {article.content && (
+            <article className="blog-post__article">
+              {article.content.intro && (
+                <p className="blog-post__lead">
+                  {article.content.intro}
+                </p>
+              )}
+
+              {article.content.pullQuote && (
+                <blockquote className="blog-post__pullquote">
+                  <p className="pullquote-text">“{article.content.pullQuote}”</p>
+                </blockquote>
+              )}
+
+              {article.content.sections?.map((sec, sIdx) => (
+                <div key={sIdx} className="blog-post__section">
+                  <h2 className="blog-post__section-heading">{sec.heading}</h2>
+                  <p className="blog-post__section-body">{sec.body}</p>
                 </div>
               ))}
-            </div>
-          </section>
-        )}
 
-        {/* 4. Deep Narrative Essay Flow */}
-        {article.content && (
-          <article className="blog-post__narrative-flow">
-            {article.content.intro && (
-              <p className="blog-post__lead-paragraph">
-                {article.content.intro}
-              </p>
-            )}
-
-            {article.content.pullQuote && (
-              <blockquote className="blog-post__pullquote-box">
-                <div className="blog-post__quote-symbol">“</div>
-                <p className="blog-post__quote-text">{article.content.pullQuote}</p>
-              </blockquote>
-            )}
-
-            {article.content.sections?.map((sec, sIdx) => (
-              <div key={sIdx} className="blog-post__sub-section">
-                <h2 className="blog-post__sub-title">{sec.heading}</h2>
-                <p className="blog-post__sub-text">{sec.body}</p>
-              </div>
-            ))}
-
-            {article.content.takeaways && (
-              <div className="blog-post__takeaways-card">
-                <div className="blog-post__takeaways-heading">KEY PRODUCTION FINDINGS &amp; FIELD LESSONS</div>
-                <div className="blog-post__takeaways-list">
-                  {article.content.takeaways.map((item, tIdx) => (
-                    <div key={tIdx} className="blog-post__takeaways-item">
-                      <span className="takeaway-bullet">✦</span>
-                      <span>{item}</span>
-                    </div>
-                  ))}
+              {/* Technical Gear Slate if present */}
+              {article.specs && (
+                <div className="blog-post__specs-slate">
+                  <div className="specs-slate__header">
+                    <span className="specs-spark">✦</span>
+                    <span className="specs-title">PRODUCTION ARCHIVE &amp; GEAR SLATE</span>
+                  </div>
+                  <div className="specs-slate__grid">
+                    {Object.entries(article.specs).map(([key, val]) => (
+                      <div key={key} className="specs-slate__cell">
+                        <span className="slate-label">{key}</span>
+                        <span className="slate-val">{val}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-          </article>
-        )}
+              )}
 
-        {/* 5. Author Contributor Citation Card */}
-        <footer className="blog-post__author-bio">
-          <div className="blog-post__author-avatar">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-          </div>
-          <div className="blog-post__author-details">
-            <span className="author-kicker">CONTRIBUTOR PROFILE</span>
-            <h3 className="author-fullname">{article.author}</h3>
-            <span className="author-creds">{article.authorRole} · Gyan CineArt</span>
-            <p className="author-statement">
-              Spearheading cinematographic exploration, Unreal Engine real-time camera tracking, and director-driven narrative drama across Australia and South Asia.
-            </p>
-          </div>
-        </footer>
+              {/* Key Takeaways */}
+              {article.content.takeaways && (
+                <div className="blog-post__takeaways">
+                  <span className="takeaways-header">KEY PRODUCTION FINDINGS &amp; FIELD LESSONS</span>
+                  <div className="takeaways-list">
+                    {article.content.takeaways.map((item, tIdx) => (
+                      <div key={tIdx} className="takeaway-item">
+                        <span className="takeaway-spark">✦</span>
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </article>
+          )}
 
-        {/* 6. Bottom Navigation Actions */}
-        <div className="blog-post__footer-actions">
-          <button
-            type="button"
-            className="btn-gold-primary"
-            onClick={handleClose}
-          >
-            <span>← RETURN TO ALL ESSAYS</span>
-          </button>
+          {/* Author Contributor Card */}
+          <footer className="blog-post__contributor-card">
+            <div className="contributor-inner">
+              <span className="contributor-kicker">ESSAY CONTRIBUTOR</span>
+              <h3 className="contributor-name">{article.author}</h3>
+              <span className="contributor-role">{article.authorRole} · Gyan CineArt</span>
+              <p className="contributor-bio">
+                Spearheading cinematographic exploration, Unreal Engine real-time camera tracking, and director-driven narrative drama across Australia and South Asia.
+              </p>
+            </div>
+          </footer>
+        </div>
+
+        {/* 4. Adjacent Article Navigation */}
+        <div className="blog-post__footer-nav">
           <Link
-            to="/contact"
-            className="btn-cinema-outline"
+            to={`/blog/${prevArticle.id}`}
+            className="adjacent-article adjacent-article--prev"
+            onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
           >
-            <span>INQUIRE WITH PRODUCTION UNIT →</span>
+            <span className="adjacent-lbl">← PREVIOUS ESSAY</span>
+            <span className="adjacent-name">{prevArticle.title}</span>
+          </Link>
+          <Link
+            to="/blog"
+            className="adjacent-all-link"
+            onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
+          >
+            ALL DISPATCHES
+          </Link>
+          <Link
+            to={`/blog/${nextArticle.id}`}
+            className="adjacent-article adjacent-article--next"
+            onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })}
+          >
+            <span className="adjacent-lbl">NEXT ESSAY →</span>
+            <span className="adjacent-name">{nextArticle.title}</span>
           </Link>
         </div>
+
       </div>
     </main>
   );

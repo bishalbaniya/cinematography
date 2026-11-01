@@ -61,8 +61,8 @@
   --duration-cinematic:1.5s;
 
   /* Layout */
-  --max-width:     1440px;
-  --gutter:        clamp(1.5rem, 5vw, 6rem);
+  --max-width:     1520px;
+  --gutter:        clamp(1.25rem, 3.5vw, 3.5rem);
   --header-height: 6.125rem;
   --card-radius:   14px;
 }

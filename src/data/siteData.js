@@ -46,44 +46,56 @@ export const siteData = {
     {
       id: 'preproduction',
       number: '01',
-      title: 'Pre-Production',
+      discipline: 'Development & Prep',
+      title: 'Pre-Production & Conception',
       description:
-        'Script development, visual storyboarding, budgeting, casting, and cross-border location scouting across Australia and Nepal.',
+        'Script development, visual treatment, budgeting, casting curation, and cross-border location scouting across Australia and Nepal.',
+      highlights: ['Script Treatments', 'Location Scouting', 'Casting & Logistics'],
     },
     {
       id: 'production',
       number: '02',
-      title: 'Production',
+      discipline: 'Cinematography & Directing',
+      title: 'Cinematography & Acquisition',
       description:
-        'World-class on-set cinematography, ARRI/RED camera execution, lighting design, and creative direction in any environment.',
+        'High-end on-set cinematography, certified ARRI/RED camera execution, naturalistic lighting design, and agile field directing.',
+      highlights: ['RED & ARRI Packages', 'Atmospheric Lighting', 'Remote Terrains'],
     },
     {
       id: 'post-production',
       number: '03',
-      title: 'Post-Production',
+      discipline: 'Finishing & Sound',
+      title: 'Post-Production & Color Grading',
       description:
-        'Precision editorial montage, DaVinci Resolve color grading, VFX compositing, and Dolby Atmos audio mastering.',
-    },
-    {
-      id: 'talent-crew',
-      number: '04',
-      title: 'Talent & Crew Support',
-      description:
-        'Connecting international productions with seasoned cinematographers, local fixers, and technical crews in Sydney and Kathmandu.',
-    },
-    {
-      id: 'marketing-distribution',
-      number: '05',
-      title: 'Marketing & Distribution',
-      description:
-        'Strategic festival submissions, trailer production, theatrical delivery, and international digital distribution.',
+        'Precision narrative editing, calibrated DaVinci Resolve color mastering, VFX compositing, and immersive Dolby Atmos sound design.',
+      highlights: ['DaVinci Resolve HDR', 'Dolby Atmos Audio', 'Theatrical DCP'],
     },
     {
       id: 'virtual-production',
-      number: '06',
+      number: '04',
+      discipline: 'Next-Gen Stage',
       title: 'Virtual Production & ICVFX',
       description:
-        'In-camera visual effects (ICVFX) powered by Unreal Engine 5 on real-time LED volume stages in Sydney.',
+        'In-camera visual effects (ICVFX) powered by Unreal Engine 5 on real-time LED volume stages in Sydney and international partner volumes.',
+      highlights: ['Unreal Engine 5', 'Real-Time Camera Tracking', 'LED Volume Stages'],
+    },
+    {
+      id: 'talent-crew',
+      number: '05',
+      discipline: 'Cross-Border Network',
+      title: 'International Line Production & Crew',
+      description:
+        'Connecting global productions with seasoned cinematographers, local fixers, high-altitude expedition crews, and equipment pipelines.',
+      highlights: ['Sydney & Kathmandu Hubs', 'Local Fixers & Permits', 'Mountain Camera Units'],
+    },
+    {
+      id: 'marketing-distribution',
+      number: '06',
+      discipline: 'Global Reach',
+      title: 'Festival Strategy & Distribution',
+      description:
+        'Strategic festival submission roadmaps, cinematic trailer cut packages, theatrical mastering, and global streaming deliverables.',
+      highlights: ['Festival Strategy', 'Cinematic Trailers', 'Worldwide Deliverables'],
     },
   ],
 
