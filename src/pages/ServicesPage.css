@@ -10,7 +10,7 @@
 
 /* ─── 1. Hero Section ──────────────────────── */
 .services-hero {
-  padding: 4.5rem 0 3.5rem;
+  padding: 3.8rem 0 2.8rem;
   position: relative;
   z-index: 2;
 }
@@ -130,7 +130,7 @@
 .services-cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2.25rem;
+  gap: 1.95rem;
 }
 
 .sp-card {
@@ -159,7 +159,7 @@
 }
 
 .sp-card__inner {
-  padding: 2.75rem 2.5rem;
+  padding: 2.35rem 2.25rem;
   display: flex;
   flex-direction: column;
   flex: 1;

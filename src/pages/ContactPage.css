@@ -6,8 +6,8 @@
   position: relative;
   z-index: 2;
   min-height: 85vh;
-  padding-top: calc(var(--header-height) + 3rem);
-  padding-bottom: var(--space-2xl);
+  padding-top: calc(var(--header-height) + 2.25rem);
+  padding-bottom: var(--space-xl);
   display: flex;
   align-items: center;
 }
@@ -19,7 +19,7 @@
 .contact-page__grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  gap: 4.5rem;
+  gap: 3.75rem;
   align-items: center;
 }
 

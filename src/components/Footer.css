@@ -13,7 +13,7 @@
 .footer__inner {
   display: grid;
   grid-template-columns: 1.8fr 1fr 1fr 1.3fr;
-  gap: 3.5rem;
+  gap: 2.8rem;
   padding-bottom: var(--space-lg);
 }
 
@@ -21,7 +21,7 @@
 .footer__brand {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .footer__logo {
@@ -31,7 +31,7 @@
 }
 
 .footer__logo-img {
-  height: 76px;
+  height: 68px;
   width: auto;
   object-fit: contain;
   transition: transform var(--duration-fast) var(--ease-out);
@@ -44,9 +44,9 @@
 }
 
 .footer__brand-desc {
-  font-size: 1rem;
+  font-size: 0.94rem;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.68;
   color: var(--text-secondary);
   max-width: 360px;
 }

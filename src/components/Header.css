@@ -7,7 +7,7 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 98px;
+  height: 88px;
   z-index: 500;
   background: rgba(12, 13, 16, 0.85);
   backdrop-filter: blur(16px);
@@ -19,7 +19,7 @@
 }
 
 .header--scrolled {
-  height: 77px;
+  height: 69px;
   background: rgba(12, 13, 16, 0.98);
   border-bottom-color: rgba(227, 189, 134, 0.12);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
@@ -49,7 +49,7 @@
 }
 
 .header__logo-img {
-  height: 81px;
+  height: 72px;
   width: auto;
   object-fit: contain;
   transition: height var(--duration-normal) var(--ease-out),
@@ -58,7 +58,7 @@
 }
 
 .header--scrolled .header__logo-img {
-  height: 62px;
+  height: 55px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -71,7 +71,7 @@
 .header__nav {
   display: flex;
   align-items: center;
-  gap: 2.4rem;
+  gap: 2.1rem;
   opacity: 0;
   transform: translateY(-8px);
   transition: opacity var(--duration-normal) var(--ease-out) 0.25s,

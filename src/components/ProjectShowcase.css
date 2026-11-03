@@ -40,7 +40,8 @@
 .project-showcase__list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
 }
 
 .project-showcase__cta-wrap {

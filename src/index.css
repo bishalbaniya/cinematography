@@ -44,14 +44,14 @@
   --font-serif:      'Cormorant Garamond', Georgia, serif;
   --font-sans:       'Inter', 'Outfit', -apple-system, sans-serif;
 
-  /* Spacing Scale */
-  --space-xs:  0.5rem;
-  --space-sm:  1rem;
-  --space-md:  2rem;
-  --space-lg:  4rem;
-  --space-xl:  6rem;
-  --space-2xl: 9rem;
-  --space-3xl: 13rem;
+  /* Spacing Scale - Proportional 10% reduction */
+  --space-xs:  0.45rem;
+  --space-sm:  0.9rem;
+  --space-md:  1.8rem;
+  --space-lg:  3.6rem;
+  --space-xl:  5.4rem;
+  --space-2xl: 7.6rem;
+  --space-3xl: 11rem;
 
   /* Transitions — Luxury Cinematic Motion (Awwwards / Agency Tier) */
   --ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
@@ -64,10 +64,10 @@
   --duration-cinematic:1.5s;
 
   /* Layout */
-  --max-width:     1520px;
-  --gutter:        clamp(1.25rem, 3.5vw, 3.5rem);
-  --header-height: 6.125rem;
-  --card-radius:   14px;
+  --max-width:     1380px;
+  --gutter:        clamp(1.15rem, 3.2vw, 3rem);
+  --header-height: 5.5rem;
+  --card-radius:   12px;
 }
 
 @media (max-width: 480px) {
@@ -95,7 +95,8 @@ body {
   font-weight: 400;
   color: var(--text-primary);
   background-color: var(--bg-primary);
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.62;
   overflow-x: hidden;
   position: relative;
 }

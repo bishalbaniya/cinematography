@@ -2,101 +2,8 @@ import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import { useInView } from '../hooks/useAnimations';
+import ProjectCard from '../components/ProjectCard';
 import './PortfolioPage.css';
-
-function PortfolioListCard({ project, idx }) {
-  const [ref, visible] = useInView();
-  const navigate = useNavigate();
-
-  const handleOpenProject = () => {
-    sessionStorage.setItem('portfolio_scroll_pos', String(window.scrollY));
-    navigate(`/portfolio/${project.id}`);
-  };
-
-  return (
-    <article
-      ref={ref}
-      className={`portfolio-card cinematic-card ${idx % 2 === 1 ? 'portfolio-card--reverse' : ''} ${visible ? 'portfolio-card--visible' : ''}`}
-      style={{ transitionDelay: visible ? `${0.08 + (idx % 2) * 0.16}s` : '0s' }}
-      onClick={handleOpenProject}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleOpenProject();
-        }
-      }}
-      aria-label={`View full case study of ${project.title}`}
-    >
-      {/* Visual Media Column */}
-      <div className="portfolio-card__visual">
-        <div className="portfolio-card__image-wrap">
-          <img
-            src={project.image}
-            alt={project.alt}
-            className="portfolio-card__image"
-            style={{ objectPosition: project.imagePosition || 'center' }}
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="portfolio-card__overlay" />
-          <span className="portfolio-card__role-badge">{project.tag}</span>
-        </div>
-      </div>
-
-      {/* Details Column */}
-      <div className="portfolio-card__body">
-        <div className="portfolio-card__meta-top">
-          <span className="portfolio-card__category">{project.category}</span>
-          <div className="portfolio-card__pills">
-            {project.year && <span className="meta-pill">{project.year}</span>}
-            {project.runtime && <span className="meta-pill">{project.runtime}</span>}
-          </div>
-        </div>
-
-        <h2 className="portfolio-card__title">{project.title}</h2>
-
-        <div className="portfolio-card__quick-specs">
-          {project.director && (
-            <span className="quick-spec-item">
-              <strong>Director:</strong> {project.director}
-            </span>
-          )}
-          {project.location && (
-            <span className="quick-spec-item">
-              <strong>Location:</strong> {project.location}
-            </span>
-          )}
-          {project.cameraOptics && (
-            <span className="quick-spec-item">
-              <strong>Optics:</strong> {project.cameraOptics}
-            </span>
-          )}
-        </div>
-
-        <p className="portfolio-card__description">{project.description}</p>
-
-        {project.impact && (
-          <p className="portfolio-card__impact">{project.impact}</p>
-        )}
-
-        <div className="portfolio-card__actions" onClick={(e) => e.stopPropagation()}>
-          <Link
-            to={`/portfolio/${project.id}`}
-            className="btn-gold-primary btn-compact"
-            onClick={() => {
-              sessionStorage.setItem('portfolio_scroll_pos', String(window.scrollY));
-            }}
-          >
-            <span>VIEW CASE STUDY</span>
-            <span>→</span>
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 function PortfolioGridCardItem({ project, idx }) {
   const [ref, visible] = useInView();
@@ -208,7 +115,7 @@ export default function PortfolioPage() {
           {/* Desktop Full View */}
           <div className="portfolio-showcase-grid portfolio-showcase--desktop">
             {projects.map((project, idx) => (
-              <PortfolioListCard key={`desk-${project.id}`} project={project} idx={idx} />
+              <ProjectCard key={`desk-${project.id}`} project={project} idx={idx} />
             ))}
           </div>
 

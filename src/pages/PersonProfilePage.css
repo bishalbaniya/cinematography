@@ -10,7 +10,7 @@
 
 .person-profile__container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1320px;
   margin: 0 auto;
 }
 
@@ -51,10 +51,10 @@
 /* ─── 1. Header Hero (Editorial Split) ─────── */
 .person-profile__hero {
   display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 4.5rem;
+  grid-template-columns: 360px 1fr;
+  gap: 3.8rem;
   align-items: start;
-  margin-bottom: 4.5rem;
+  margin-bottom: 3.8rem;
 }
 
 /* Portrait Column */
@@ -243,7 +243,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  margin-bottom: 4.5rem;
+  margin-bottom: 3.8rem;
 }
 
 .person-profile__section-header {

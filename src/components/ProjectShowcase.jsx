@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
-import ProjectItem from './ProjectItem';
+import ProjectCard from './ProjectCard';
 import './ProjectShowcase.css';
 
 export default function ProjectShowcase() {
@@ -23,10 +23,10 @@ export default function ProjectShowcase() {
 
         <div className="project-showcase__list">
           {featuredProjects.map((project, i) => (
-            <ProjectItem
+            <ProjectCard
               key={project.id}
               project={project}
-              reverse={i % 2 === 1}
+              idx={i}
             />
           ))}
         </div>
