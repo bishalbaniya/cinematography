@@ -197,6 +197,57 @@ add_filter( 'rest_prepare_projects', function( $response, $post, $request ) {
     $terms = wp_get_post_terms( $post_id, 'project_category', array( 'fields' => 'names' ) );
     $category_label = $get_m( 'category_label', ! empty( $terms ) ? implode( ' · ', $terms ) : 'Feature Film' );
 
+    // ─── Trailer / Reel Resolution with Predictable Priority ───
+    $has_trailer_meta = metadata_exists( 'post', $post_id, '_gyan_trailer_external_url' );
+    $raw_external_url = $has_trailer_meta 
+        ? get_post_meta( $post_id, '_gyan_trailer_external_url', true )
+        : $get_m( 'trailer_youtube_url', '' );
+
+    $raw_video_id = (int) get_post_meta( $post_id, '_gyan_trailer_video_id', true );
+    $uploaded_video_url = '';
+    $uploaded_mime = '';
+    $uploaded_filename = '';
+
+    if ( $raw_video_id > 0 ) {
+        $uploaded_video_url = wp_get_attachment_url( $raw_video_id );
+        if ( $uploaded_video_url ) {
+            $file_path = get_attached_file( $raw_video_id );
+            $uploaded_filename = $file_path ? basename( $file_path ) : '';
+            $uploaded_mime = get_post_mime_type( $raw_video_id );
+        }
+    }
+
+    // Determine source priority
+    $provider = ! empty( $raw_external_url ) && function_exists( 'gyan_parse_video_provider' ) ? gyan_parse_video_provider( $raw_external_url ) : null;
+
+    $trailer_data = array(
+        'sourceType'           => null,
+        'url'                  => '',
+        'externalUrl'          => $raw_external_url,
+        'embedUrl'             => null,
+        'directUrl'            => null,
+        'platform'             => null,
+        'uploadedVideoUrl'     => $uploaded_video_url,
+        'uploadedAttachmentId' => $raw_video_id > 0 ? $raw_video_id : null,
+        'uploadedFileName'     => $uploaded_filename,
+        'mimeType'             => $uploaded_mime,
+    );
+
+    if ( $provider ) {
+        // Priority 1: Valid External URL (YouTube / Vimeo)
+        $trailer_data['sourceType'] = 'external';
+        $trailer_data['url']        = $raw_external_url;
+        $trailer_data['embedUrl']   = $provider['embedUrl'];
+        $trailer_data['directUrl']  = $provider['directUrl'];
+        $trailer_data['platform']   = $provider['provider'];
+    } elseif ( ! empty( $uploaded_video_url ) ) {
+        // Priority 2: Uploaded Video from Media Library
+        $trailer_data['sourceType'] = 'uploaded';
+        $trailer_data['url']        = $uploaded_video_url;
+        $trailer_data['directUrl']  = $uploaded_video_url;
+        $trailer_data['platform']   = 'HTML5 Video';
+    }
+
     $normalized = array(
         'id'                => $post->post_name,
         'wp_id'             => $post_id,
@@ -211,7 +262,9 @@ add_filter( 'rest_prepare_projects', function( $response, $post, $request ) {
         'year'              => $get_m( 'year', '' ),
         'runtime'           => $get_m( 'runtime', '' ),
         'cameraOptics'      => $get_m( 'camera_optics', '' ),
-        'trailerYoutubeUrl' => $get_m( 'trailer_youtube_url', '' ),
+        'trailer'           => $trailer_data,
+        'trailerYoutubeUrl' => $trailer_data['url'],
+        'trailerUrl'        => $trailer_data['url'],
         'description'       => ! empty( $post->post_content ) ? wp_strip_all_tags( $post->post_content ) : $get_m( 'short_description', '' ),
         'impact'            => $get_m( 'impact', '' ),
         'highlights'        => $highlights,

@@ -22,6 +22,7 @@ require_once GYAN_CORE_PATH . 'includes/post-types.php';
 require_once GYAN_CORE_PATH . 'includes/taxonomies.php';
 require_once GYAN_CORE_PATH . 'includes/fields.php';
 require_once GYAN_CORE_PATH . 'includes/gallery.php';
+require_once GYAN_CORE_PATH . 'includes/trailer.php';
 require_once GYAN_CORE_PATH . 'includes/settings.php';
 require_once GYAN_CORE_PATH . 'includes/rest-api.php';
 

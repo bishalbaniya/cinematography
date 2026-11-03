@@ -36,14 +36,20 @@ const Icons = {
   ),
 };
 
-function getVideoEmbed(rawUrl) {
+function parseRawVideoUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
   const url = rawUrl.trim();
   if (!url) return null;
 
   // Direct video file (mp4, webm, ogg)
   if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-    return { type: 'video', src: url, directUrl: url };
+    return {
+      type: 'video',
+      src: url,
+      directUrl: url,
+      mimeType: /\.webm/i.test(url) ? 'video/webm' : 'video/mp4',
+      platformName: 'Direct Video',
+    };
   }
 
   // YouTube match: watch?v=ID, youtu.be/ID, embed/ID, shorts/ID, youtube-nocookie.com
@@ -52,7 +58,7 @@ function getVideoEmbed(rawUrl) {
     const videoId = ytMatch[1];
     return {
       type: 'iframe',
-      src: `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&modestbranding=1`,
+      src: `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&modestbranding=1`,
       directUrl: `https://www.youtube.com/watch?v=${videoId}`,
       platformName: 'YouTube',
     };
@@ -72,7 +78,42 @@ function getVideoEmbed(rawUrl) {
 
   // Fallback for any other valid HTTP/HTTPS URL
   if (/^https?:\/\//i.test(url)) {
-    return { type: 'iframe', src: url, directUrl: url, platformName: 'Direct Video' };
+    return { type: 'iframe', src: url, directUrl: url, platformName: 'External Video' };
+  }
+
+  return null;
+}
+
+function getVideoEmbed(project) {
+  if (!project) return null;
+
+  // 1. Check structured trailer object from REST API
+  if (project.trailer && typeof project.trailer === 'object') {
+    const t = project.trailer;
+    if (t.sourceType === 'external' && t.embedUrl) {
+      return {
+        type: 'iframe',
+        src: t.embedUrl,
+        directUrl: t.directUrl || t.externalUrl || t.url,
+        platformName: t.platform || 'YouTube',
+      };
+    }
+    if (t.sourceType === 'uploaded' && (t.uploadedVideoUrl || t.url)) {
+      const src = t.uploadedVideoUrl || t.url;
+      return {
+        type: 'video',
+        src,
+        directUrl: src,
+        mimeType: t.mimeType || 'video/mp4',
+        platformName: 'Uploaded Reel',
+      };
+    }
+  }
+
+  // 2. Check string fields
+  const candidate = project.trailerYoutubeUrl || project.trailerUrl || project.trailer || project.video;
+  if (typeof candidate === 'string') {
+    return parseRawVideoUrl(candidate);
   }
 
   return null;
@@ -93,9 +134,7 @@ export default function ProjectCaseStudyPage() {
   const nextProject = projectIndex < projects.length - 1 ? projects[projectIndex + 1] : projects[0];
 
   // Universal video player source from any YouTube, Vimeo, or direct link
-  const videoSource = project ? getVideoEmbed(
-    project.trailerYoutubeUrl || project.trailerUrl || project.videoUrl || project.trailer || project.video
-  ) : null;
+  const videoSource = project ? getVideoEmbed(project) : null;
 
   // Immediately scroll to top whenever the project ID changes (Next / Previous clicks)
   useEffect(() => {
@@ -208,14 +247,16 @@ export default function ProjectCaseStudyPage() {
               <span>INQUIRE ABOUT THIS PRODUCTION</span>
               <span>→</span>
             </Link>
-            <button
-              type="button"
-              className="btn-cinema-outline"
-              onClick={() => setShowTrailer(true)}
-            >
-              <Icons.Play />
-              <span>WATCH PREVIEW REEL</span>
-            </button>
+            {videoSource && (
+              <button
+                type="button"
+                className="btn-cinema-outline"
+                onClick={() => setShowTrailer(true)}
+              >
+                <Icons.Play />
+                <span>WATCH PREVIEW REEL</span>
+              </button>
+            )}
           </div>
         </header>
 
@@ -522,12 +563,15 @@ export default function ProjectCaseStudyPage() {
               {videoSource ? (
                 videoSource.type === 'video' ? (
                   <video
-                    src={videoSource.src}
                     controls
                     autoPlay
                     playsInline
+                    preload="none"
                     className="trailer-direct-video"
-                  />
+                  >
+                    <source src={videoSource.src} type={videoSource.mimeType || 'video/mp4'} />
+                    Your browser does not support the video tag.
+                  </video>
                 ) : (
                   <iframe
                     src={videoSource.src}
@@ -537,20 +581,7 @@ export default function ProjectCaseStudyPage() {
                     className="trailer-player-iframe"
                   />
                 )
-              ) : (
-                <div className="trailer-no-video">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="trailer-player-poster"
-                  />
-                  <div className="trailer-player-ui">
-                    <span className="trailer-stream-notice">TRAILER IN PRODUCTION</span>
-                    <span className="trailer-stream-title">{project.title}</span>
-                    <p className="trailer-stream-sub">Directorial preview stream will be available upon official festival premiere.</p>
-                  </div>
-                </div>
-              )}
+              ) : null}
             </div>
           </div>
         </div>

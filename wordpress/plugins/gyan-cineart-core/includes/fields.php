@@ -24,6 +24,9 @@ function gyan_register_post_meta() {
         'runtime'              => 'string',
         'camera_optics'        => 'string',
         'trailer_youtube_url'  => 'string',
+        'trailer_url'          => 'string',
+        '_gyan_trailer_external_url' => 'string',
+        '_gyan_trailer_video_id'     => 'integer',
         'impact'               => 'string',
         'highlights'           => 'string', // JSON or newline separated
         'tools'                => 'string', // JSON or comma separated

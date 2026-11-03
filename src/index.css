@@ -283,6 +283,46 @@ ul, ol {
   transition: color var(--duration-fast) var(--ease-out);
 }
 
+.btn-cinema-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 0.65rem;
+  padding: 0.88rem 1.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(227, 189, 134, 0.28);
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+  transition: color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.btn-cinema-outline svg {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--gold);
+  margin: 0;
+  padding: 0;
+}
+
+.btn-cinema-outline span {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-gold-primary:hover {
     background: var(--gold-light);
@@ -296,6 +336,12 @@ ul, ol {
 
   .btn-gold-outline:hover span:last-child {
     transform: translateX(3px);
+  }
+
+  .btn-cinema-outline:hover {
+    background: rgba(216, 164, 92, 0.12);
+    border-color: var(--gold);
+    color: var(--text-white);
   }
 }
 

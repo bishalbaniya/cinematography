@@ -104,6 +104,27 @@
   gap: 1rem;
 }
 
+.project-study__cta-group .btn-cinema-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 0.65rem;
+  white-space: nowrap;
+}
+
+.project-study__cta-group .btn-cinema-outline svg {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.project-study__cta-group .btn-cinema-outline span {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1;
+}
+
 /* ─── Expansive Media Frame ────────────────── */
 .project-study__media-frame {
   position: relative;
