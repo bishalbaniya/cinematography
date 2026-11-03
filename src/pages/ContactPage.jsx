@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSiteData } from '../context/useSiteData';
+import { submitContactMessage } from '../services/wpApi';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import './ContactPage.css';
@@ -7,12 +8,15 @@ import './ContactPage.css';
 export default function ContactPage() {
   const { siteData } = useSiteData();
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     subject: '',
     message: '',
+    website_url: '', // Honeypot field for bot protection
   });
 
   useEffect(() => {
@@ -21,29 +25,33 @@ export default function ContactPage() {
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    if (errorMsg) setErrorMsg(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
 
-    // Prepare structured email subject & body
-    const emailSubject = encodeURIComponent(`[Website Inquiry] ${formData.subject}`);
-    const emailBody = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n` +
-      `Phone: ${formData.phone}\n` +
-      `Subject: ${formData.subject}\n\n` +
-      `Message:\n${formData.message}\n`
-    );
+    setSubmitting(true);
+    setErrorMsg(null);
 
-    // Open user's email client addressed directly to the brand email
-    window.location.href = `mailto:${siteData.contact.email}?subject=${emailSubject}&body=${emailBody}`;
-
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
-    }, 4000);
+    try {
+      await submitContactMessage(formData);
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        subject: '',
+        message: '',
+        website_url: '',
+      });
+    } catch (err) {
+      console.warn('Submission error:', err);
+      setErrorMsg(err.message || 'Unable to submit your inquiry at this moment.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -114,7 +122,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right Column: Glassmorphic Dark Amber Message Form */}
+          {/* Right Column: Message Form */}
           <Card className="contact-page__card">
             <div className="contact-card__header">
               <div className="contact-card__icon">
@@ -132,32 +140,63 @@ export default function ContactPage() {
             {submitted ? (
               <div className="contact-form__success">
                 <div className="success-icon">✓</div>
-                <h3>Message Received!</h3>
-                <p>Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+                <h3>Inquiry Received!</h3>
+                <p>Thank you for reaching out to Gyan CineArt. Your message has been saved in our studio log, and our team will get back to you within 24 hours.</p>
+                <Button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="mt-4"
+                  size="sm"
+                >
+                  Send Another Message
+                </Button>
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit}>
+                {/* Honeypot field - invisible to genuine human visitors */}
+                <div style={{ display: 'none', position: 'absolute', left: '-9999px' }} aria-hidden="true">
+                  <input
+                    type="text"
+                    name="website_url"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website_url}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                {errorMsg && (
+                  <div className="contact-form__error" style={{ background: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.35)', color: '#fca5a5', padding: '10px 14px', borderRadius: '4px', fontSize: '13px', marginBottom: '16px' }}>
+                    <strong>Submission Notice:</strong> {errorMsg}
+                    <div style={{ marginTop: '6px' }}>
+                      You can also reach our desk directly at <a href={`mailto:${siteData.contact.email}`} style={{ textDecoration: 'underline', color: '#fff' }}>{siteData.contact.email}</a>.
+                    </div>
+                  </div>
+                )}
+
                 <div className="contact-form__row">
                   <div className="form-group">
                     <input
                       type="text"
                       name="name"
-                      placeholder="Your Name"
+                      placeholder="Your Name *"
                       required
                       value={formData.name}
                       onChange={handleChange}
                       className="form-input"
+                      disabled={submitting}
                     />
                   </div>
                   <div className="form-group">
                     <input
                       type="email"
                       name="email"
-                      placeholder="Your Email"
+                      placeholder="Your Email *"
                       required
                       value={formData.email}
                       onChange={handleChange}
                       className="form-input"
+                      disabled={submitting}
                     />
                   </div>
                 </div>
@@ -166,11 +205,11 @@ export default function ContactPage() {
                   <input
                     type="tel"
                     name="phone"
-                    placeholder="Phone Number"
-                    required
+                    placeholder="Phone Number (Optional)"
                     value={formData.phone}
                     onChange={handleChange}
                     className="form-input"
+                    disabled={submitting}
                   />
                 </div>
 
@@ -178,11 +217,11 @@ export default function ContactPage() {
                   <input
                     type="text"
                     name="subject"
-                    placeholder="Subject"
-                    required
+                    placeholder="Production Scope / Subject"
                     value={formData.subject}
                     onChange={handleChange}
                     className="form-input"
+                    disabled={submitting}
                   />
                 </div>
 
@@ -190,16 +229,17 @@ export default function ContactPage() {
                   <textarea
                     name="message"
                     rows="4"
-                    placeholder="Your Message"
+                    placeholder="Your Message / Brief Details *"
                     required
                     value={formData.message}
                     onChange={handleChange}
                     className="form-input form-textarea"
+                    disabled={submitting}
                   ></textarea>
                 </div>
 
-                <Button type="submit" className="w-full" size="lg">
-                  <span>SEND MESSAGE</span>
+                <Button type="submit" className="w-full" size="lg" disabled={submitting}>
+                  <span>{submitting ? 'TRANSMITTING INQUIRY...' : 'SEND INQUIRY'}</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13"></line>
                     <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>

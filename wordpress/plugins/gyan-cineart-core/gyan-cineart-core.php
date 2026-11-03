@@ -24,6 +24,7 @@ require_once GYAN_CORE_PATH . 'includes/fields.php';
 require_once GYAN_CORE_PATH . 'includes/gallery.php';
 require_once GYAN_CORE_PATH . 'includes/trailer.php';
 require_once GYAN_CORE_PATH . 'includes/settings.php';
+require_once GYAN_CORE_PATH . 'includes/contact.php';
 require_once GYAN_CORE_PATH . 'includes/rest-api.php';
 
 // Enable CORS for Headless React requests

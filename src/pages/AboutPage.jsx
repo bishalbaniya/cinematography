@@ -2,12 +2,12 @@ import { useEffect } from 'react';
 import { useInView } from '../hooks/useAnimations';
 import { useSiteData } from '../context/useSiteData';
 import PeopleSection from '../components/PeopleSection';
+import ApproachTimeline from '../components/ApproachTimeline';
 import './AboutPage.css';
 
 export default function AboutPage() {
   const { siteData } = useSiteData();
   const [heroRef, heroVisible] = useInView();
-  const [approachRef, approachVisible] = useInView();
 
   useEffect(() => {
     document.title = 'About & People — Gyan CineArt';
@@ -65,35 +65,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div
-            ref={approachRef}
-            className={`about-approach__timeline ${approachVisible ? 'about-approach__timeline--visible' : ''}`}
-          >
-            <div className="about-approach__track" aria-hidden="true" />
-
-            <div className="about-approach__grid">
-              {siteData.approach.map((step, idx) => (
-                <div
-                  key={step.step || idx}
-                  className="about-step-node"
-                  style={{ transitionDelay: approachVisible ? `${0.12 + idx * 0.22}s` : '0s' }}
-                >
-                  <div className="about-step-node__marker">
-                    <span className="node-marker__dot" />
-                    <span className="node-marker__label">PHASE {step.step || String(idx + 1).padStart(2, '0')}</span>
-                  </div>
-
-                  <div className="about-step-card">
-                    <div className="about-step-card__top">
-                      <span className="about-step-num">{step.step || String(idx + 1).padStart(2, '0')}</span>
-                    </div>
-                    <h3 className="about-step-title">{step.title}</h3>
-                    <p className="about-step-desc">{step.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ApproachTimeline steps={siteData.approach || []} />
         </div>
       </section>
     </main>

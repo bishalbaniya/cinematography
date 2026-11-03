@@ -66,6 +66,29 @@ export async function fetchBlogPosts() {
 }
 
 /**
+ * Submit Contact Inquiry to WordPress CMS
+ */
+export async function submitContactMessage(formData) {
+  const rootBase = getApiBase().replace(/\/wp\/v2\/?$/, '');
+  const url = `${rootBase}/gyan-cineart/v1/contact`;
+
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    },
+    body: JSON.stringify(formData),
+  });
+
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.message || `Submission failed with status ${res.status}`);
+  }
+  return data;
+}
+
+/**
  * Fetch all CMS content concurrently with resilient fallback handling
  */
 export async function fetchAllSiteData(fallbackData) {

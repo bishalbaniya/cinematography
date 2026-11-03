@@ -31,8 +31,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
-  transform: scale(1.06);
-  transition: transform 2.2s var(--ease-out);
+  transform: scale(1.025);
+  transition: transform 2.8s cubic-bezier(0.16, 1, 0.3, 1);
   filter: brightness(0.65) contrast(1.15) saturate(1.1);
   will-change: transform;
 }
@@ -100,9 +100,9 @@
   text-transform: uppercase;
   color: var(--text-white);
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s var(--ease-out),
-              transform 0.8s var(--ease-out);
+  transform: translateY(22px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero--loaded .hero__statement-line {
