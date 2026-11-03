@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import './ServicesSection.css';
 
 function ServiceCard({ service, index }) {
@@ -45,6 +45,7 @@ function ServiceCard({ service, index }) {
 }
 
 export default function ServicesSection() {
+  const { siteData } = useSiteData();
   const services = siteData.services || [];
 
   return (

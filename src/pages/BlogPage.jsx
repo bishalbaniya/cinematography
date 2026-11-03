@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import { useInView } from '../hooks/useAnimations';
 import './BlogPage.css';
 
-const ALL_ARTICLES = siteData.blog || [];
-
 export default function BlogPage() {
+  const { siteData } = useSiteData();
   const navigate = useNavigate();
   const [heroRef, heroVisible] = useInView();
 
@@ -14,8 +13,9 @@ export default function BlogPage() {
     document.title = 'Journal & Archives — Gyan CineArt';
   }, []);
 
-  const featured = ALL_ARTICLES[0];
-  const listItems = ALL_ARTICLES.slice(1);
+  const allArticles = siteData.blog || [];
+  const featured = allArticles[0];
+  const listItems = allArticles.slice(1);
 
   const handleOpenArticle = (article) => {
     sessionStorage.setItem('blog_scroll_pos', String(window.scrollY));

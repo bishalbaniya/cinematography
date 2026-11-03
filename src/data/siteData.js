@@ -1073,4 +1073,17 @@ export const siteData = {
     { name: 'X', url: 'https://x.com/gyancineart' },
     { name: 'LinkedIn', url: 'https://linkedin.com' },
   ],
+
+  cta: {
+    headline: "LET'S CREATE SOMETHING AMAZING.",
+    sub: 'Ready to bring your cinematic vision to life? Connect with our team across Sydney and Kathmandu.',
+    buttonText: 'GET IN TOUCH / START A PROJECT',
+    buttonLink: '/contact',
+  },
+
+  about: {
+    title: 'WHO WE ARE',
+    lead: 'Gyan CineArt is an international boutique film production company operating between Sydney, Australia and Kathmandu, Nepal. We craft high-impact feature films, humanistic documentaries, commercial visual narratives, and pioneering virtual productions that transcend geographic and cultural boundaries.',
+    quote: '"Our philosophy is grounded in cinematic truth—sculpting natural light, embracing raw Himalayan landscapes, and pushing the boundaries of modern optical storytelling."',
+  },
 };

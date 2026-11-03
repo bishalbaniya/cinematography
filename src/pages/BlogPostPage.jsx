@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { siteData } from '../data/siteData';
+import { useParams, Link } from 'react-router-dom';
+import { useSiteData } from '../context/useSiteData';
 import './BlogPostPage.css';
 
 export default function BlogPostPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const { siteData } = useSiteData();
 
   const articles = siteData.blog || [];
   const articleIndex = articles.findIndex((a) => a.id === id);

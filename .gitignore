@@ -10,3 +10,8 @@ dist-ssr
 .DS_Store
 .taste-skill
 *.zip
+
+# WordPress & Docker Local
+.env
+*.sql
+*.sql.gz

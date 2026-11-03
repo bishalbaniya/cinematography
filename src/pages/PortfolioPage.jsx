@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import { useInView } from '../hooks/useAnimations';
 import './PortfolioPage.css';
 
@@ -146,6 +146,7 @@ function PortfolioGridCardItem({ project, idx }) {
 }
 
 export default function PortfolioPage() {
+  const { siteData } = useSiteData();
   const [heroRef, heroVisible] = useInView();
 
   useEffect(() => {

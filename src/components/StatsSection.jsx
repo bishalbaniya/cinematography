@@ -1,8 +1,9 @@
 import { useInView } from '../hooks/useAnimations';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import './StatsSection.css';
 
 export default function StatsSection() {
+  const { siteData } = useSiteData();
   const [ref, visible] = useInView();
 
   return (

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import './ContactPage.css';
 
 export default function ContactPage() {
+  const { siteData } = useSiteData();
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',

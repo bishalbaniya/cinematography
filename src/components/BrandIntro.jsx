@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import './BrandIntro.css';
 
 export default function BrandIntro() {
+  const { siteData } = useSiteData();
   const [ref, visible] = useInView();
   const [valRef, valVisible] = useInView();
 

@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import './BlogSection.css';
 
 export default function BlogSection() {
+  const { siteData } = useSiteData();
   const [headerRef, headerVisible] = useInView();
   const [gridRef, gridVisible] = useInView();
 

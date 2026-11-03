@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import './PeopleSection.css';
 
 function PersonCard({ person, reverse = false, index = 0 }) {
@@ -136,6 +136,7 @@ export default function PeopleSection({
   title = 'KEY CREATIVE VOICES',
   compact = false,
 }) {
+  const { siteData } = useSiteData();
   const people = siteData.people || [];
 
   return (

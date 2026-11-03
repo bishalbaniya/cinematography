@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { siteData } from '../data/siteData';
+import { useParams, Link } from 'react-router-dom';
+import { useSiteData } from '../context/useSiteData';
 import './ProjectCaseStudyPage.css';
 
 const Icons = {
@@ -80,7 +80,7 @@ function getVideoEmbed(rawUrl) {
 
 export default function ProjectCaseStudyPage() {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const { siteData } = useSiteData();
   const [showTrailer, setShowTrailer] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(null);
 

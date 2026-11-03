@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import { useScrollPosition } from '../hooks/useAnimations';
 import './Header.css';
 
 export default function Header() {
+  const { siteData } = useSiteData();
   const [menuOpen, setMenuOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const scrollY = useScrollPosition();
@@ -77,8 +78,8 @@ export default function Header() {
             onClick={() => handleNavClick('/')}
           >
             <img
-              src="/images/logo.webp"
-              alt="Gyan CineArt — Film Production Services"
+              src={siteData.brand?.logo || "/images/logo.webp"}
+              alt={`${siteData.brand?.name || 'Gyan CineArt'} — Film Production Services`}
               className="header__logo-img"
               width="180"
               height="52"

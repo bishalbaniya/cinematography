@@ -1,10 +1,11 @@
 import { useInView } from '../hooks/useAnimations';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import './CollaborationSection.css';
 
 export default function CollaborationSection() {
+  const { siteData } = useSiteData();
   const [ref, visible] = useInView();
-  const { collaboration } = siteData;
+  const collaboration = siteData.collaboration || {};
 
   return (
     <section className="collab" aria-label="International Collaboration">

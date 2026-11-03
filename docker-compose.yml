@@ -1,0 +1,94 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: gyan-cineart-mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-gyan_cineart}
+      MYSQL_USER: ${DB_USER:-gyan_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-gyan_secure_db_pass_2026}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-gyan_root_secure_pass_2026}
+    volumes:
+      - gyan_mariadb_data:/var/lib/mysql
+    networks:
+      - gyan_network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  wordpress:
+    image: wordpress:6.7-php8.2-apache
+    container_name: gyan-cineart-wordpress
+    restart: unless-stopped
+    ports:
+      - "${WORDPRESS_BIND_IP:-127.0.0.1}:${WORDPRESS_PORT:-8080}:80"
+    environment:
+      WORDPRESS_DB_HOST: mariadb:3306
+      WORDPRESS_DB_NAME: ${DB_NAME:-gyan_cineart}
+      WORDPRESS_DB_USER: ${DB_USER:-gyan_user}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-gyan_secure_db_pass_2026}
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        // Reverse-proxy HTTPS and host forwarding detection
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) {
+            $$_SERVER['HTTPS'] = 'on';
+        }
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_HOST'] ) ) {
+            $$_SERVER['HTTP_HOST'] = $$_SERVER['HTTP_X_FORWARDED_HOST'];
+        }
+
+        // Dynamic Site & Home URL resolution for local dev and production reverse proxy
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_HOST'] ) ) {
+            $$proto = ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) ? 'https://' : 'http://';
+            define( 'WP_HOME', $$proto . $$_SERVER['HTTP_X_FORWARDED_HOST'] );
+            define( 'WP_SITEURL', $$proto . $$_SERVER['HTTP_X_FORWARDED_HOST'] );
+        } else {
+            define( 'WP_HOME', '${WORDPRESS_URL:-http://localhost:8080}' );
+            define( 'WP_SITEURL', '${WORDPRESS_URL:-http://localhost:8080}' );
+        }
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    volumes:
+      - gyan_wp_data:/var/www/html
+      - ./wordpress/plugins/gyan-cineart-core:/var/www/html/wp-content/plugins/gyan-cineart-core
+      - ./wordpress/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+    networks:
+      - gyan_network
+
+  wpcli:
+    image: wordpress:cli
+    container_name: gyan-cineart-wpcli
+    user: 33:33
+    restart: "no"
+    environment:
+      WORDPRESS_DB_HOST: mariadb:3306
+      WORDPRESS_DB_NAME: ${DB_NAME:-gyan_cineart}
+      WORDPRESS_DB_USER: ${DB_USER:-gyan_user}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-gyan_secure_db_pass_2026}
+    volumes:
+      - gyan_wp_data:/var/www/html
+      - ./wordpress/plugins/gyan-cineart-core:/var/www/html/wp-content/plugins/gyan-cineart-core
+      - ./wordpress/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+    networks:
+      - gyan_network
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+
+volumes:
+  gyan_mariadb_data:
+    name: gyan_cineart_mariadb_data
+  gyan_wp_data:
+    name: gyan_cineart_wp_data
+
+networks:
+  gyan_network:
+    name: gyan_cineart_network
+    driver: bridge

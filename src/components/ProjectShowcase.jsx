@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import ProjectItem from './ProjectItem';
 import './ProjectShowcase.css';
 
 export default function ProjectShowcase() {
+  const { siteData } = useSiteData();
   // On home page, showcase the top 2 featured projects as a curated preview
-  const featuredProjects = siteData.projects.slice(0, 2);
+  const featuredProjects = (siteData.projects || []).slice(0, 2);
 
   return (
     <section className="project-showcase" id="work" aria-label="Featured Works Preview">

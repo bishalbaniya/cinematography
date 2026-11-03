@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { siteData } from '../data/siteData';
+import { useParams, Link } from 'react-router-dom';
+import { useSiteData } from '../context/useSiteData';
 import './PersonProfilePage.css';
 
 export default function PersonProfilePage() {
   const { id } = useParams();
-  const navigate = useNavigate();
+  const { siteData } = useSiteData();
 
   const people = siteData.people || [];
   const personIndex = people.findIndex((p) => p.id === id);

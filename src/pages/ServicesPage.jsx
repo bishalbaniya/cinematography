@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useSiteData } from '../context/useSiteData';
 import { useInView } from '../hooks/useAnimations';
 import './ServicesPage.css';
 
@@ -123,7 +124,7 @@ function ServiceCardItem({ service, index }) {
         <div className="sp-card__capabilities">
           <span className="sp-card__cap-label">CORE CAPABILITIES</span>
           <ul className="sp-card__cap-list">
-            {service.capabilities.map((cap, idx) => (
+            {(service.capabilities || []).map((cap, idx) => (
               <li key={idx} className="sp-card__cap-item">
                 <span className="cap-spark">✦</span>
                 <span>{cap}</span>
@@ -137,15 +138,17 @@ function ServiceCardItem({ service, index }) {
           <div className="sp-card__tools">
             <span className="sp-card__tools-lbl">Tools &amp; Standards:</span>
             <div className="sp-card__tools-pills">
-              {service.tools.map((t) => (
+              {(service.tools || []).map((t) => (
                 <span key={t} className="sp-tool-pill">{t}</span>
               ))}
             </div>
           </div>
 
-          <div className="sp-card__scope">
-            <span className="sp-scope-badge">{service.deliveryScope}</span>
-          </div>
+          {service.deliveryScope && (
+            <div className="sp-card__scope">
+              <span className="sp-scope-badge">{service.deliveryScope}</span>
+            </div>
+          )}
         </div>
       </div>
     </article>
@@ -153,11 +156,25 @@ function ServiceCardItem({ service, index }) {
 }
 
 export default function ServicesPage() {
+  const { siteData } = useSiteData();
   const [heroRef, heroVisible] = useInView();
 
   useEffect(() => {
     document.title = 'Services & Production Pipeline — Gyan CineArt';
   }, []);
+
+  const displayServices = (siteData.services && siteData.services.length > 0)
+    ? siteData.services.map((s, idx) => ({
+        number: s.number || String(idx + 1).padStart(2, '0'),
+        category: s.category || s.discipline || 'Production',
+        title: s.title || '',
+        tagline: s.tagline || servicesData[idx]?.tagline || '',
+        summary: s.summary || s.description || '',
+        capabilities: (Array.isArray(s.capabilities) && s.capabilities.length > 0) ? s.capabilities : (s.highlights || servicesData[idx]?.capabilities || []),
+        tools: (Array.isArray(s.tools) && s.tools.length > 0) ? s.tools : (servicesData[idx]?.tools || []),
+        deliveryScope: s.deliveryScope || servicesData[idx]?.deliveryScope || '',
+      }))
+    : servicesData;
 
   return (
     <main className="services-page">
@@ -211,8 +228,8 @@ export default function ServicesPage() {
       <section className="services-showcase-section" aria-label="Core Services">
         <div className="container">
           <div className="services-cards-grid">
-            {servicesData.map((service, idx) => (
-              <ServiceCardItem key={service.number} service={service} index={idx} />
+            {displayServices.map((service, idx) => (
+              <ServiceCardItem key={service.number || idx} service={service} index={idx} />
             ))}
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { siteData } from '../data/siteData';
+import { useSiteData } from '../context/useSiteData';
 import './Footer.css';
 
 const socialIcons = {
@@ -28,6 +28,7 @@ const socialIcons = {
 };
 
 export default function Footer() {
+  const { siteData } = useSiteData();
   const location = useLocation();
 
   const handleNavClick = (path) => () => {
@@ -46,8 +47,8 @@ export default function Footer() {
         <div className="footer__brand">
           <Link to="/" className="footer__logo" aria-label="Gyan CineArt — Home" onClick={handleNavClick('/')}>
             <img
-              src="/images/logo.webp"
-              alt="Gyan CineArt — Film Production Services"
+              src={siteData.brand?.logo || "/images/logo.webp"}
+              alt={`${siteData.brand?.name || 'Gyan CineArt'} — Film Production Services`}
               className="footer__logo-img"
               width="180"
               height="52"
@@ -56,7 +57,7 @@ export default function Footer() {
             />
           </Link>
           <p className="footer__brand-desc">
-            Bridging creativity and cinematic resources between Sydney and Kathmandu to craft powerful stories that resonate across global screens.
+            {siteData.brand?.footerDesc || 'Bridging creativity and cinematic resources between Sydney and Kathmandu to craft powerful stories that resonate across global screens.'}
           </p>
         </div>
 

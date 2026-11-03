@@ -1,0 +1,399 @@
+<?php
+/**
+ * REST API enhancements and custom endpoints for Gyan CineArt Headless CMS
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Register custom REST API routes
+ */
+function gyan_register_rest_routes() {
+    // 1. Global site settings endpoints (registered under both wp/v2 and gyan-cineart/v1 for flexible API base URLs)
+    register_rest_route( 'wp/v2', '/site-settings', array(
+        array(
+            'methods'             => WP_REST_Server::READABLE,
+            'callback'            => 'gyan_rest_get_settings',
+            'permission_callback' => '__return_true',
+        ),
+        array(
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => 'gyan_rest_update_settings',
+            'permission_callback' => function() {
+                return current_user_can( 'manage_options' );
+            },
+        ),
+    ) );
+
+    register_rest_route( 'gyan-cineart/v1', '/settings', array(
+        array(
+            'methods'             => WP_REST_Server::READABLE,
+            'callback'            => 'gyan_rest_get_settings',
+            'permission_callback' => '__return_true',
+        ),
+        array(
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => 'gyan_rest_update_settings',
+            'permission_callback' => function() {
+                return current_user_can( 'manage_options' );
+            },
+        ),
+    ) );
+}
+add_action( 'rest_api_init', 'gyan_register_rest_routes' );
+
+/**
+ * Get Site Settings via REST
+ */
+function gyan_rest_get_settings() {
+    $settings = get_option( 'gyan_cineart_settings', array() );
+    return rest_ensure_response( $settings );
+}
+
+/**
+ * Update Site Settings via REST
+ */
+function gyan_rest_update_settings( WP_REST_Request $request ) {
+    $params = $request->get_json_params();
+    if ( ! empty( $params ) ) {
+        update_option( 'gyan_cineart_settings', $params );
+        return rest_ensure_response( array( 'success' => true, 'settings' => $params ) );
+    }
+    return new WP_Error( 'invalid_data', 'No valid data provided', array( 'status' => 400 ) );
+}
+
+/**
+ * Helper to get featured image url or meta image
+ */
+function gyan_get_post_image_url( $post_id, $meta_key = '' ) {
+    $thumbnail_id = get_post_thumbnail_id( $post_id );
+    if ( $thumbnail_id ) {
+        $img = wp_get_attachment_image_url( $thumbnail_id, 'full' );
+        if ( $img ) {
+            return $img;
+        }
+    }
+    if ( $meta_key ) {
+        $meta = get_post_meta( $post_id, $meta_key, true );
+        if ( ! empty( $meta ) ) {
+            return $meta;
+        }
+    }
+    return '';
+}
+
+/**
+ * Helper to safely decode JSON or split string by newlines
+ */
+function gyan_parse_array_field( $raw ) {
+    if ( empty( $raw ) ) {
+        return array();
+    }
+    if ( is_array( $raw ) ) {
+        return $raw;
+    }
+    $decoded = json_decode( $raw, true );
+    if ( json_last_error() === JSON_ERROR_NONE && is_array( $decoded ) ) {
+        return $decoded;
+    }
+    // Fall back to newline or comma separation
+    $lines = preg_split( '/\r\n|\r|\n/', trim( $raw ) );
+    if ( count( $lines ) > 1 ) {
+        return array_values( array_filter( array_map( 'trim', $lines ) ) );
+    }
+    // Check comma separation
+    $parts = explode( ',', $raw );
+    return array_values( array_filter( array_map( 'trim', $parts ) ) );
+}
+
+/**
+ * Helper to safely decode JSON object
+ */
+function gyan_parse_object_field( $raw ) {
+    if ( empty( $raw ) ) {
+        return null;
+    }
+    if ( is_array( $raw ) ) {
+        return $raw;
+    }
+    $decoded = json_decode( $raw, true );
+    if ( json_last_error() === JSON_ERROR_NONE && is_array( $decoded ) ) {
+        return $decoded;
+    }
+    return $raw;
+}
+
+/**
+ * Filter REST API response for Projects
+ */
+add_filter( 'rest_prepare_projects', function( $response, $post, $request ) {
+    $data = $response->get_data();
+    $post_id = $post->ID;
+
+    // Build normalized object matching siteData.js schema
+    $meta = get_post_meta( $post_id );
+    $get_m = function( $k, $d = '' ) use ( $meta ) {
+        return isset( $meta[$k][0] ) ? maybe_unserialize( $meta[$k][0] ) : $d;
+    };
+
+    $imageUrl = gyan_get_post_image_url( $post_id );
+    if ( empty( $imageUrl ) ) {
+        $imageUrl = $get_m( 'image_url', '/images/hero.webp' );
+    }
+
+    // Build BTS Gallery from attachment data or fallback to legacy array
+    $bts_gallery = array();
+    $has_gallery_meta = metadata_exists( 'post', $post_id, '_gyan_bts_gallery_data' );
+
+    if ( $has_gallery_meta ) {
+        $saved_gallery_data = get_post_meta( $post_id, '_gyan_bts_gallery_data', true );
+        if ( ! empty( $saved_gallery_data ) ) {
+            if ( is_string( $saved_gallery_data ) ) {
+                $saved_gallery_data = json_decode( $saved_gallery_data, true );
+            }
+        }
+        if ( ! empty( $saved_gallery_data ) && is_array( $saved_gallery_data ) ) {
+            foreach ( $saved_gallery_data as $item ) {
+                $att_id = isset( $item['id'] ) ? (int) $item['id'] : 0;
+                if ( $att_id > 0 ) {
+                    $full_url = wp_get_attachment_image_url( $att_id, 'full' );
+                    $alt_val = get_post_meta( $att_id, '_wp_attachment_image_alt', true );
+                    $caption_val = ! empty( $item['caption'] ) ? $item['caption'] : wp_get_attachment_caption( $att_id );
+                    $bts_gallery[] = array(
+                        'id'      => $att_id,
+                        'src'     => $full_url ? $full_url : ( $item['url'] ?? '' ),
+                        'caption' => $caption_val,
+                        'alt'     => ! empty( $alt_val ) ? $alt_val : $caption_val,
+                        'sizes'   => array(
+                            'thumbnail' => wp_get_attachment_image_url( $att_id, 'thumbnail' ),
+                            'medium'    => wp_get_attachment_image_url( $att_id, 'medium' ),
+                            'large'     => wp_get_attachment_image_url( $att_id, 'large' ),
+                            'full'      => $full_url,
+                        ),
+                    );
+                } elseif ( ! empty( $item['url'] ) ) {
+                    $bts_gallery[] = array(
+                        'src'     => $item['url'],
+                        'caption' => $item['caption'] ?? '',
+                    );
+                }
+            }
+        }
+    } else {
+        // Fallback for untouched seeded projects
+        $bts_gallery_raw = $get_m( 'bts_gallery', '' );
+        $bts_gallery = gyan_parse_array_field( $bts_gallery_raw );
+    }
+
+    $highlights_raw = $get_m( 'highlights', '' );
+    $highlights = gyan_parse_array_field( $highlights_raw );
+
+    $tools_raw = $get_m( 'tools', '' );
+    $tools = gyan_parse_array_field( $tools_raw );
+
+    // Get categories
+    $terms = wp_get_post_terms( $post_id, 'project_category', array( 'fields' => 'names' ) );
+    $category_label = $get_m( 'category_label', ! empty( $terms ) ? implode( ' · ', $terms ) : 'Feature Film' );
+
+    $normalized = array(
+        'id'                => $post->post_name,
+        'wp_id'             => $post_id,
+        'number'            => $get_m( 'project_number', '01' ),
+        'title'             => html_entity_decode( get_the_title( $post_id ) ),
+        'role'              => $get_m( 'role', '' ),
+        'category'          => $category_label,
+        'tag'               => $get_m( 'tag', ! empty( $terms[0] ) ? $terms[0] : 'Feature Film' ),
+        'director'          => $get_m( 'director', '' ),
+        'producer'          => $get_m( 'producer', '' ),
+        'location'          => $get_m( 'location', '' ),
+        'year'              => $get_m( 'year', '' ),
+        'runtime'           => $get_m( 'runtime', '' ),
+        'cameraOptics'      => $get_m( 'camera_optics', '' ),
+        'trailerYoutubeUrl' => $get_m( 'trailer_youtube_url', '' ),
+        'description'       => ! empty( $post->post_content ) ? wp_strip_all_tags( $post->post_content ) : $get_m( 'short_description', '' ),
+        'impact'            => $get_m( 'impact', '' ),
+        'highlights'        => $highlights,
+        'tools'             => $tools,
+        'btsGallery'        => $bts_gallery,
+        'image'             => $imageUrl,
+        'imagePosition'     => $get_m( 'image_position', 'center' ),
+        'alt'               => $get_m( 'alt_text', get_the_title( $post_id ) ),
+        'link'              => '/portfolio',
+        'featured'          => (bool) $get_m( 'featured', 1 ),
+        'displayOrder'      => (int) $get_m( 'display_order', 1 ),
+    );
+
+    $data['normalized'] = $normalized;
+    $response->set_data( $data );
+    return $response;
+}, 10, 3 );
+
+/**
+ * Filter REST API response for People
+ */
+add_filter( 'rest_prepare_people', function( $response, $post, $request ) {
+    $data = $response->get_data();
+    $post_id = $post->ID;
+
+    $meta = get_post_meta( $post_id );
+    $get_m = function( $k, $d = '' ) use ( $meta ) {
+        return isset( $meta[$k][0] ) ? maybe_unserialize( $meta[$k][0] ) : $d;
+    };
+
+    $imageUrl = gyan_get_post_image_url( $post_id );
+    if ( empty( $imageUrl ) ) {
+        $imageUrl = $get_m( 'image_url', '/images/team-gyan.webp' );
+    }
+
+    $labels = gyan_parse_array_field( $get_m( 'labels', '' ) );
+    $storytellingThemes = gyan_parse_array_field( $get_m( 'storytelling_themes', '' ) );
+    $skillsExpertise = gyan_parse_array_field( $get_m( 'skills_expertise', '' ) );
+
+    // Paragraphs
+    $paragraphs_raw = $get_m( 'paragraphs', '' );
+    $paragraphs = gyan_parse_array_field( $paragraphs_raw );
+    if ( empty( $paragraphs ) && ! empty( $post->post_content ) ) {
+        $paragraphs = array_values( array_filter( array_map( 'trim', preg_split( '/\r\n\r\n|\n\n/', wp_strip_all_tags( $post->post_content ) ) ) ) );
+    }
+
+    $currentProject = gyan_parse_object_field( $get_m( 'current_project', '' ) );
+    $featureExperience = gyan_parse_object_field( $get_m( 'feature_experience', '' ) );
+    $debutWork = gyan_parse_object_field( $get_m( 'debut_work', '' ) );
+
+    $normalized = array(
+        'id'                 => $post->post_name,
+        'wp_id'              => $post_id,
+        'name'               => html_entity_decode( get_the_title( $post_id ) ),
+        'role'               => $get_m( 'role', '' ),
+        'titleRole'          => $get_m( 'title_role', $get_m( 'role', '' ) ),
+        'department'         => $get_m( 'department', 'Direction & Screenwriting' ),
+        'location'           => $get_m( 'location', 'Sydney, NSW, Australia' ),
+        'experience'         => $get_m( 'experience', '10+ Years Experience' ),
+        'image'              => $imageUrl,
+        'alt'                => $get_m( 'alt_text', get_the_title( $post_id ) ),
+        'labels'             => $labels,
+        'shortBio'           => $get_m( 'short_bio', ! empty( $paragraphs[0] ) ? $paragraphs[0] : '' ),
+        'paragraphs'         => $paragraphs,
+        'approachTitle'      => $get_m( 'approach_title', "DIRECTOR'S APPROACH" ),
+        'approachText'       => $get_m( 'approach_text', '' ),
+        'currentProject'     => $currentProject,
+        'featureExperience'  => $featureExperience,
+        'debutWork'          => $debutWork,
+        'storytellingThemes' => $storytellingThemes,
+        'skillsExpertise'    => $skillsExpertise,
+        'education'          => $get_m( 'education', '' ),
+        'contact'            => array(
+            'email'     => $get_m( 'contact_email', '' ),
+            'phone'     => $get_m( 'contact_phone', '' ),
+            'portfolio' => $get_m( 'contact_portfolio', '' ),
+            'location'  => $get_m( 'contact_location', $get_m( 'location', '' ) ),
+        ),
+        'displayOrder'       => (int) $get_m( 'display_order', 1 ),
+        'featured'           => (bool) $get_m( 'featured', 1 ),
+    );
+
+    $data['normalized'] = $normalized;
+    $response->set_data( $data );
+    return $response;
+}, 10, 3 );
+
+/**
+ * Filter REST API response for Services
+ */
+add_filter( 'rest_prepare_services', function( $response, $post, $request ) {
+    $data = $response->get_data();
+    $post_id = $post->ID;
+
+    $meta = get_post_meta( $post_id );
+    $get_m = function( $k, $d = '' ) use ( $meta ) {
+        return isset( $meta[$k][0] ) ? maybe_unserialize( $meta[$k][0] ) : $d;
+    };
+
+    $highlights = gyan_parse_array_field( $get_m( 'highlights', '' ) );
+    $capabilities = gyan_parse_array_field( $get_m( 'capabilities', '' ) );
+    $tools = gyan_parse_array_field( $get_m( 'tools', '' ) );
+
+    $desc = ! empty( $post->post_content ) ? wp_strip_all_tags( $post->post_content ) : $get_m( 'summary', '' );
+
+    $normalized = array(
+        'id'            => $post->post_name,
+        'wp_id'         => $post_id,
+        'number'        => $get_m( 'number', '01' ),
+        'discipline'    => $get_m( 'discipline', 'Development & Prep' ),
+        'category'      => $get_m( 'category', $get_m( 'discipline', '' ) ),
+        'title'         => html_entity_decode( get_the_title( $post_id ) ),
+        'tagline'       => $get_m( 'tagline', '' ),
+        'description'   => $desc,
+        'summary'       => $get_m( 'summary', $desc ),
+        'highlights'    => $highlights,
+        'capabilities'  => ! empty( $capabilities ) ? $capabilities : $highlights,
+        'tools'         => $tools,
+        'deliveryScope' => $get_m( 'delivery_scope', '' ),
+        'displayOrder'  => (int) $get_m( 'display_order', 1 ),
+        'active'        => (bool) $get_m( 'active', 1 ),
+    );
+
+    $data['normalized'] = $normalized;
+    $response->set_data( $data );
+    return $response;
+}, 10, 3 );
+
+/**
+ * Filter REST API response for Blog Posts (native 'post')
+ */
+add_filter( 'rest_prepare_post', function( $response, $post, $request ) {
+    $data = $response->get_data();
+    $post_id = $post->ID;
+
+    $meta = get_post_meta( $post_id );
+    $get_m = function( $k, $d = '' ) use ( $meta ) {
+        return isset( $meta[$k][0] ) ? maybe_unserialize( $meta[$k][0] ) : $d;
+    };
+
+    $imageUrl = gyan_get_post_image_url( $post_id );
+    if ( empty( $imageUrl ) ) {
+        $imageUrl = $get_m( 'image_url', '/images/prakash-real.webp' );
+    }
+
+    $tags_objects = wp_get_post_tags( $post_id );
+    $tags = ! empty( $tags_objects ) ? wp_list_pluck( $tags_objects, 'name' ) : array();
+
+    $categories_objects = wp_get_post_categories( $post_id, array( 'fields' => 'all' ) );
+    $category_name = ! empty( $categories_objects[0] ) && $categories_objects[0]->name !== 'Uncategorized' 
+        ? $categories_objects[0]->name 
+        : $get_m( 'category_label', 'Behind The Lens' );
+
+    $specs = gyan_parse_object_field( $get_m( 'specs', '' ) );
+    $takeaways = gyan_parse_array_field( $get_m( 'takeaways', '' ) );
+    $sections = gyan_parse_object_field( $get_m( 'sections', '' ) );
+
+    $normalized = array(
+        'id'         => $post->post_name,
+        'wp_id'      => $post_id,
+        'title'      => html_entity_decode( get_the_title( $post_id ) ),
+        'category'   => $category_name,
+        'date'       => get_the_date( 'M Y', $post_id ),
+        'readTime'   => $get_m( 'read_time', '5 min read' ),
+        'author'     => $get_m( 'author_name', get_the_author_meta( 'display_name', $post->post_author ) ),
+        'authorRole' => $get_m( 'author_role', 'Director of Photography' ),
+        'excerpt'    => ! empty( $post->post_excerpt ) ? wp_strip_all_tags( $post->post_excerpt ) : wp_trim_words( wp_strip_all_tags( $post->post_content ), 30 ),
+        'image'      => $imageUrl,
+        'link'       => '/blog',
+        'featured'   => (bool) $get_m( 'featured', 0 ),
+        'tags'       => $tags,
+        'specs'      => $specs,
+        'content'    => array(
+            'intro'     => ! empty( $post->post_excerpt ) ? $post->post_excerpt : wp_strip_all_tags( $post->post_content ),
+            'sections'  => is_array( $sections ) ? $sections : array(),
+            'pullQuote' => $get_m( 'pull_quote', '' ),
+            'takeaways' => is_array( $takeaways ) ? $takeaways : array(),
+            'rawHtml'   => apply_filters( 'the_content', $post->post_content ),
+        ),
+    );
+
+    $data['normalized'] = $normalized;
+    $response->set_data( $data );
+    return $response;
+}, 10, 3 );
