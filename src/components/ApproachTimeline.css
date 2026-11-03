@@ -1,43 +1,12 @@
 /* ═══════════════════════════════════════════════════════
-   Our Approach — Animated Five-Phase Scroll Timeline
-   Cinematic process progress indicator with sequential activation
+   Our Approach — Five-Phase Methodology Cards
+   Clean editorial card layout with subtle entrance animation
    ═══════════════════════════════════════════════════════ */
 
 .about-approach__timeline {
   position: relative;
   width: 100%;
-  margin-top: 3.5rem;
-}
-
-/* ─── Desktop Horizontal Base Track ────────────────── */
-.about-approach__track {
-  position: absolute;
-  top: 10px;
-  left: 2.5rem;
-  right: 2.5rem;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 9999px;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.about-approach__track-fill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #9c7847 0%, #c9924a 45%, #f6d5a8 100%);
-  border-radius: 9999px;
-  box-shadow: 0 0 14px rgba(216, 164, 92, 0.6);
-  transition: width 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: width;
-}
-
-/* Hidden by default on desktop, shown on mobile */
-.about-approach__track-vertical {
-  display: none;
+  margin-top: 2.5rem;
 }
 
 /* ─── 5-Column Node Grid ───────────────────────────── */
@@ -52,123 +21,30 @@
 .about-step-node {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  transition: transform var(--duration-normal) var(--ease-luxury),
-              opacity var(--duration-normal) var(--ease-luxury);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--duration-reveal) var(--ease-luxury),
+              transform var(--duration-reveal) var(--ease-luxury);
 }
 
-/* ─── Marker Dots & Illuminated States ─────────────── */
-.about-step-node__marker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.65rem;
+.about-approach__timeline--visible .about-step-node {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.node-marker__dot {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--bg-primary);
-  border: 2px solid rgba(255, 255, 255, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  transition: all 0.35s var(--ease-luxury);
-}
-
-/* Marker: Pending state */
-.node-marker__dot--pending {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: var(--bg-primary);
-}
-
-/* Marker: Active / Illuminating phase */
-.node-marker__dot--active {
-  background: var(--gold-vibrant);
-  border-color: var(--gold-light);
-  transform: scale(1.22);
-  box-shadow: 0 0 0 5px rgba(201, 146, 74, 0.28),
-              0 0 20px rgba(216, 164, 92, 0.75);
-}
-
-/* Marker: Completed phase */
-.node-marker__dot--completed {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #111;
-  box-shadow: 0 0 8px rgba(201, 146, 74, 0.35);
-}
-
-.marker-check {
-  font-size: 11px;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.marker-pulse-glow {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  animation: markerPulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-}
-
-@keyframes markerPulse {
-  0% { transform: scale(0.9); opacity: 0.8; }
-  50% { transform: scale(1.35); opacity: 0; }
-  100% { transform: scale(0.9); opacity: 0; }
-}
-
-.node-marker__label {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  transition: color 0.35s var(--ease-out);
-}
-
-.about-step-node--active .node-marker__label {
-  color: var(--gold-light);
-  text-shadow: 0 0 10px rgba(216, 164, 92, 0.5);
-}
-
-.about-step-node--completed .node-marker__label {
-  color: var(--gold);
-}
-
-/* ─── Step Cards & Progressive Visual Highlights ───── */
+/* ─── Step Cards ───────────────────────────────────── */
 .about-step-card {
   display: flex;
   flex-direction: column;
   padding: 1.85rem 1.45rem;
   background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
   height: 100%;
   position: relative;
-  transition: transform 0.4s var(--ease-luxury),
-              background 0.4s var(--ease-luxury),
-              border-color 0.4s var(--ease-luxury),
-              box-shadow 0.4s var(--ease-luxury);
-}
-
-/* Card: Active Phase Visual Emphasis */
-.about-step-card--active {
-  background: #171a22;
-  border-color: rgba(201, 146, 74, 0.65);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6),
-              0 0 20px rgba(201, 146, 74, 0.14),
-              inset 0 1px 0 rgba(227, 189, 134, 0.3);
-  transform: translateY(-4px);
-}
-
-/* Card: Completed Phase Visual Anchor */
-.about-step-card--completed {
-  border-color: rgba(201, 146, 74, 0.22);
+  transition: transform 0.3s var(--ease-out),
+              background-color 0.3s var(--ease-out),
+              border-color 0.3s var(--ease-out);
 }
 
 .about-step-card:hover {
@@ -193,29 +69,6 @@
   letter-spacing: 0.04em;
 }
 
-.card-live-indicator {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 2px 7px;
-  border-radius: 2px;
-  background: rgba(201, 146, 74, 0.18);
-  border: 1px solid rgba(201, 146, 74, 0.4);
-  color: var(--gold-light);
-}
-
-.card-done-indicator {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 2px 7px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-muted);
-}
-
 .about-step-title {
   font-family: var(--font-cinematic);
   font-size: 1.35rem;
@@ -233,104 +86,23 @@
   margin: 0;
 }
 
-/* ─── Timeline Completion Status Banner ─────────────── */
-.timeline-completion-banner {
-  margin-top: 2.25rem;
-  padding: 0.85rem 1.5rem;
-  background: rgba(201, 146, 74, 0.08);
-  border: 1px solid rgba(201, 146, 74, 0.35);
-  border-radius: 4px;
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-}
-
-.timeline-completion-banner--visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.completion-spark {
-  color: var(--gold);
-}
-
 /* ─── Tablet View (1200px and down) ─────────────────── */
 @media (max-width: 1200px) {
-  .about-approach__track {
-    display: none;
-  }
   .about-approach__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
-  }
-  .about-step-node__marker {
-    flex-direction: row;
-    justify-content: flex-start;
   }
 }
 
 /* ─── Mobile View (768px and down) ──────────────────── */
 @media (max-width: 768px) {
   .about-approach__timeline {
-    position: relative;
-    padding-left: 2.25rem;
-  }
-
-  /* Vertical Progressive Track on Mobile */
-  .about-approach__track-vertical {
-    display: block;
-    position: absolute;
-    top: 15px;
-    bottom: 40px;
-    left: 11px;
-    width: 3px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 9999px;
-    z-index: 1;
-  }
-
-  .about-approach__track-fill-vertical {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 0%;
-    background: linear-gradient(180deg, #9c7847 0%, #c9924a 50%, #f6d5a8 100%);
-    box-shadow: 0 0 12px rgba(216, 164, 92, 0.6);
-    border-radius: 9999px;
-    transition: height 0.15s ease-out;
+    margin-top: 2rem;
   }
 
   .about-approach__grid {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .about-step-node {
-    position: relative;
-  }
-
-  .about-step-node__marker {
-    position: absolute;
-    left: -2.25rem;
-    top: 0;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .node-marker__label {
-    display: none; /* Keep mobile clean, number is in card */
+    gap: 1.35rem;
   }
 
   .about-step-card {
@@ -338,21 +110,16 @@
   }
 }
 
-/* ─── Reduced Motion ───────────────────────────────── */
+/* ─── Reduced Motion Accessibility ─────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .about-approach__track-fill,
-  .about-approach__track-fill-vertical {
-    width: 100% !important;
-    height: 100% !important;
+  .about-step-node {
+    opacity: 1 !important;
+    transform: none !important;
     transition: none !important;
   }
-  .about-step-card,
-  .node-marker__dot {
+
+  .about-step-card {
     transition: none !important;
     transform: none !important;
-  }
-  .marker-pulse-glow {
-    animation: none !important;
-    display: none !important;
   }
 }
