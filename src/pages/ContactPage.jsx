@@ -217,7 +217,8 @@ export default function ContactPage() {
                   <input
                     type="text"
                     name="subject"
-                    placeholder="Production Scope / Subject"
+                    placeholder="Subject / Production Scope *"
+                    required
                     value={formData.subject}
                     onChange={handleChange}
                     className="form-input"

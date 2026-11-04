@@ -3,13 +3,13 @@
  */
 
 export function getApiBase() {
+  if (typeof window === 'undefined') {
+    return (typeof process !== 'undefined' && process.env?.VITE_WP_API_URL) || 'http://127.0.0.1:8080/wp-json/wp/v2';
+  }
   if (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WP_API_URL) {
     return import.meta.env.VITE_WP_API_URL.replace(/\/+$/, '');
   }
-  if (typeof process !== 'undefined' && process.env?.VITE_WP_API_URL) {
-    return process.env.VITE_WP_API_URL.replace(/\/+$/, '');
-  }
-  return 'http://localhost:8080/wp-json/wp/v2';
+  return '/wp-json/wp/v2';
 }
 
 async function fetchJson(endpoint, options = {}) {
@@ -70,7 +70,7 @@ export async function fetchBlogPosts() {
  */
 export async function submitContactMessage(formData) {
   const rootBase = getApiBase().replace(/\/wp\/v2\/?$/, '');
-  const url = `${rootBase}/gyan-cineart/v1/contact`;
+  const url = `${rootBase}/gyan-cineart/v1/inquiries`;
 
   const res = await fetch(url, {
     method: 'POST',

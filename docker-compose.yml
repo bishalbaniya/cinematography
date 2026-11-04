@@ -1,3 +1,4 @@
+
 services:
   mariadb:
     image: mariadb:11.4
@@ -24,7 +25,7 @@ services:
     container_name: gyan-cineart-wordpress
     restart: unless-stopped
     ports:
-      - "${WORDPRESS_BIND_IP:-127.0.0.1}:${WORDPRESS_PORT:-8080}:80"
+      - "${WORDPRESS_PORT:-8080}:80"
     environment:
       WORDPRESS_DB_HOST: mariadb:3306
       WORDPRESS_DB_NAME: ${DB_NAME:-gyan_cineart}
@@ -33,23 +34,61 @@ services:
       WORDPRESS_TABLE_PREFIX: wp_
       WORDPRESS_DEBUG: 1
       WORDPRESS_CONFIG_EXTRA: |
-        // Reverse-proxy HTTPS and host forwarding detection
-        if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) {
+        // Reverse-proxy HTTPS detection
+        if (
+            isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) &&
+            $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https'
+        ) {
             $$_SERVER['HTTPS'] = 'on';
         }
+
+        // Respect forwarded host when behind production reverse proxy
         if ( isset( $$_SERVER['HTTP_X_FORWARDED_HOST'] ) ) {
             $$_SERVER['HTTP_HOST'] = $$_SERVER['HTTP_X_FORWARDED_HOST'];
         }
 
-        // Dynamic Site & Home URL resolution for local dev and production reverse proxy
+        // Dynamic WordPress URL configuration
         if ( isset( $$_SERVER['HTTP_X_FORWARDED_HOST'] ) ) {
-            $$proto = ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) ? 'https://' : 'http://';
-            define( 'WP_HOME', $$proto . $$_SERVER['HTTP_X_FORWARDED_HOST'] );
-            define( 'WP_SITEURL', $$proto . $$_SERVER['HTTP_X_FORWARDED_HOST'] );
+            $$proto = (
+                isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) &&
+                $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https'
+            ) ? 'https://' : 'http://';
+
+            define(
+                'WP_HOME',
+                $$proto . $$_SERVER['HTTP_X_FORWARDED_HOST']
+            );
+
+            define(
+                'WP_SITEURL',
+                $$proto . $$_SERVER['HTTP_X_FORWARDED_HOST']
+            );
         } else {
-            define( 'WP_HOME', '${WORDPRESS_URL:-http://localhost:8080}' );
-            define( 'WP_SITEURL', '${WORDPRESS_URL:-http://localhost:8080}' );
+            // Local development: allow localhost and LAN access
+            $$host = $$_SERVER['HTTP_HOST'] ?? 'localhost:8080';
+
+            $$allowed_hosts = [
+                'localhost:8080',
+                '127.0.0.1:8080',
+                '192.168.100.149:8080'
+            ];
+
+            if ( in_array( $$host, $$allowed_hosts, true ) ) {
+                define( 'WP_HOME', 'http://' . $$host );
+                define( 'WP_SITEURL', 'http://' . $$host );
+            } else {
+                define(
+                    'WP_HOME',
+                    '${WORDPRESS_URL:-http://localhost:8080}'
+                );
+
+                define(
+                    'WP_SITEURL',
+                    '${WORDPRESS_URL:-http://localhost:8080}'
+                );
+            }
         }
+
     depends_on:
       mariadb:
         condition: service_healthy
