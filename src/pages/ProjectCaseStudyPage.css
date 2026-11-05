@@ -430,13 +430,6 @@
   border-radius: 4px;
 }
 
-.highlight-spark {
-  color: var(--gold);
-  font-size: 0.85rem;
-  margin-top: 0.15rem;
-  flex-shrink: 0;
-}
-
 .highlight-text {
   font-size: 0.95rem;
   line-height: 1.6;

@@ -340,7 +340,6 @@ function SectionContent({ section, onOpenGallery, onPlayVideo, compact = false }
         <div className="project-study__highlights">
           {items.map((item, index) => (
             <div key={`${item}-${index}`} className="highlight-row">
-              <span className="highlight-spark">✦</span>
               <span className="highlight-text">{item}</span>
             </div>
           ))}

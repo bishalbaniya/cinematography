@@ -125,29 +125,9 @@
   gap: 0.5rem;
 }
 
-.portfolio-card__category {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--gold);
-  letter-spacing: 0.02em;
-}
+/* .portfolio-card__category removed - using neutral text only in heading area */
 
-.portfolio-card__pills {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.meta-pill {
-  display: inline-block;
-  padding: 0.18rem 0.55rem;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-muted);
-  font-size: 0.76rem;
-  font-weight: 500;
-  border-radius: 2px;
-}
+/* .meta-pill removed - decorative metadata pills removed from listing cards */
 
 .portfolio-card__title {
   font-family: var(--font-cinematic);
@@ -201,18 +181,7 @@
   overflow: hidden;
 }
 
-.portfolio-card__impact {
-  margin: 0;
-  padding-left: 0.85rem;
-  border-left: 2px solid var(--gold);
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: var(--gold-light);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
+/* .portfolio-card__impact removed - excessive achievement descriptions removed from listing cards */
 
 /* ─── Action Buttons ───────────────────────────────── */
 .portfolio-card__actions {

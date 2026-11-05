@@ -42,7 +42,7 @@
 
 .person-profile__nav-role {
   font-size: 0.78rem;
-  color: var(--gold);
+  color: var(--text-secondary);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-weight: 500;
@@ -94,13 +94,13 @@
   left: 1.25rem;
   padding: 0.35rem 0.75rem;
   background: rgba(12, 13, 16, 0.85);
-  border: 1px solid rgba(201, 146, 74, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 2px;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--text-secondary);
 }
 
 .person-profile__contact-box {
@@ -118,7 +118,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text-secondary);
   margin-bottom: 0.25rem;
 }
 
@@ -182,7 +182,7 @@
 
 .person-profile__role-lead {
   font-size: clamp(1.15rem, 1.55vw, 1.4rem);
-  color: var(--gold-light);
+  color: var(--text-secondary);
   font-weight: 500;
   margin: 0;
   line-height: 1.4;
@@ -259,7 +259,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text-secondary);
 }
 
 .person-profile__section-title {
@@ -364,7 +364,7 @@
 
 .credit-card__role {
   font-size: 0.88rem;
-  color: var(--gold-light);
+  color: var(--text-secondary);
   margin: 0;
 }
 
@@ -414,12 +414,7 @@
   border: 1px solid rgba(201, 146, 74, 0.2);
   border-radius: 2px;
   font-size: 0.76rem;
-  color: var(--text-primary);
-}
-
-.award-spark {
-  color: var(--gold);
-  font-size: 0.7rem;
+  color: var(--text-secondary);
 }
 
 /* ─── 4. Domains & Themes Section ─────────── */
@@ -498,7 +493,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text-secondary);
 }
 
 .adjacent-title {

@@ -13,8 +13,8 @@ function ServiceCard({ service, index }) {
       style={{ transitionDelay: visible ? `${0.12 + (index % 3) * 0.18}s` : '0s' }}
     >
       <div className="service-card__inner">
+        {/* Top bar: discipline only - number removed */}
         <div className="service-card__top">
-          <span className="service-card__number">{service.number || String(index + 1).padStart(2, '0')}</span>
           {service.discipline && (
             <span className="service-card__discipline">{service.discipline}</span>
           )}
@@ -27,7 +27,7 @@ function ServiceCard({ service, index }) {
           <div className="service-card__tags">
             {service.highlights.map((tag) => (
               <span key={tag} className="service-card__tag">
-                <span className="tag-spark">✦</span> {tag}
+                {tag}
               </span>
             ))}
           </div>

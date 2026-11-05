@@ -59,7 +59,7 @@
   left: 1rem;
   padding: 0.35rem 0.75rem;
   background: rgba(8, 9, 11, 0.92);
-  color: var(--gold-light);
+  color: var(--text-secondary);
   font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 700;

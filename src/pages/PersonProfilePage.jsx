@@ -205,9 +205,7 @@ export default function PersonProfilePage() {
                     <span className="awards-label">FESTIVAL &amp; INDUSTRY HONORS</span>
                     <div className="awards-tags">
                       {person.featureExperience.awards.map((award) => (
-                        <span key={award} className="award-tag">
-                          <span className="award-spark">✦</span> {award}
-                        </span>
+                        <span key={award} className="award-tag">{award}</span>
                       ))}
                     </div>
                   </div>

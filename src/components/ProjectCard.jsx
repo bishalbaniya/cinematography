@@ -51,14 +51,6 @@ export default function ProjectCard({ project, idx = 0, reverse }) {
 
       {/* Details Column */}
       <div className="portfolio-card__body">
-        <div className="portfolio-card__meta-top">
-          <span className="portfolio-card__category">{project.category}</span>
-          <div className="portfolio-card__pills">
-            {project.year && <span className="meta-pill">{project.year}</span>}
-            {project.runtime && <span className="meta-pill">{project.runtime}</span>}
-          </div>
-        </div>
-
         <h2 className="portfolio-card__title">{project.title}</h2>
 
         <div className="portfolio-card__quick-specs">
@@ -80,10 +72,6 @@ export default function ProjectCard({ project, idx = 0, reverse }) {
         </div>
 
         <p className="portfolio-card__description">{project.description}</p>
-
-        {project.impact && (
-          <p className="portfolio-card__impact">{project.impact}</p>
-        )}
 
         <div className="portfolio-card__actions" onClick={(e) => e.stopPropagation()}>
           <Link

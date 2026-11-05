@@ -186,7 +186,7 @@
 }
 
 .person-spec-label {
-  color: var(--gold-vibrant);
+  color: var(--text-secondary);
   font-weight: 600;
 }
 
@@ -353,7 +353,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text-secondary);
   margin: 0 0 0.2rem;
 }
 

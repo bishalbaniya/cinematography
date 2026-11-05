@@ -107,9 +107,8 @@ function ServiceCardItem({ service, index }) {
       style={{ transitionDelay: visible ? `${0.1 + (index % 2) * 0.18}s` : '0s' }}
     >
       <div className="sp-card__inner">
-        {/* Top bar: Number & Category */}
+        {/* Top bar: Category only - number removed */}
         <div className="sp-card__top">
-          <span className="sp-card__number">{service.number}</span>
           <span className="sp-card__category">{service.category}</span>
         </div>
 
@@ -126,7 +125,6 @@ function ServiceCardItem({ service, index }) {
           <ul className="sp-card__cap-list">
             {(service.capabilities || []).map((cap, idx) => (
               <li key={idx} className="sp-card__cap-item">
-                <span className="cap-spark">✦</span>
                 <span>{cap}</span>
               </li>
             ))}

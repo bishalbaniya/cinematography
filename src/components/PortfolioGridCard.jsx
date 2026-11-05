@@ -44,7 +44,6 @@ export default function PortfolioGridCard({ project, idx = 0 }) {
         </div>
       )}
       <div className="portfolio-grid-card__body">
-        <span className="portfolio-grid-card__meta">{project.year} · {project.category}</span>
         <h2 className="portfolio-grid-card__title">{project.title}</h2>
         <p className="portfolio-grid-card__role">{project.role}</p>
         <span className="portfolio-grid-card__cta">View Case Study →</span>

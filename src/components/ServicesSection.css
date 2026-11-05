@@ -112,13 +112,7 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.service-card__number {
-  font-family: var(--font-cinematic);
-  font-size: 1.5rem;
-  color: var(--gold);
-  line-height: 1;
-  letter-spacing: 0.05em;
-}
+/* .service-card__number removed - accent color reserved for primary CTA only */
 
 .service-card__discipline {
   font-family: var(--font-sans);
@@ -166,11 +160,6 @@
   font-size: 0.74rem;
   color: var(--text-secondary);
   font-weight: 500;
-}
-
-.tag-spark {
-  color: var(--gold);
-  font-size: 0.65rem;
 }
 
 .service-card__action {
