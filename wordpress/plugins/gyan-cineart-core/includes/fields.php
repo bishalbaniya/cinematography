@@ -23,6 +23,10 @@ function gyan_register_post_meta() {
         'year'                 => 'string',
         'runtime'              => 'string',
         'camera_optics'        => 'string',
+        'production_date'      => 'string',
+        'client_brand'         => 'string',
+        'seo_title'            => 'string',
+        'seo_description'      => 'string',
         'trailer_youtube_url'  => 'string',
         'trailer_url'          => 'string',
         '_gyan_trailer_external_url' => 'string',
@@ -30,6 +34,7 @@ function gyan_register_post_meta() {
         'impact'               => 'string',
         'highlights'           => 'string', // JSON or newline separated
         'tools'                => 'string', // JSON or comma separated
+        'short_description'    => 'string',
         'bts_gallery'          => 'string', // JSON array of {src, caption}
         '_gyan_bts_gallery_data' => 'string',
         '_gyan_bts_gallery_ids'  => 'string',
@@ -222,10 +227,52 @@ function gyan_register_acf_field_groups() {
                 'instructions' => 'e.g. ARRI Alexa Mini LF · Ultra Primes',
             ),
             array(
+                'key' => 'field_proj_production_date',
+                'label' => 'Production Date',
+                'name' => 'production_date',
+                'type' => 'text',
+                'instructions' => 'e.g. March 2023, 2022–Present',
+            ),
+            array(
+                'key' => 'field_proj_client',
+                'label' => 'Client / Brand',
+                'name' => 'client_brand',
+                'type' => 'text',
+            ),
+            array(
+                'key' => 'field_proj_status',
+                'label' => 'Project Status',
+                'name' => 'status',
+                'type' => 'text',
+                'instructions' => 'e.g. Released, In Development, In Production',
+            ),
+            array(
+                'key' => 'field_proj_seo_title',
+                'label' => 'SEO Title',
+                'name' => 'seo_title',
+                'type' => 'text',
+                'instructions' => 'Overrides the browser tab title.',
+            ),
+            array(
+                'key' => 'field_proj_seo_description',
+                'label' => 'SEO Description',
+                'name' => 'seo_description',
+                'type' => 'textarea',
+                'rows' => 2,
+            ),
+            array(
                 'key' => 'field_proj_trailer',
                 'label' => 'Trailer YouTube / Vimeo URL',
                 'name' => 'trailer_youtube_url',
                 'type' => 'url',
+            ),
+            array(
+                'key' => 'field_proj_short_description',
+                'label' => 'Short Description',
+                'name' => 'short_description',
+                'type' => 'textarea',
+                'rows' => 3,
+                'instructions' => 'Used for portfolio cards and the overview when the main editor is empty.',
             ),
             array(
                 'key' => 'field_proj_impact',
@@ -449,3 +496,98 @@ function gyan_register_acf_field_groups() {
     ) );
 }
 add_action( 'acf/init', 'gyan_register_acf_field_groups' );
+
+/**
+ * Fallback project details meta box, used only when ACF is not active.
+ * Keeps the standalone plugin fully editable without duplicating the ACF UI.
+ */
+function gyan_project_detail_fields() {
+    return array(
+        'project_number'   => array( 'Project Index Number', 'text' ),
+        'role'             => array( 'Production Role', 'text' ),
+        'category_label'   => array( 'Display Category', 'text' ),
+        'tag'              => array( 'Badge Tag', 'text' ),
+        'director'         => array( 'Director', 'text' ),
+        'producer'         => array( 'Producer / Studio', 'text' ),
+        'location'         => array( 'Location / Region', 'text' ),
+        'year'             => array( 'Release Year / Timeline', 'text' ),
+        'runtime'          => array( 'Runtime / Format', 'text' ),
+        'camera_optics'    => array( 'Camera & Optics', 'text' ),
+        'production_date'  => array( 'Production Date', 'text' ),
+        'client_brand'     => array( 'Client / Brand', 'text' ),
+        'status'           => array( 'Project Status', 'text' ),
+        'short_description'=> array( 'Short Description', 'textarea' ),
+        'seo_title'        => array( 'SEO Title', 'text' ),
+        'seo_description'  => array( 'SEO Description', 'textarea' ),
+    );
+}
+
+function gyan_register_project_details_metabox() {
+    if ( function_exists( 'acf_add_local_field_group' ) ) {
+        return;
+    }
+    add_meta_box(
+        'gyan_project_details_meta',
+        __( 'Project Details & Metadata', 'gyan-cineart-core' ),
+        'gyan_render_project_details_metabox',
+        'projects',
+        'normal',
+        'default'
+    );
+}
+add_action( 'add_meta_boxes', 'gyan_register_project_details_metabox' );
+
+function gyan_render_project_details_metabox( $post ) {
+    wp_nonce_field( 'gyan_project_details_nonce_action', 'gyan_project_details_nonce' );
+    ?>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+        <?php foreach ( gyan_project_detail_fields() as $key => $config ) : ?>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#50575e;<?php echo 'textarea' === $config[1] ? 'grid-column:1/-1;' : ''; ?>">
+                <span><?php echo esc_html( $config[0] ); ?></span>
+                <?php if ( 'textarea' === $config[1] ) : ?>
+                    <textarea name="gyan_project_<?php echo esc_attr( $key ); ?>" rows="2" class="widefat"><?php echo esc_textarea( get_post_meta( $post->ID, $key, true ) ); ?></textarea>
+                <?php else : ?>
+                    <input type="text" name="gyan_project_<?php echo esc_attr( $key ); ?>" class="widefat" value="<?php echo esc_attr( get_post_meta( $post->ID, $key, true ) ); ?>" />
+                <?php endif; ?>
+            </label>
+        <?php endforeach; ?>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#50575e;">
+            <input type="checkbox" name="gyan_project_featured" value="1" <?php checked( get_post_meta( $post->ID, 'featured', true ), true ); ?> />
+            <span><?php _e( 'Featured / Highlighted', 'gyan-cineart-core' ); ?></span>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#50575e;">
+            <span><?php _e( 'Display Order', 'gyan-cineart-core' ); ?></span>
+            <input type="number" name="gyan_project_display_order" class="widefat" value="<?php echo esc_attr( get_post_meta( $post->ID, 'display_order', true ) ); ?>" />
+        </label>
+    </div>
+    <p class="description"><?php _e( 'Install ACF to manage these fields with the ACF field groups instead.', 'gyan-cineart-core' ); ?></p>
+    <?php
+}
+
+function gyan_save_project_details_metabox( $post_id, $post ) {
+    if ( ! isset( $_POST['gyan_project_details_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['gyan_project_details_nonce'] ) ), 'gyan_project_details_nonce_action' ) ) {
+        return;
+    }
+    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+        return;
+    }
+    if ( ! current_user_can( 'edit_post', $post_id ) || 'projects' !== $post->post_type ) {
+        return;
+    }
+
+    foreach ( gyan_project_detail_fields() as $key => $config ) {
+        $input_name = 'gyan_project_' . $key;
+        if ( ! isset( $_POST[ $input_name ] ) ) {
+            continue;
+        }
+        $value = wp_unslash( $_POST[ $input_name ] );
+        $value = 'textarea' === $config[1] ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
+        update_post_meta( $post_id, $key, $value );
+    }
+
+    update_post_meta( $post_id, 'featured', isset( $_POST['gyan_project_featured'] ) ? 1 : 0 );
+    if ( isset( $_POST['gyan_project_display_order'] ) ) {
+        update_post_meta( $post_id, 'display_order', absint( wp_unslash( $_POST['gyan_project_display_order'] ) ) );
+    }
+}
+add_action( 'save_post', 'gyan_save_project_details_metabox', 10, 2 );

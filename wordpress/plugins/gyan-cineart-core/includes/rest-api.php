@@ -144,48 +144,7 @@ add_filter( 'rest_prepare_projects', function( $response, $post, $request ) {
     }
 
     // Build BTS Gallery from attachment data or fallback to legacy array
-    $bts_gallery = array();
-    $has_gallery_meta = metadata_exists( 'post', $post_id, '_gyan_bts_gallery_data' );
-
-    if ( $has_gallery_meta ) {
-        $saved_gallery_data = get_post_meta( $post_id, '_gyan_bts_gallery_data', true );
-        if ( ! empty( $saved_gallery_data ) ) {
-            if ( is_string( $saved_gallery_data ) ) {
-                $saved_gallery_data = json_decode( $saved_gallery_data, true );
-            }
-        }
-        if ( ! empty( $saved_gallery_data ) && is_array( $saved_gallery_data ) ) {
-            foreach ( $saved_gallery_data as $item ) {
-                $att_id = isset( $item['id'] ) ? (int) $item['id'] : 0;
-                if ( $att_id > 0 ) {
-                    $full_url = wp_get_attachment_image_url( $att_id, 'full' );
-                    $alt_val = get_post_meta( $att_id, '_wp_attachment_image_alt', true );
-                    $caption_val = ! empty( $item['caption'] ) ? $item['caption'] : wp_get_attachment_caption( $att_id );
-                    $bts_gallery[] = array(
-                        'id'      => $att_id,
-                        'src'     => $full_url ? $full_url : ( $item['url'] ?? '' ),
-                        'caption' => $caption_val,
-                        'alt'     => ! empty( $alt_val ) ? $alt_val : $caption_val,
-                        'sizes'   => array(
-                            'thumbnail' => wp_get_attachment_image_url( $att_id, 'thumbnail' ),
-                            'medium'    => wp_get_attachment_image_url( $att_id, 'medium' ),
-                            'large'     => wp_get_attachment_image_url( $att_id, 'large' ),
-                            'full'      => $full_url,
-                        ),
-                    );
-                } elseif ( ! empty( $item['url'] ) ) {
-                    $bts_gallery[] = array(
-                        'src'     => $item['url'],
-                        'caption' => $item['caption'] ?? '',
-                    );
-                }
-            }
-        }
-    } else {
-        // Fallback for untouched seeded projects
-        $bts_gallery_raw = $get_m( 'bts_gallery', '' );
-        $bts_gallery = gyan_parse_array_field( $bts_gallery_raw );
-    }
+    $bts_gallery = gyan_get_project_gallery( $post_id );
 
     $highlights_raw = $get_m( 'highlights', '' );
     $highlights = gyan_parse_array_field( $highlights_raw );
@@ -262,6 +221,14 @@ add_filter( 'rest_prepare_projects', function( $response, $post, $request ) {
         'year'              => $get_m( 'year', '' ),
         'runtime'           => $get_m( 'runtime', '' ),
         'cameraOptics'      => $get_m( 'camera_optics', '' ),
+        'productionDate'    => $get_m( 'production_date', '' ),
+        'clientBrand'       => $get_m( 'client_brand', '' ),
+        'status'            => $get_m( 'status', '' ),
+        'seoTitle'          => $get_m( 'seo_title', '' ),
+        'seoDescription'    => $get_m( 'seo_description', '' ),
+        'sections'          => array_values( array_filter( gyan_get_project_sections( $post_id ), function( $section ) {
+            return ! empty( $section['enabled'] );
+        } ) ),
         'trailer'           => $trailer_data,
         'trailerYoutubeUrl' => $trailer_data['url'],
         'trailerUrl'        => $trailer_data['url'],

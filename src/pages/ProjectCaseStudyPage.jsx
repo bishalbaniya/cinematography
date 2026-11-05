@@ -120,16 +120,311 @@ function getVideoEmbed(project) {
   return null;
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function toParagraphHtml(value) {
+  const text = Array.isArray(value) ? value.join('\n\n') : (value || '');
+  return text
+    .split(/\r\n\s*\r\n|\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+    .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+    .join('');
+}
+
+/**
+ * Local (offline) fallback: build the same section shape the REST API returns
+ * for projects that have not been migrated to managed sections yet.
+ */
+function buildLegacySections(project) {
+  const sections = [];
+
+  const descriptionHtml = toParagraphHtml(project.description);
+  if (descriptionHtml) {
+    sections.push({
+      id: 'overview',
+      type: 'text',
+      heading: 'PROJECT OVERVIEW',
+      eyebrow: 'NARRATIVE SYNOPSIS & VISION',
+      placement: 'main',
+      enabled: true,
+      order: sections.length + 1,
+      content: { html: descriptionHtml },
+    });
+  }
+
+  if (Array.isArray(project.highlights) && project.highlights.length > 0) {
+    sections.push({
+      id: 'technical',
+      type: 'bullets',
+      heading: 'TECHNICAL & FIELD EXECUTION',
+      eyebrow: 'ON-SET DISCIPLINE',
+      placement: 'main',
+      enabled: true,
+      order: sections.length + 1,
+      content: { items: project.highlights },
+    });
+  }
+
+  if (Array.isArray(project.btsGallery) && project.btsGallery.length > 0) {
+    sections.push({
+      id: 'gallery',
+      type: 'gallery',
+      heading: 'BEHIND THE SCENES STILLS',
+      eyebrow: 'FIELD DOCUMENTATION',
+      placement: 'main',
+      enabled: true,
+      order: sections.length + 1,
+      content: {
+        images: project.btsGallery.map((image) => ({
+          src: image.src,
+          alt: image.alt || image.caption || '',
+          caption: image.caption || '',
+        })),
+      },
+    });
+  }
+
+  if (project.impact) {
+    sections.push({
+      id: 'impact',
+      type: 'text',
+      heading: 'INDUSTRY ACCLAIM',
+      eyebrow: '',
+      placement: 'sidebar',
+      enabled: true,
+      order: sections.length + 1,
+      content: { html: toParagraphHtml(project.impact) },
+    });
+  }
+
+  if (Array.isArray(project.tools) && project.tools.length > 0) {
+    sections.push({
+      id: 'standards',
+      type: 'equipment',
+      heading: 'PRODUCTION STANDARDS',
+      eyebrow: '',
+      placement: 'sidebar',
+      enabled: true,
+      order: sections.length + 1,
+      content: { items: project.tools },
+    });
+  }
+
+  return sections;
+}
+
+function sectionIsEmpty(section) {
+  const content = section.content || {};
+  switch (section.type) {
+    case 'text':
+      return !content.html || !content.html.replace(/<[^>]*>/g, '').trim();
+    case 'gallery':
+      return !Array.isArray(content.images) || content.images.length === 0;
+    case 'video':
+      return !content.url;
+    case 'stats':
+      return !Array.isArray(content.items) || content.items.length === 0;
+    case 'bullets':
+    case 'equipment':
+      return !Array.isArray(content.items) || content.items.length === 0;
+    default:
+      return true;
+  }
+}
+
+function SectionHeader({ section }) {
+  if (!section.heading && !section.eyebrow) return null;
+  return (
+    <div className="project-study__section-header">
+      {section.eyebrow && <span className="section-eyebrow">{section.eyebrow}</span>}
+      {section.heading && <h2 className="project-study__section-title">{section.heading}</h2>}
+    </div>
+  );
+}
+
+function GalleryGrid({ images, title, onOpen, compact = false }) {
+  return (
+    <div className={`project-study__bts-grid${compact ? ' project-study__bts-grid--compact' : ''}`}>
+      {images.map((item, index) => (
+        <figure
+          key={`${item.src}-${index}`}
+          className="bts-card"
+          onClick={() => onOpen(images, index)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onOpen(images, index);
+            }
+          }}
+          aria-label={`View photo ${index + 1} of ${images.length}: ${item.caption || title}`}
+        >
+          <div className="bts-card__img-wrap">
+            <ProjectImage
+              src={item.src}
+              alt={item.alt || item.caption || `${title} production still`}
+              loading="lazy"
+              decoding="async"
+              className="bts-card__img"
+            />
+            <div className="bts-card__overlay">
+              <span className="bts-card__zoom-hint">Enlarge ↗</span>
+            </div>
+          </div>
+          {item.caption && (
+            <figcaption className="bts-card__caption">{item.caption}</figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function VideoBlock({ section, onPlay, compact = false }) {
+  const source = parseRawVideoUrl(section.content?.url);
+  if (!source) return null;
+  const description = section.content?.description;
+
+  return (
+    <div className={`project-study__video${compact ? ' project-study__video--compact' : ''}`}>
+      <button
+        type="button"
+        className="project-study__video-frame"
+        onClick={() => onPlay({ ...source, title: section.heading })}
+        aria-label={`Play ${section.heading || 'video'}`}
+      >
+        {section.content?.thumbnail ? (
+          <ProjectImage
+            src={section.content.thumbnail}
+            alt={section.heading || 'Video thumbnail'}
+            className="project-study__video-poster"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : null}
+        <span className="project-study__video-play"><Icons.Play /></span>
+      </button>
+      {description && (
+        <div
+          className="project-study__video-desc"
+          dangerouslySetInnerHTML={{ __html: description }}
+        />
+      )}
+    </div>
+  );
+}
+
+function SectionContent({ section, onOpenGallery, onPlayVideo, compact = false }) {
+  const content = section.content || {};
+  const items = Array.isArray(content.items) ? content.items : [];
+
+  switch (section.type) {
+    case 'text':
+      return (
+        <div
+          className={compact ? 'sidebar-impact__text' : 'project-study__narrative'}
+          dangerouslySetInnerHTML={{ __html: content.html }}
+        />
+      );
+    case 'bullets':
+      return (
+        <div className="project-study__highlights">
+          {items.map((item, index) => (
+            <div key={`${item}-${index}`} className="highlight-row">
+              <span className="highlight-spark">✦</span>
+              <span className="highlight-text">{item}</span>
+            </div>
+          ))}
+        </div>
+      );
+    case 'equipment':
+      return (
+        <div className="sidebar-tools__pills">
+          {items.map((item, index) => (
+            <span key={`${item}-${index}`} className="sidebar-tool-pill">{item}</span>
+          ))}
+        </div>
+      );
+    case 'stats':
+      return (
+        <div className={`project-stats${compact ? ' project-stats--compact' : ''}`}>
+          {items.map((item, index) => (
+            <div key={`${item.label}-${index}`} className="project-stat">
+              {item.value && <span className="project-stat__value">{item.value}</span>}
+              {item.label && <span className="project-stat__label">{item.label}</span>}
+            </div>
+          ))}
+        </div>
+      );
+    case 'gallery':
+      return (
+        <GalleryGrid
+          images={content.images || []}
+          title={section.heading || 'Production still'}
+          onOpen={onOpenGallery}
+          compact={compact}
+        />
+      );
+    case 'video':
+      return <VideoBlock section={section} onPlay={onPlayVideo} compact={compact} />;
+    default:
+      return null;
+  }
+}
+
+function MainSection({ section, onOpenGallery, onPlayVideo }) {
+  return (
+    <section className="project-study__section" aria-label={section.heading || section.eyebrow || 'Project section'}>
+      <SectionHeader section={section} />
+      <SectionContent
+        section={section}
+        onOpenGallery={onOpenGallery}
+        onPlayVideo={onPlayVideo}
+      />
+    </section>
+  );
+}
+
+function SidebarSection({ section, onOpenGallery, onPlayVideo }) {
+  const title = section.heading || section.eyebrow;
+  return (
+    <div className={`sidebar-card${section.type === 'text' ? ' sidebar-card--impact' : ''}`}>
+      {title && (
+        <div className="sidebar-card__header">
+          {section.type === 'text' && (
+            <span className="sidebar-icon"><Icons.Trophy /></span>
+          )}
+          <span className="sidebar-card__title">{title}</span>
+        </div>
+      )}
+      <SectionContent
+        section={section}
+        onOpenGallery={onOpenGallery}
+        onPlayVideo={onPlayVideo}
+        compact
+      />
+    </div>
+  );
+}
+
 export default function ProjectCaseStudyPage() {
   const { id } = useParams();
   const { siteData } = useSiteData();
-  const [showTrailer, setShowTrailer] = useState(false);
-  const [activePhotoIndex, setActivePhotoIndex] = useState(null);
+  const [activeVideo, setActiveVideo] = useState(null);
+  const [lightbox, setLightbox] = useState(null);
 
   const projects = siteData.projects || [];
   const projectIndex = projects.findIndex((p) => p.id === id);
   const project = projects[projectIndex];
-  const btsList = project?.btsGallery || [];
 
   const prevProject = projectIndex > 0 ? projects[projectIndex - 1] : projects[projects.length - 1];
   const nextProject = projectIndex < projects.length - 1 ? projects[projectIndex + 1] : projects[0];
@@ -144,50 +439,59 @@ export default function ProjectCaseStudyPage() {
     document.body.scrollTop = 0;
   }, [id]);
 
-  const handlePrevPhoto = (e) => {
-    e?.stopPropagation();
-    setActivePhotoIndex((prev) => (prev > 0 ? prev - 1 : btsList.length - 1));
-  };
+  const openGallery = (images, index) => setLightbox({ images, index });
 
-  const handleNextPhoto = (e) => {
-    e?.stopPropagation();
-    setActivePhotoIndex((prev) => (prev < btsList.length - 1 ? prev + 1 : 0));
+  const moveLightbox = (delta) => {
+    setLightbox((prev) => {
+      if (!prev || prev.images.length === 0) return null;
+      const next = (prev.index + delta + prev.images.length) % prev.images.length;
+      return { images: prev.images, index: next };
+    });
   };
 
   useEffect(() => {
-    if (activePhotoIndex !== null || showTrailer) {
+    if (lightbox || activeVideo) {
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       return () => {
         document.body.style.overflow = prevOverflow;
       };
     }
-  }, [activePhotoIndex, showTrailer]);
+  }, [lightbox, activeVideo]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setActivePhotoIndex(null);
-        setShowTrailer(false);
+        setLightbox(null);
+        setActiveVideo(null);
       } else if (e.key === 'ArrowLeft') {
-        setActivePhotoIndex((prev) => {
-          if (prev === null || btsList.length === 0) return null;
-          return prev > 0 ? prev - 1 : btsList.length - 1;
-        });
+        moveLightbox(-1);
       } else if (e.key === 'ArrowRight') {
-        setActivePhotoIndex((prev) => {
-          if (prev === null || btsList.length === 0) return null;
-          return prev < btsList.length - 1 ? prev + 1 : 0;
-        });
+        moveLightbox(1);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [btsList.length]);
+  }, []);
 
   useEffect(() => {
     if (project) {
-      document.title = `${project.title} — Case Study — Gyan CineArt`;
+      document.title = project.seoTitle || `${project.title} — Case Study — Gyan CineArt`;
+      if (project.seoDescription) {
+        let meta = document.querySelector('meta[name="description"]');
+        const created = !meta;
+        const previous = meta ? meta.content : null;
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.name = 'description';
+          document.head.appendChild(meta);
+        }
+        meta.content = project.seoDescription;
+        return () => {
+          if (created) meta.remove();
+          else if (previous !== null) meta.content = previous;
+        };
+      }
     } else {
       document.title = 'Project Not Found — Gyan CineArt';
     }
@@ -211,7 +515,21 @@ export default function ProjectCaseStudyPage() {
     );
   }
 
-  const paragraphs = Array.isArray(project.description) ? project.description : [project.description];
+  const sections = (Array.isArray(project.sections) ? project.sections : buildLegacySections(project))
+    .filter((section) => section && section.enabled !== false && !sectionIsEmpty(section))
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+  const mainSections = sections.filter((section) => section.placement !== 'sidebar');
+  const sidebarSections = sections.filter((section) => section.placement === 'sidebar');
+
+  const specItems = [
+    { label: 'DIRECTOR', value: project.director },
+    { label: 'PRODUCER / STUDIO', value: project.producer },
+    { label: 'LOCATION / REGION', value: project.location },
+    { label: 'CAMERA & OPTICS', value: project.cameraOptics },
+    { label: 'PRODUCTION DATE', value: project.productionDate },
+    { label: 'CLIENT / BRAND', value: project.clientBrand },
+  ].filter((item) => item.value);
 
   return (
     <main className="project-study-page">
@@ -233,6 +551,7 @@ export default function ProjectCaseStudyPage() {
             {project.year && <span className="project-study__pill">{project.year}</span>}
             {project.runtime && <span className="project-study__pill">{project.runtime}</span>}
             {project.location && <span className="project-study__pill">{project.location}</span>}
+            {project.status && <span className="project-study__pill">{project.status}</span>}
           </div>
 
           <h1 className="cinema-heading project-study__title">
@@ -252,7 +571,7 @@ export default function ProjectCaseStudyPage() {
               <button
                 type="button"
                 className="btn-cinema-outline"
-                onClick={() => setShowTrailer(true)}
+                onClick={() => setActiveVideo({ ...videoSource, title: project.title })}
               >
                 <Icons.Play />
                 <span>WATCH PREVIEW REEL</span>
@@ -280,143 +599,41 @@ export default function ProjectCaseStudyPage() {
         )}
 
         {/* 3. Specs Slate Ribbon */}
-        <div className="project-study__specs-ribbon" aria-label="Production Specifications">
-          {project.director && (
-            <div className="spec-ribbon__item">
-              <span className="spec-ribbon__lbl">DIRECTOR</span>
-              <span className="spec-ribbon__val">{project.director}</span>
-            </div>
-          )}
-          {project.producer && (
-            <div className="spec-ribbon__item">
-              <span className="spec-ribbon__lbl">PRODUCER / STUDIO</span>
-              <span className="spec-ribbon__val">{project.producer}</span>
-            </div>
-          )}
-          {project.location && (
-            <div className="spec-ribbon__item">
-              <span className="spec-ribbon__lbl">LOCATION / REGION</span>
-              <span className="spec-ribbon__val">{project.location}</span>
-            </div>
-          )}
-          {project.cameraOptics && (
-            <div className="spec-ribbon__item">
-              <span className="spec-ribbon__lbl">CAMERA &amp; OPTICS</span>
-              <span className="spec-ribbon__val">{project.cameraOptics}</span>
-            </div>
-          )}
-        </div>
+        {specItems.length > 0 && (
+          <div className="project-study__specs-ribbon" aria-label="Production Specifications">
+            {specItems.map((item) => (
+              <div key={item.label} className="spec-ribbon__item">
+                <span className="spec-ribbon__lbl">{item.label}</span>
+                <span className="spec-ribbon__val">{item.value}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* 4. Editorial Content Grid (Main Story + Sidebar) */}
         <div className="project-study__layout-grid">
           {/* Main Column */}
           <div className="project-study__main-col">
-            {/* Narrative Overview */}
-            <section className="project-study__section" aria-label="Narrative Overview">
-              <div className="project-study__section-header">
-                <span className="section-eyebrow">NARRATIVE SYNOPSIS &amp; VISION</span>
-                <h2 className="project-study__section-title">PROJECT OVERVIEW</h2>
-              </div>
-              <div className="project-study__narrative">
-                {paragraphs.map((p, idx) => (
-                  <p key={idx} className={`narrative-paragraph ${idx === 0 ? 'narrative-lead' : ''}`}>
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </section>
-
-            {/* Directorial & Technical Execution */}
-            {project.highlights && project.highlights.length > 0 && (
-              <section className="project-study__section" aria-label="Directorial & Technical Execution">
-                <div className="project-study__section-header">
-                  <span className="section-eyebrow">ON-SET DISCIPLINE</span>
-                  <h2 className="project-study__section-title">TECHNICAL &amp; FIELD EXECUTION</h2>
-                </div>
-                <div className="project-study__highlights">
-                  {project.highlights.map((h, i) => (
-                    <div key={i} className="highlight-row">
-                      <span className="highlight-spark">✦</span>
-                      <span className="highlight-text">{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Behind The Scenes Gallery */}
-            {btsList.length > 0 && (
-              <section className="project-study__section" aria-label="Behind the Scenes Field Photography">
-                <div className="project-study__section-header">
-                  <span className="section-eyebrow">FIELD DOCUMENTATION</span>
-                  <h2 className="project-study__section-title">BEHIND THE SCENES STILLS</h2>
-                </div>
-                <div className="project-study__bts-grid">
-                  {btsList.map((item, btsIdx) => (
-                    <figure
-                      key={btsIdx}
-                      className="bts-card"
-                      onClick={() => setActivePhotoIndex(btsIdx)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setActivePhotoIndex(btsIdx);
-                        }
-                      }}
-                      aria-label={`View photo ${btsIdx + 1} of ${btsList.length}: ${item.caption || project.title}`}
-                    >
-                      <div className="bts-card__img-wrap">
-                        <ProjectImage
-                          src={item.src}
-                          alt={item.caption || `${project.title} Behind The Scenes`}
-                          loading="lazy"
-                          decoding="async"
-                          className="bts-card__img"
-                        />
-                        <div className="bts-card__overlay">
-                          <span className="bts-card__zoom-hint">Enlarge ↗</span>
-                        </div>
-                      </div>
-                      {item.caption && (
-                        <figcaption className="bts-card__caption">
-                          {item.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  ))}
-                </div>
-              </section>
-            )}
+            {mainSections.map((section, index) => (
+              <MainSection
+                key={`${section.id}-${index}`}
+                section={section}
+                onOpenGallery={openGallery}
+                onPlayVideo={setActiveVideo}
+              />
+            ))}
           </div>
 
           {/* Sidebar Column */}
           <aside className="project-study__sidebar">
-            {/* Critical Acclaim Card */}
-            {project.impact && (
-              <div className="sidebar-card sidebar-card--impact">
-                <div className="sidebar-card__header">
-                  <span className="sidebar-icon"><Icons.Trophy /></span>
-                  <span className="sidebar-card__title">INDUSTRY ACCLAIM</span>
-                </div>
-                <p className="sidebar-impact__text">{project.impact}</p>
-              </div>
-            )}
-
-            {/* Production Tools & Standards */}
-            {project.tools && project.tools.length > 0 && (
-              <div className="sidebar-card">
-                <div className="sidebar-card__header">
-                  <span className="sidebar-card__title">PRODUCTION STANDARDS</span>
-                </div>
-                <div className="sidebar-tools__pills">
-                  {project.tools.map((t) => (
-                    <span key={t} className="sidebar-tool-pill">{t}</span>
-                  ))}
-                </div>
-              </div>
-            )}
+            {sidebarSections.map((section, index) => (
+              <SidebarSection
+                key={`${section.id}-${index}`}
+                section={section}
+                onOpenGallery={openGallery}
+                onPlayVideo={setActiveVideo}
+              />
+            ))}
 
             {/* Quick Contact Card */}
             <div className="sidebar-card sidebar-card--inquiry">
@@ -463,29 +680,29 @@ export default function ProjectCaseStudyPage() {
       </div>
 
       {/* Lightbox Modal */}
-      {activePhotoIndex !== null && btsList.length > 0 && (
+      {lightbox && lightbox.images.length > 0 && (
         <div
           className="bts-lightbox-overlay"
-          onClick={() => setActivePhotoIndex(null)}
+          onClick={() => setLightbox(null)}
           role="dialog"
           aria-modal="true"
-          aria-label="Behind the scenes photograph preview"
+          aria-label="Project photograph preview"
         >
           <div className="bts-lightbox-content" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="bts-lightbox-close"
-              onClick={() => setActivePhotoIndex(null)}
+              onClick={() => setLightbox(null)}
               aria-label="Close photo preview"
             >
               <Icons.Close />
             </button>
 
-            {btsList.length > 1 && (
+            {lightbox.images.length > 1 && (
               <button
                 type="button"
                 className="bts-lightbox-nav bts-lightbox-nav--prev"
-                onClick={handlePrevPhoto}
+                onClick={(e) => { e.stopPropagation(); moveLightbox(-1); }}
                 aria-label="Previous image"
               >
                 <Icons.ChevronLeft />
@@ -494,17 +711,17 @@ export default function ProjectCaseStudyPage() {
 
             <div className="bts-lightbox-img-wrap">
               <ProjectImage
-                src={btsList[activePhotoIndex].src}
-                alt={btsList[activePhotoIndex].caption || project.title}
+                src={lightbox.images[lightbox.index].src}
+                alt={lightbox.images[lightbox.index].alt || lightbox.images[lightbox.index].caption || project.title}
                 className="bts-lightbox-img"
               />
             </div>
 
-            {btsList.length > 1 && (
+            {lightbox.images.length > 1 && (
               <button
                 type="button"
                 className="bts-lightbox-nav bts-lightbox-nav--next"
-                onClick={handleNextPhoto}
+                onClick={(e) => { e.stopPropagation(); moveLightbox(1); }}
                 aria-label="Next image"
               >
                 <Icons.ChevronRight />
@@ -513,49 +730,49 @@ export default function ProjectCaseStudyPage() {
 
             <div className="bts-lightbox-caption-bar">
               <span className="bts-lightbox-counter">
-                {activePhotoIndex + 1} / {btsList.length}
+                {lightbox.index + 1} / {lightbox.images.length}
               </span>
               <p className="bts-lightbox-caption-text">
-                {btsList[activePhotoIndex].caption || `${project.title} Production Still`}
+                {lightbox.images[lightbox.index].caption || `${project.title} Production Still`}
               </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* Trailer Modal — Plays ANY YouTube, Vimeo, or Direct Video link */}
-      {showTrailer && (
+      {/* Video Modal — Plays ANY YouTube, Vimeo, or Direct Video link */}
+      {activeVideo && (
         <div
           className="trailer-modal-overlay"
-          onClick={() => setShowTrailer(false)}
+          onClick={() => setActiveVideo(null)}
           role="dialog"
           aria-modal="true"
-          aria-label="Cinematic trailer preview"
+          aria-label="Cinematic video preview"
         >
           <div className="trailer-modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="trailer-modal-header">
               <span className="trailer-modal-badge">
-                {project.category || 'CINEMATIC PREVIEW'}
+                {activeVideo.title || project.category || 'CINEMATIC PREVIEW'}
               </span>
 
               <div className="trailer-header-actions">
-                {videoSource?.directUrl && (
+                {activeVideo.directUrl && (
                   <a
-                    href={videoSource.directUrl}
+                    href={activeVideo.directUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="trailer-external-link"
-                    title={`Watch directly on ${videoSource.platformName || 'external platform'}`}
+                    title={`Watch directly on ${activeVideo.platformName || 'external platform'}`}
                   >
-                    <span>Watch on {videoSource.platformName || 'YouTube'}</span>
+                    <span>Watch on {activeVideo.platformName || 'YouTube'}</span>
                     <span className="external-arrow">↗</span>
                   </a>
                 )}
                 <button
                   type="button"
                   className="trailer-modal-close"
-                  onClick={() => setShowTrailer(false)}
-                  aria-label="Close trailer"
+                  onClick={() => setActiveVideo(null)}
+                  aria-label="Close video"
                 >
                   <Icons.Close />
                 </button>
@@ -563,28 +780,26 @@ export default function ProjectCaseStudyPage() {
             </div>
 
             <div className="trailer-player-wrap">
-              {videoSource ? (
-                videoSource.type === 'video' ? (
-                  <video
-                    controls
-                    autoPlay
-                    playsInline
-                    preload="none"
-                    className="trailer-direct-video"
-                  >
-                    <source src={videoSource.src} type={videoSource.mimeType || 'video/mp4'} />
-                    Your browser does not support the video tag.
-                  </video>
-                ) : (
-                  <iframe
-                    src={videoSource.src}
-                    title={`${project.title} — Official Trailer`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="trailer-player-iframe"
-                  />
-                )
-              ) : null}
+              {activeVideo.type === 'video' ? (
+                <video
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="none"
+                  className="trailer-direct-video"
+                >
+                  <source src={activeVideo.src} type={activeVideo.mimeType || 'video/mp4'} />
+                  Your browser does not support the video tag.
+                </video>
+              ) : (
+                <iframe
+                  src={activeVideo.src}
+                  title={`${activeVideo.title || project.title} — Video`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="trailer-player-iframe"
+                />
+              )}
             </div>
           </div>
         </div>
