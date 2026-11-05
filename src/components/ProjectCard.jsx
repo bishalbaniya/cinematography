@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
+import ProjectImage from './ProjectImage';
 import './ProjectCard.css';
 
 export default function ProjectCard({ project, idx = 0, reverse }) {
@@ -16,7 +17,7 @@ export default function ProjectCard({ project, idx = 0, reverse }) {
   return (
     <article
       ref={ref}
-      className={`portfolio-card cinematic-card ${isReverse ? 'portfolio-card--reverse' : ''} ${visible ? 'portfolio-card--visible' : ''}`}
+      className={`portfolio-card cinematic-card ${project.image ? '' : 'portfolio-card--no-image'} ${isReverse ? 'portfolio-card--reverse' : ''} ${visible ? 'portfolio-card--visible' : ''}`}
       style={{ transitionDelay: visible ? `${0.08 + (idx % 2) * 0.16}s` : '0s' }}
       onClick={handleOpenProject}
       role="button"
@@ -30,20 +31,23 @@ export default function ProjectCard({ project, idx = 0, reverse }) {
       aria-label={`View full case study of ${project.title}`}
     >
       {/* Visual Media Column */}
-      <div className="portfolio-card__visual">
-        <div className="portfolio-card__image-wrap">
-          <img
-            src={project.image}
-            alt={project.alt || project.title}
-            className="portfolio-card__image"
-            style={{ objectPosition: project.imagePosition || (project.id === 'prakash' ? 'top center' : 'center') }}
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="portfolio-card__overlay" />
-          <span className="portfolio-card__role-badge">{project.tag || 'Feature Film'}</span>
+      {project.image && (
+        <div className="portfolio-card__visual">
+          <div className="portfolio-card__image-wrap">
+            <ProjectImage
+              src={project.image}
+              alt={project.alt || project.title}
+              className="portfolio-card__image"
+              style={{ objectPosition: project.imagePosition || (project.id === 'prakash' ? 'top center' : 'center') }}
+              loading="lazy"
+              decoding="async"
+              useFallback={false}
+            />
+            <div className="portfolio-card__overlay" />
+            <span className="portfolio-card__role-badge">{project.tag || 'Feature Film'}</span>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Details Column */}
       <div className="portfolio-card__body">

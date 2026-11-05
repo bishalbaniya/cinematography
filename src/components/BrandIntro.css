@@ -96,9 +96,35 @@
 
 /* ─── Responsive ───────────────────── */
 @media (max-width: 900px) {
+  .brand-intro {
+    padding: 2.25rem 0;
+  }
+  .brand-intro__content {
+    margin-bottom: 2rem;
+  }
   .brand-intro__values {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1rem;
     max-width: 560px;
+  }
+  .brand-intro__value {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 1.35rem 1.4rem;
+    box-shadow: none;
+  }
+  .brand-intro__value-title {
+    font-size: 1.1rem;
+    color: var(--text-white);
+  }
+  .brand-intro__value-tagline {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+  .brand-intro__value-desc {
+    font-size: 0.94rem;
+    line-height: 1.6;
   }
 }

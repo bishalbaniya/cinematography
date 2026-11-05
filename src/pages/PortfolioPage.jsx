@@ -1,56 +1,10 @@
 import { useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import { useInView } from '../hooks/useAnimations';
 import ProjectCard from '../components/ProjectCard';
+import PortfolioGridCard from '../components/PortfolioGridCard';
 import './PortfolioPage.css';
-
-function PortfolioGridCardItem({ project, idx }) {
-  const [ref, visible] = useInView();
-  const navigate = useNavigate();
-
-  const handleOpenGridProject = () => {
-    sessionStorage.setItem('portfolio_scroll_pos', String(window.scrollY));
-    navigate(`/portfolio/${project.id}`);
-  };
-
-  return (
-    <article
-      ref={ref}
-      className={`portfolio-grid-card ${visible ? 'portfolio-grid-card--visible' : ''}`}
-      style={{ transitionDelay: visible ? `${0.08 + (idx % 2) * 0.16}s` : '0s' }}
-      onClick={handleOpenGridProject}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleOpenGridProject();
-        }
-      }}
-      aria-label={`View case study: ${project.title}`}
-    >
-      <div className="portfolio-grid-card__visual">
-        <img
-          src={project.image}
-          alt={project.alt}
-          className="portfolio-grid-card__image"
-          style={{ objectPosition: project.imagePosition || 'center' }}
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="portfolio-grid-card__overlay" />
-        <span className="portfolio-grid-card__tag">{project.tag}</span>
-      </div>
-      <div className="portfolio-grid-card__body">
-        <span className="portfolio-grid-card__meta">{project.year} · {project.category}</span>
-        <h2 className="portfolio-grid-card__title">{project.title}</h2>
-        <p className="portfolio-grid-card__role">{project.role}</p>
-        <span className="portfolio-grid-card__cta">View Case Study →</span>
-      </div>
-    </article>
-  );
-}
 
 export default function PortfolioPage() {
   const { siteData } = useSiteData();
@@ -122,7 +76,7 @@ export default function PortfolioPage() {
           {/* Phone Compact View */}
           <div className="portfolio-showcase-grid portfolio-showcase-grid--grid portfolio-showcase--mobile">
             {projects.map((project, idx) => (
-              <PortfolioGridCardItem key={`mob-${project.id}`} project={project} idx={idx} />
+              <PortfolioGridCard key={`mob-${project.id}`} project={project} idx={idx} />
             ))}
           </div>
         </div>

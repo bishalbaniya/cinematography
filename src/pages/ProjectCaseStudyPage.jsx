@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
+import ProjectImage from '../components/ProjectImage';
 import './ProjectCaseStudyPage.css';
 
 const Icons = {
@@ -261,20 +262,22 @@ export default function ProjectCaseStudyPage() {
         </header>
 
         {/* 2. Expansive Cinematic Media Banner */}
-        <div className="project-study__media-frame">
-          <img
-            src={project.image}
-            alt={project.alt || project.title}
-            className="project-study__media-img"
-            style={{ objectPosition: project.imagePosition || 'center' }}
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="project-study__media-overlay" />
-          <div className="project-study__media-badge">
-            <span>{project.tag || project.category}</span>
+        {project.image && (
+          <div className="project-study__media-frame">
+            <ProjectImage
+              src={project.image}
+              alt={project.alt || project.title}
+              className="project-study__media-img"
+              style={{ objectPosition: project.imagePosition || 'center' }}
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div className="project-study__media-overlay" />
+            <div className="project-study__media-badge">
+              <span>{project.tag || project.category}</span>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* 3. Specs Slate Ribbon */}
         <div className="project-study__specs-ribbon" aria-label="Production Specifications">
@@ -365,7 +368,7 @@ export default function ProjectCaseStudyPage() {
                       aria-label={`View photo ${btsIdx + 1} of ${btsList.length}: ${item.caption || project.title}`}
                     >
                       <div className="bts-card__img-wrap">
-                        <img
+                        <ProjectImage
                           src={item.src}
                           alt={item.caption || `${project.title} Behind The Scenes`}
                           loading="lazy"
@@ -490,7 +493,7 @@ export default function ProjectCaseStudyPage() {
             )}
 
             <div className="bts-lightbox-img-wrap">
-              <img
+              <ProjectImage
                 src={btsList[activePhotoIndex].src}
                 alt={btsList[activePhotoIndex].caption || project.title}
                 className="bts-lightbox-img"

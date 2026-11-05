@@ -1,6 +1,6 @@
-/* ═══════════════════════════════════════
+/* ═══════════════════════════════════════════════════════
    Project Showcase Section
-   ═══════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════ */
 
 .project-showcase {
   position: relative;
@@ -40,8 +40,31 @@
 .project-showcase__list {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 3.5rem;
   margin-bottom: 3.5rem;
+}
+
+/* ─── Desktop vs Mobile Showcase Switch ──────────────── */
+.project-showcase--desktop {
+  display: flex;
+}
+
+.project-showcase--mobile {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .project-showcase--desktop {
+    display: none !important;
+  }
+  .project-showcase--mobile {
+    display: grid !important;
+  }
+  .project-showcase__grid-mobile {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
 }
 
 .project-showcase__cta-wrap {

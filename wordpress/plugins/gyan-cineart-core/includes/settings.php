@@ -19,6 +19,29 @@ function gyan_register_site_settings() {
 }
 add_action( 'admin_init', 'gyan_register_site_settings' );
 
+/**
+ * One-time repair for settings saved before $_POST was unslashed.
+ * Removes accumulated backslashes before quotes, e.g. \" and \'.
+ */
+function gyan_strip_escaped_quotes( $value ) {
+    if ( is_array( $value ) ) {
+        return array_map( 'gyan_strip_escaped_quotes', $value );
+    }
+    return is_string( $value ) ? preg_replace( '/\\\\+(["\'])/', '$1', $value ) : $value;
+}
+
+function gyan_repair_slashed_settings() {
+    if ( get_option( 'gyan_cineart_settings_repaired' ) ) {
+        return;
+    }
+    $settings = get_option( 'gyan_cineart_settings', array() );
+    if ( is_array( $settings ) && ! empty( $settings ) ) {
+        update_option( 'gyan_cineart_settings', gyan_strip_escaped_quotes( $settings ) );
+    }
+    update_option( 'gyan_cineart_settings_repaired', 1 );
+}
+add_action( 'init', 'gyan_repair_slashed_settings' );
+
 function gyan_sanitize_settings( $input ) {
     if ( ! is_array( $input ) ) {
         return array();
@@ -51,6 +74,8 @@ function gyan_render_settings_page() {
     }
 
     if ( isset( $_POST['gyan_save_settings'] ) && check_admin_referer( 'gyan_settings_verify' ) ) {
+        // WordPress slashes $_POST; unslash once so quotes are not escaped on every save.
+        $_POST = wp_unslash( $_POST );
         $existing = get_option( 'gyan_cineart_settings', array() );
 
         // 1. Hero Image handling

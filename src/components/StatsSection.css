@@ -60,13 +60,25 @@
   .stats-bar__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem 2rem;
+    gap: 2.25rem 2rem;
   }
 }
 
 @media (max-width: 560px) {
+  .stats-bar {
+    padding-top: 2.25rem;
+    padding-bottom: 1.5rem;
+  }
   .stats-bar__grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2x2 on mobile */
+    gap: 1.75rem 1.25rem;
+  }
+  .stats-bar__value {
+    font-size: 2.4rem;
+  }
+  .stats-bar__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
   }
 }

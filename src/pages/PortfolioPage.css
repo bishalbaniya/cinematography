@@ -128,7 +128,7 @@
 .portfolio-showcase-grid {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 3.5rem;
   background: transparent;
 }
 
@@ -178,6 +178,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  background: var(--bg-surface);
 }
 
 .portfolio-grid-card__image {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import ProjectCard from './ProjectCard';
+import PortfolioGridCard from './PortfolioGridCard';
 import './ProjectShowcase.css';
 
 export default function ProjectShowcase() {
@@ -21,10 +22,22 @@ export default function ProjectShowcase() {
           </p>
         </div>
 
-        <div className="project-showcase__list">
+        {/* Desktop View: Full ProjectCard */}
+        <div className="project-showcase__list project-showcase--desktop">
           {featuredProjects.map((project, i) => (
             <ProjectCard
-              key={project.id}
+              key={`desk-${project.id}`}
+              project={project}
+              idx={i}
+            />
+          ))}
+        </div>
+
+        {/* Mobile View: Compact PortfolioGridCard (same card as portfolio on mobile) */}
+        <div className="project-showcase__grid-mobile project-showcase--mobile">
+          {featuredProjects.map((project, i) => (
+            <PortfolioGridCard
+              key={`mob-${project.id}`}
               project={project}
               idx={i}
             />
