@@ -1,0 +1,89 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: gyan-cineart-prod-mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:?set DB_NAME}
+      MYSQL_USER: ${DB_USER:?set DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD}
+    volumes:
+      - gyan_cineart_prod_mariadb_data:/var/lib/mysql
+    networks:
+      - gyan_cineart_prod_network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  wordpress:
+    image: wordpress:6.7-php8.2-apache
+    container_name: gyan-cineart-prod-wordpress
+    restart: unless-stopped
+    ports:
+      - "${WORDPRESS_BIND_IP:-127.0.0.1}:${WORDPRESS_PORT:-3201}:80"
+    environment:
+      WORDPRESS_DB_HOST: mariadb:3306
+      WORDPRESS_DB_NAME: ${DB_NAME:?set DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER:?set DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: "0"
+      WORDPRESS_CONFIG_EXTRA: |
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $$_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) {
+            $$_SERVER['HTTPS'] = 'on';
+        }
+        if ( isset( $$_SERVER['HTTP_X_FORWARDED_HOST'] ) ) {
+            $$_SERVER['HTTP_HOST'] = $$_SERVER['HTTP_X_FORWARDED_HOST'];
+        }
+        define( 'WP_HOME', '${WORDPRESS_URL:?set WORDPRESS_URL}' );
+        define( 'WP_SITEURL', '${WORDPRESS_URL:?set WORDPRESS_URL}' );
+        define( 'DISALLOW_FILE_EDIT', true );
+        define( 'WP_AUTO_UPDATE_CORE', 'minor' );
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    volumes:
+      - gyan_cineart_prod_wp_data:/var/www/html
+      - ./wordpress/plugins/gyan-cineart-core:/var/www/html/wp-content/plugins/gyan-cineart-core:ro
+      - ./wordpress/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+    networks:
+      - gyan_cineart_prod_network
+
+  wpcli:
+    image: wordpress:cli-php8.2
+    container_name: gyan-cineart-prod-wpcli
+    user: "33:33"
+    restart: "no"
+    entrypoint: ["wp"]
+    environment:
+      WORDPRESS_DB_HOST: mariadb:3306
+      WORDPRESS_DB_NAME: ${DB_NAME:?set DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER:?set DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - gyan_cineart_prod_wp_data:/var/www/html
+      - ./wordpress/plugins/gyan-cineart-core:/var/www/html/wp-content/plugins/gyan-cineart-core:ro
+      - ./wordpress/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+      - ./wordpress:/workspace/wordpress:ro
+    networks:
+      - gyan_cineart_prod_network
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+
+volumes:
+  gyan_cineart_prod_mariadb_data:
+    name: gyan_cineart_prod_mariadb_data
+  gyan_cineart_prod_wp_data:
+    name: gyan_cineart_prod_wp_data
+
+networks:
+  gyan_cineart_prod_network:
+    name: gyan_cineart_prod_network
+    driver: bridge

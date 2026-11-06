@@ -13,5 +13,6 @@ dist-ssr
 
 # WordPress & Docker Local
 .env
+.env.production.docker
 *.sql
 *.sql.gz
