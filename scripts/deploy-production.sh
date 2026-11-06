@@ -22,7 +22,6 @@ gzip -t "$backup_file"
 chmod 640 "$backup_file"
 
 cp "$stage/docker-compose.production.yml" "$app_path/docker-compose.production.yml"
-rm -rf "$app_path/wordpress"
 mkdir -p "$app_path/wordpress"
 cp -r "$stage/wordpress/." "$app_path/wordpress/"
 
