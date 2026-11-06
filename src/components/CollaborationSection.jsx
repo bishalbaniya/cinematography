@@ -1,6 +1,7 @@
 import { useInView } from '../hooks/useAnimations';
 import { useSiteData } from '../context/useSiteData';
 import './CollaborationSection.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 export default function CollaborationSection() {
   const { siteData } = useSiteData();
@@ -34,11 +35,12 @@ export default function CollaborationSection() {
 
         <div className="collab__image-wrap">
           <img
-            src={collaboration.image}
+            src={collaboration.image || FALLBACK_IMAGE}
             alt={collaboration.imageAlt}
             className="collab__img"
             loading="lazy"
             decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
           />
           {/* Decorative overlay with location route badge */}
           <div className="collab__image-overlay">

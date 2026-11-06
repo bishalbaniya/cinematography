@@ -357,8 +357,7 @@ ul, ol {
 
   .btn-gold-primary:hover,
   .btn-gold-outline:hover,
-  .service-card:hover,
-  .service-card:hover .service-card__icon,
+  .sp-card:hover,
   .project-card:hover,
   .project-card:hover .project-card__img,
   .collab__location:hover,

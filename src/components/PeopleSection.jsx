@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
 import { useSiteData } from '../context/useSiteData';
 import './PeopleSection.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 function PersonCard({ person, reverse = false, index = 0 }) {
   const [ref, visible] = useInView();
@@ -32,11 +33,12 @@ function PersonCard({ person, reverse = false, index = 0 }) {
       <div className="person-card__visual">
         <div className="person-card__image-container">
           <img
-            src={person.image}
+            src={person.image || FALLBACK_IMAGE}
             alt={person.alt || person.name}
             className="person-card__img"
             loading="lazy"
             decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
           />
           <div className="person-card__image-overlay" />
         </div>
@@ -112,11 +114,12 @@ function PersonMiniCard({ person, index = 0 }) {
     >
       <div className="person-mini-card__image-wrap">
         <img
-          src={person.image}
+          src={person.image || FALLBACK_IMAGE}
           alt={person.alt || person.name}
           className="person-mini-card__img"
           loading="lazy"
           decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
         />
         <div className="person-mini-card__hover-bar" />
       </div>

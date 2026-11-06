@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import { useInView } from '../hooks/useAnimations';
 import './BlogPage.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 export default function BlogPage() {
   const { siteData } = useSiteData();
@@ -58,12 +59,13 @@ export default function BlogPage() {
             >
               <div className="featured-card__media">
                 <img
-                  src={featured.image}
-                  alt={featured.title}
+                  src={featured.image || FALLBACK_IMAGE}
+                  alt={featured.alt || featured.title}
                   className="featured-card__img"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
                 />
               </div>
 
@@ -121,11 +123,12 @@ export default function BlogPage() {
                 >
                   <div className="story-card__media">
                     <img
-                      src={article.image}
-                      alt={article.title}
+                      src={article.image || FALLBACK_IMAGE}
+                      alt={article.alt || article.title}
                       className="story-card__img"
                       loading="lazy"
                       decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
                     />
                   </div>
 

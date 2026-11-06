@@ -49,6 +49,45 @@ add_action( 'rest_api_init', 'gyan_register_rest_routes' );
  */
 function gyan_rest_get_settings() {
     $settings = get_option( 'gyan_cineart_settings', array() );
+
+    // Prefer WordPress Media Library attachments. Never point the frontend at
+    // image paths that only existed in the old React public directory.
+    if ( ! isset( $settings['hero'] ) || ! is_array( $settings['hero'] ) ) {
+        $settings['hero'] = array();
+    }
+    $hero_id = absint( $settings['hero']['imageId'] ?? 0 );
+    $hero_url = $hero_id ? wp_get_attachment_image_url( $hero_id, 'full' ) : false;
+    if ( ! $hero_url ) {
+        $existing_hero = $settings['hero']['image'] ?? '';
+        $hero_url = ( is_string( $existing_hero ) && preg_match( '#^https?://#i', $existing_hero ) )
+            ? esc_url_raw( $existing_hero )
+            : gyan_fallback_image_url();
+    }
+    $settings['hero']['image'] = $hero_url;
+    $settings['hero']['imageAvif'] = '';
+    $settings['hero']['srcsetWebp'] = '';
+    $settings['hero']['srcsetAvif'] = '';
+
+    if ( isset( $settings['brand'] ) && is_array( $settings['brand'] ) ) {
+        $logo_id = absint( $settings['brand']['logoId'] ?? 0 );
+        $logo_url = $logo_id ? wp_get_attachment_image_url( $logo_id, 'full' ) : false;
+        if ( $logo_url ) {
+            $settings['brand']['logo'] = $logo_url;
+        } elseif ( empty( $settings['brand']['logo'] ) || strpos( (string) $settings['brand']['logo'], '/images/' ) === 0 ) {
+            $settings['brand']['logo'] = gyan_fallback_image_url();
+        }
+    }
+
+    if ( isset( $settings['collaboration'] ) && is_array( $settings['collaboration'] ) ) {
+        $collab_id = absint( $settings['collaboration']['imageId'] ?? 0 );
+        $collab_url = $collab_id ? wp_get_attachment_image_url( $collab_id, 'full' ) : false;
+        if ( $collab_url ) {
+            $settings['collaboration']['image'] = $collab_url;
+        } elseif ( empty( $settings['collaboration']['image'] ) || strpos( (string) $settings['collaboration']['image'], '/images/' ) === 0 ) {
+            $settings['collaboration']['image'] = gyan_fallback_image_url();
+        }
+    }
+
     return rest_ensure_response( $settings );
 }
 
@@ -67,6 +106,10 @@ function gyan_rest_update_settings( WP_REST_Request $request ) {
 /**
  * Helper to get featured image url or meta image
  */
+function gyan_fallback_image_url() {
+    return GYAN_CORE_URL . 'assets/fallback-cinema.svg';
+}
+
 function gyan_get_post_image_url( $post_id, $meta_key = '' ) {
     $thumbnail_id = get_post_thumbnail_id( $post_id );
     if ( $thumbnail_id ) {
@@ -77,11 +120,28 @@ function gyan_get_post_image_url( $post_id, $meta_key = '' ) {
     }
     if ( $meta_key ) {
         $meta = get_post_meta( $post_id, $meta_key, true );
-        if ( ! empty( $meta ) ) {
-            return $meta;
+        if ( is_string( $meta ) && filter_var( $meta, FILTER_VALIDATE_URL ) && in_array( strtolower( (string) wp_parse_url( $meta, PHP_URL_SCHEME ) ), array( 'http', 'https' ), true ) ) {
+            return esc_url_raw( $meta );
         }
     }
-    return '';
+    return gyan_fallback_image_url();
+}
+
+function gyan_get_post_image_alt( $post_id, $fallback = '' ) {
+    $custom_alt = get_post_meta( $post_id, 'alt_text', true );
+    if ( is_string( $custom_alt ) && '' !== trim( $custom_alt ) ) {
+        return sanitize_text_field( $custom_alt );
+    }
+
+    $thumbnail_id = get_post_thumbnail_id( $post_id );
+    if ( $thumbnail_id ) {
+        $media_alt = get_post_meta( $thumbnail_id, '_wp_attachment_image_alt', true );
+        if ( is_string( $media_alt ) && '' !== trim( $media_alt ) ) {
+            return sanitize_text_field( $media_alt );
+        }
+    }
+
+    return $fallback ? sanitize_text_field( $fallback ) : '';
 }
 
 /**
@@ -138,11 +198,7 @@ add_filter( 'rest_prepare_projects', function( $response, $post, $request ) {
         return isset( $meta[$k][0] ) ? maybe_unserialize( $meta[$k][0] ) : $d;
     };
 
-    $imageUrl = gyan_get_post_image_url( $post_id );
-    if ( empty( $imageUrl ) ) {
-        $imageUrl = $get_m( 'image_url', '/images/hero.webp' );
-    }
-
+    $imageUrl = gyan_get_post_image_url( $post_id, 'image_url' );
     // Build BTS Gallery from attachment data or fallback to legacy array
     $bts_gallery = gyan_get_project_gallery( $post_id );
 
@@ -239,10 +295,10 @@ add_filter( 'rest_prepare_projects', function( $response, $post, $request ) {
         'btsGallery'        => $bts_gallery,
         'image'             => $imageUrl,
         'imagePosition'     => $get_m( 'image_position', 'center' ),
-        'alt'               => $get_m( 'alt_text', get_the_title( $post_id ) ),
+        'alt'               => gyan_get_post_image_alt( $post_id, get_the_title( $post_id ) ),
         'link'              => '/portfolio',
         'featured'          => (bool) $get_m( 'featured', 1 ),
-        'displayOrder'      => (int) $get_m( 'display_order', 1 ),
+        'displayOrder'      => (int) $get_m( 'display_order', 999 ),
     );
 
     $data['normalized'] = $normalized;
@@ -262,11 +318,7 @@ add_filter( 'rest_prepare_people', function( $response, $post, $request ) {
         return isset( $meta[$k][0] ) ? maybe_unserialize( $meta[$k][0] ) : $d;
     };
 
-    $imageUrl = gyan_get_post_image_url( $post_id );
-    if ( empty( $imageUrl ) ) {
-        $imageUrl = $get_m( 'image_url', '/images/team-gyan.webp' );
-    }
-
+    $imageUrl = gyan_get_post_image_url( $post_id, 'image_url' );
     $labels = gyan_parse_array_field( $get_m( 'labels', '' ) );
     $storytellingThemes = gyan_parse_array_field( $get_m( 'storytelling_themes', '' ) );
     $skillsExpertise = gyan_parse_array_field( $get_m( 'skills_expertise', '' ) );
@@ -282,6 +334,21 @@ add_filter( 'rest_prepare_people', function( $response, $post, $request ) {
     $featureExperience = gyan_parse_object_field( $get_m( 'feature_experience', '' ) );
     $debutWork = gyan_parse_object_field( $get_m( 'debut_work', '' ) );
 
+    // NEW: Profile Highlights
+    $profileHighlights = gyan_parse_array_field( $get_m( 'profile_highlights', '' ) );
+
+    // NEW: Philosophy
+    $philosophy = $get_m( 'philosophy', '' );
+
+    // NEW: Filmography & Active Slate
+    $filmography = gyan_parse_object_field( $get_m( 'filmography', '' ) );
+
+    // NEW: Festival & Industry Honors
+    $festivals = gyan_parse_array_field( $get_m( 'festivals', '' ) );
+
+    // NEW: Breakthrough Work
+    $breakthroughWork = gyan_parse_array_field( $get_m( 'breakthrough_work', '' ) );
+
     $normalized = array(
         'id'                 => $post->post_name,
         'wp_id'              => $post_id,
@@ -292,7 +359,7 @@ add_filter( 'rest_prepare_people', function( $response, $post, $request ) {
         'location'           => $get_m( 'location', 'Sydney, NSW, Australia' ),
         'experience'         => $get_m( 'experience', '10+ Years Experience' ),
         'image'              => $imageUrl,
-        'alt'                => $get_m( 'alt_text', get_the_title( $post_id ) ),
+        'alt'                => gyan_get_post_image_alt( $post_id, get_the_title( $post_id ) ),
         'labels'             => $labels,
         'shortBio'           => $get_m( 'short_bio', ! empty( $paragraphs[0] ) ? $paragraphs[0] : '' ),
         'paragraphs'         => $paragraphs,
@@ -310,8 +377,13 @@ add_filter( 'rest_prepare_people', function( $response, $post, $request ) {
             'portfolio' => $get_m( 'contact_portfolio', '' ),
             'location'  => $get_m( 'contact_location', $get_m( 'location', '' ) ),
         ),
-        'displayOrder'       => (int) $get_m( 'display_order', 1 ),
-        'featured'           => (bool) $get_m( 'featured', 1 ),
+        'displayOrder'       => (int) $get_m( 'display_order', 999 ),
+        // NEW: Structured profile fields
+        'profileHighlights'  => $profileHighlights,
+        'philosophy'         => $philosophy,
+        'filmography'        => $filmography,
+        'festivals'          => $festivals,
+        'breakthroughWork'   => $breakthroughWork,
     );
 
     $data['normalized'] = $normalized;
@@ -344,6 +416,8 @@ add_filter( 'rest_prepare_services', function( $response, $post, $request ) {
         'discipline'    => $get_m( 'discipline', 'Development & Prep' ),
         'category'      => $get_m( 'category', $get_m( 'discipline', '' ) ),
         'title'         => html_entity_decode( get_the_title( $post_id ) ),
+        'image'         => gyan_get_post_image_url( $post_id ),
+        'alt'           => gyan_get_post_image_alt( $post_id, get_the_title( $post_id ) ),
         'tagline'       => $get_m( 'tagline', '' ),
         'description'   => $desc,
         'summary'       => $get_m( 'summary', $desc ),
@@ -351,7 +425,7 @@ add_filter( 'rest_prepare_services', function( $response, $post, $request ) {
         'capabilities'  => ! empty( $capabilities ) ? $capabilities : $highlights,
         'tools'         => $tools,
         'deliveryScope' => $get_m( 'delivery_scope', '' ),
-        'displayOrder'  => (int) $get_m( 'display_order', 1 ),
+        'displayOrder'  => (int) $get_m( 'display_order', 999 ),
         'active'        => (bool) $get_m( 'active', 1 ),
     );
 
@@ -372,11 +446,7 @@ add_filter( 'rest_prepare_post', function( $response, $post, $request ) {
         return isset( $meta[$k][0] ) ? maybe_unserialize( $meta[$k][0] ) : $d;
     };
 
-    $imageUrl = gyan_get_post_image_url( $post_id );
-    if ( empty( $imageUrl ) ) {
-        $imageUrl = $get_m( 'image_url', '/images/prakash-real.webp' );
-    }
-
+    $imageUrl = gyan_get_post_image_url( $post_id, 'image_url' );
     $tags_objects = wp_get_post_tags( $post_id );
     $tags = ! empty( $tags_objects ) ? wp_list_pluck( $tags_objects, 'name' ) : array();
 
@@ -400,7 +470,8 @@ add_filter( 'rest_prepare_post', function( $response, $post, $request ) {
         'authorRole' => $get_m( 'author_role', 'Director of Photography' ),
         'excerpt'    => ! empty( $post->post_excerpt ) ? wp_strip_all_tags( $post->post_excerpt ) : wp_trim_words( wp_strip_all_tags( $post->post_content ), 30 ),
         'image'      => $imageUrl,
-        'link'       => '/blog',
+        'alt'        => gyan_get_post_image_alt( $post_id, get_the_title( $post_id ) ),
+        'link'       => '/blog/' . $post->post_name,
         'featured'   => (bool) $get_m( 'featured', 0 ),
         'tags'       => $tags,
         'specs'      => $specs,

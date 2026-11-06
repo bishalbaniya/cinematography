@@ -417,6 +417,17 @@
   color: var(--text-secondary);
 }
 
+/* ─── Breakthrough + Themes Side by Side ──── */
+.person-profile__breakthrough-domains {
+  margin-bottom: 4.5rem;
+}
+
+.breakthrough-domains-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
 /* ─── 4. Domains & Themes Section ─────────── */
 .person-profile__domains-section {
   margin-bottom: 4.5rem;
@@ -530,7 +541,8 @@
     max-width: 380px;
   }
   .person-profile__credits-grid,
-  .domains-grid {
+  .domains-grid,
+  .breakthrough-domains-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import './Footer.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 const socialIcons = {
   Instagram: (
@@ -47,13 +48,14 @@ export default function Footer() {
         <div className="footer__brand">
           <Link to="/" className="footer__logo" aria-label="Gyan CineArt — Home" onClick={handleNavClick('/')}>
             <img
-              src={siteData.brand?.logo || "/images/logo.webp"}
+              src={siteData.brand?.logo || FALLBACK_IMAGE}
               alt={`${siteData.brand?.name || 'Gyan CineArt'} — Film Production Services`}
               className="footer__logo-img"
               width="180"
               height="52"
               loading="lazy"
               decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
             />
           </Link>
           <p className="footer__brand-desc">

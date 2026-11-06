@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import './Hero.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 export default function Hero() {
   const { siteData } = useSiteData();
@@ -12,47 +13,22 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, []);
 
-  const isDefaultHero = !siteData.hero?.image || siteData.hero.image === '/images/hero.webp';
 
   return (
     <section className={`hero ${loaded ? 'hero--loaded' : ''}`} aria-label="Hero">
       {/* Background image with cinematic warm lighting */}
       <div className="hero__bg">
-        {isDefaultHero ? (
-          <picture className="hero__picture">
-            <source
-              type="image/avif"
-              srcSet={siteData.hero.srcsetAvif}
-              sizes="100vw"
-            />
-            <source
-              type="image/webp"
-              srcSet={siteData.hero.srcsetWebp}
-              sizes="100vw"
-            />
-            <img
-              src={siteData.hero.image || '/images/hero.webp'}
-              alt={siteData.hero.alt}
-              className="hero__bg-img"
-              fetchPriority="high"
-              decoding="async"
-              width="1920"
-              height="1280"
-              onLoad={() => setLoaded(true)}
-            />
-          </picture>
-        ) : (
-          <img
-            src={siteData.hero.image}
-            alt={siteData.hero.alt || 'Film production behind the scenes'}
-            className="hero__bg-img"
-            fetchPriority="high"
-            decoding="async"
-            width="1920"
-            height="1280"
-            onLoad={() => setLoaded(true)}
-          />
-        )}
+        <img
+          src={siteData.hero.image || FALLBACK_IMAGE}
+          alt={siteData.hero.alt || 'Film production behind the scenes'}
+          className="hero__bg-img"
+          fetchPriority="high"
+          decoding="async"
+          width="1920"
+          height="1280"
+          onLoad={() => setLoaded(true)}
+          onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
+        />
         <div className="hero__overlay" />
       </div>
 

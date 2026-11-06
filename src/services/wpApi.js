@@ -89,6 +89,17 @@ export async function submitContactMessage(formData) {
 }
 
 /**
+ * Sort by explicit display order, then oldest first so newly added posts
+ * (which default to order 999) land at the bottom rather than the top.
+ */
+function sortByDisplayOrder(a, b) {
+  const orderA = Number(a.displayOrder) || 9999;
+  const orderB = Number(b.displayOrder) || 9999;
+  if (orderA !== orderB) return orderA - orderB;
+  return (Number(a.wp_id) || 0) - (Number(b.wp_id) || 0);
+}
+
+/**
  * Fetch all CMS content concurrently with resilient fallback handling
  */
 export async function fetchAllSiteData(fallbackData) {
@@ -120,23 +131,23 @@ export async function fetchAllSiteData(fallbackData) {
   }
 
   // 2. Projects
-  if (projectsRes.status === 'fulfilled' && Array.isArray(projectsRes.value) && projectsRes.value.length > 0) {
-    merged.projects = [...projectsRes.value].sort((a, b) => (a.displayOrder || 99) - (b.displayOrder || 99));
+  if (projectsRes.status === 'fulfilled' && Array.isArray(projectsRes.value)) {
+    merged.projects = [...projectsRes.value].sort(sortByDisplayOrder);
   }
 
   // 3. People
-  if (peopleRes.status === 'fulfilled' && Array.isArray(peopleRes.value) && peopleRes.value.length > 0) {
-    merged.people = [...peopleRes.value].sort((a, b) => (a.displayOrder || 99) - (b.displayOrder || 99));
+  if (peopleRes.status === 'fulfilled' && Array.isArray(peopleRes.value)) {
+    merged.people = [...peopleRes.value].sort(sortByDisplayOrder);
   }
 
   // 4. Services
-  if (servicesRes.status === 'fulfilled' && Array.isArray(servicesRes.value) && servicesRes.value.length > 0) {
-    merged.services = [...servicesRes.value].sort((a, b) => (a.displayOrder || 99) - (b.displayOrder || 99));
+  if (servicesRes.status === 'fulfilled' && Array.isArray(servicesRes.value)) {
+    merged.services = [...servicesRes.value].sort(sortByDisplayOrder);
   }
 
   // 5. Blog
-  if (postsRes.status === 'fulfilled' && Array.isArray(postsRes.value) && postsRes.value.length > 0) {
-    merged.blog = postsRes.value;
+  if (postsRes.status === 'fulfilled' && Array.isArray(postsRes.value)) {
+    merged.blog = [...postsRes.value].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   }
 
   const isLive = [settingsRes, projectsRes, peopleRes, servicesRes, postsRes].some(

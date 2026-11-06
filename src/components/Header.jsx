@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import { useScrollPosition } from '../hooks/useAnimations';
 import './Header.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 export default function Header() {
   const { siteData } = useSiteData();
@@ -78,12 +79,13 @@ export default function Header() {
             onClick={() => handleNavClick('/')}
           >
             <img
-              src={siteData.brand?.logo || "/images/logo.webp"}
+              src={siteData.brand?.logo || FALLBACK_IMAGE}
               alt={`${siteData.brand?.name || 'Gyan CineArt'} — Film Production Services`}
               className="header__logo-img"
               width="180"
               height="52"
               decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
             />
           </Link>
 

@@ -389,15 +389,15 @@ function gyan_render_sections_metabox( $post ) {
     <div id="gyan-sections-app">
         <p class="description">
             <?php if ( $has_saved ) : ?>
-                <?php _e( 'Reorder sections by dragging the ☰ handle or using the arrows. Disable a section to hide it without deleting its content. Leave the heading empty to render the content without a heading.', 'gyan-cineart-core' ); ?>
+                <?php _e( 'Drag to reorder. Disable a section to hide it.', 'gyan-cineart-core' ); ?>
             <?php else : ?>
-                <?php _e( 'These sections were generated automatically from the existing project fields. Editing and saving this project will store them as managed sections — no content is removed.', 'gyan-cineart-core' ); ?>
+                <?php _e( 'Existing project content is loaded here. Save to manage it as sections.', 'gyan-cineart-core' ); ?>
             <?php endif; ?>
         </p>
 
         <div id="gyan-sections-list"></div>
         <p id="gyan-sections-empty" class="description" style="display:none;">
-            <?php _e( 'No sections yet. Add one below.', 'gyan-cineart-core' ); ?>
+            <?php _e( 'No sections yet.', 'gyan-cineart-core' ); ?>
         </p>
 
         <div class="gyan-sections-add">

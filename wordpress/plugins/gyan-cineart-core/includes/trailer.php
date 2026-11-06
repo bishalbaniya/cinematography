@@ -163,9 +163,9 @@ function gyan_render_trailer_metabox( $post ) {
 
     <div class="gyan-trailer-box">
         <div class="gyan-trailer-notice">
-            <strong><?php _e( 'Trailer & Reel Configuration Instructions:', 'gyan-cineart-core' ); ?></strong>
+            <strong><?php _e( 'Trailer', 'gyan-cineart-core' ); ?></strong>
             <p style="margin: 4px 0 0 0;">
-                <?php _e( 'You can provide either an <strong>External Video URL</strong> (YouTube or Vimeo) or <strong>Upload a Video File</strong> (MP4 / WebM). Both are optional. If an external URL is entered, it takes priority and will be embedded seamlessly. If neither is provided, the trailer button will automatically remain hidden on the project page.', 'gyan-cineart-core' ); ?>
+                <?php _e( 'Add a YouTube/Vimeo link or upload a video. Leave blank to hide the trailer.', 'gyan-cineart-core' ); ?>
             </p>
         </div>
 
@@ -173,10 +173,10 @@ function gyan_render_trailer_metabox( $post ) {
         <div class="gyan-trailer-field-section">
             <h4>
                 <span class="dashicons dashicons-video-alt3" style="color: #2271b1;"></span>
-                <?php _e( 'A. External Video URL (YouTube or Vimeo)', 'gyan-cineart-core' ); ?>
+                <?php _e( 'YouTube / Vimeo URL', 'gyan-cineart-core' ); ?>
             </h4>
             <p class="description" style="margin-bottom: 8px;">
-                <?php _e( 'Paste a standard YouTube or Vimeo link (e.g. <code>https://www.youtube.com/watch?v=...</code>, <code>https://youtu.be/...</code>, or <code>https://vimeo.com/...</code>). The system automatically validates and uses privacy-enhanced playback.', 'gyan-cineart-core' ); ?>
+                <?php _e( 'Paste a YouTube or Vimeo link.', 'gyan-cineart-core' ); ?>
             </p>
             <input
                 type="url"

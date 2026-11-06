@@ -162,7 +162,7 @@
 }
 
 .sp-card__inner {
-	padding: 2.35rem 2.25rem;
+	padding: 2.12rem 2.03rem;
 	display: flex;
 	flex-direction: column;
 	flex: 1;
@@ -173,7 +173,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	margin-bottom: 1.25rem;
+	margin-bottom: 1.13rem;
 }
 
 .sp-card__category {
@@ -204,14 +204,14 @@
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 	font-weight: 600;
-	margin-bottom: 1.15rem;
+	margin-bottom: 1.04rem;
 }
 
 .sp-card__summary {
 	font-size: 1.02rem;
 	line-height: 1.75;
 	color: var(--text-primary);
-	margin: 0 0 1.75rem;
+	margin: 0 0 1.58rem;
 }
 
 .sp-card__capabilities {
@@ -228,13 +228,13 @@
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
 	color: var(--gold);
-	margin-bottom: 0.85rem;
+	margin-bottom: 0.77rem;
 }
 
 .sp-card__cap-list {
 	display: flex;
 	flex-direction: column;
-	gap: 0.65rem;
+	gap: 0.59rem;
 	list-style-type: disc;
 	padding-left: 1.5rem;
 }
@@ -242,7 +242,7 @@
 .sp-card__cap-item {
 	display: flex;
 	align-items: flex-start;
-	gap: 0.65rem;
+	gap: 0.59rem;
 	font-size: 0.94rem;
 	line-height: 1.55;
 	color: var(--text-primary);

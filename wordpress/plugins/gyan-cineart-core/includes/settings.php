@@ -119,7 +119,7 @@ function gyan_render_settings_page() {
             'brand' => array(
                 'name'          => sanitize_text_field( $_POST['brand_name'] ?? 'GYAN CINEART' ),
                 'tagline'       => sanitize_text_field( $_POST['brand_tagline'] ?? 'FILM PRODUCTION SERVICES' ),
-                'logo'          => $logo_url ? $logo_url : ( $existing['brand']['logo'] ?? '/images/logo.webp' ),
+                'logo'          => $logo_url ? $logo_url : ( $existing['brand']['logo'] ?? GYAN_CORE_URL . 'assets/fallback-cinema.svg' ),
                 'logoId'        => $logo_id,
                 'footerDesc'    => sanitize_text_field( $_POST['footer_brand_desc'] ?? 'Bridging creativity and cinematic resources between Sydney and Kathmandu to craft powerful stories that resonate across global screens.' ),
                 'heroStatement' => array_values( array_filter( array_map( 'trim', explode( "\n", $_POST['hero_statement'] ?? "STORIES\nBEYOND\nBORDERS" ) ) ) ),
@@ -128,13 +128,13 @@ function gyan_render_settings_page() {
                 'locations'     => sanitize_text_field( $_POST['locations'] ?? 'Sydney (SYD) & Kathmandu (KTM)' ),
             ),
             'hero' => array(
-                'image'      => $hero_image_url ? $hero_image_url : '/images/hero.webp',
+                'image'      => $hero_image_url ? $hero_image_url : GYAN_CORE_URL . 'assets/fallback-cinema.svg',
                 'imageId'    => $hero_image_id,
                 'sizes'      => $hero_sizes,
                 'alt'        => sanitize_text_field( $_POST['hero_alt'] ?? 'Film production behind the scenes' ),
-                'imageAvif'  => $existing['hero']['imageAvif'] ?? '/images/hero.avif',
-                'srcsetWebp' => $existing['hero']['srcsetWebp'] ?? '/images/hero-768.webp 768w, /images/hero-1280.webp 1280w, /images/hero.webp 1920w',
-                'srcsetAvif' => $existing['hero']['srcsetAvif'] ?? '/images/hero-768.avif 768w, /images/hero-1280.avif 1280w, /images/hero.avif 1920w',
+                'imageAvif'  => '',
+                'srcsetWebp' => '',
+                'srcsetAvif' => '',
             ),
             'cta' => array(
                 'headline'   => sanitize_text_field( $_POST['cta_headline'] ?? "LET'S CREATE SOMETHING AMAZING." ),
@@ -178,7 +178,7 @@ function gyan_render_settings_page() {
                     array( 'city' => 'Sydney', 'code' => 'SYD', 'country' => 'Australia', 'role' => 'Commercial & Post Hub' ),
                     array( 'city' => 'Kathmandu', 'code' => 'KTM', 'country' => 'Nepal', 'role' => 'Feature & Location Hub' ),
                 ),
-                'image'       => $collab_url ? $collab_url : ( $existing['collaboration']['image'] ?? '/images/project-01.webp' ),
+                'image'       => $collab_url ? $collab_url : ( $existing['collaboration']['image'] ?? GYAN_CORE_URL . 'assets/fallback-cinema.svg' ),
                 'imageId'     => $collab_id,
                 'imageAlt'    => sanitize_text_field( $_POST['collab_alt'] ?? 'International film production route between Sydney and Kathmandu' ),
             ),
@@ -211,6 +211,11 @@ function gyan_render_settings_page() {
             $socialMap[ strtolower( $s['name'] ) ] = $s['url'] ?? '';
         }
     }
+
+    $default_image = GYAN_CORE_URL . 'assets/fallback-cinema.svg';
+    $logo_preview = ! empty( $brand['logo'] ) && strpos( (string) $brand['logo'], '/images/' ) !== 0 ? $brand['logo'] : $default_image;
+    $hero_preview = ! empty( $hero['image'] ) && strpos( (string) $hero['image'], '/images/' ) !== 0 ? $hero['image'] : $default_image;
+    $collab_preview = ! empty( $collab['image'] ) && strpos( (string) $collab['image'], '/images/' ) !== 0 ? $collab['image'] : $default_image;
     ?>
     <div class="wrap" style="max-width: 960px;">
         <h1 style="margin-bottom: 8px;">Gyan CineArt — Global Website Settings</h1>
@@ -240,11 +245,11 @@ function gyan_render_settings_page() {
                         <th scope="row"><label>Brand Logo</label></th>
                         <td>
                             <input type="hidden" name="brand_logo_id" id="gyan_brand_logo_id" value="<?php echo esc_attr( $brand['logoId'] ?? '' ); ?>" />
-                            <input type="text" name="brand_logo" id="gyan_brand_logo_url" value="<?php echo esc_attr( $brand['logo'] ?? '/images/logo.webp' ); ?>" class="regular-text" readonly style="background:#f6f7f7;" />
+                            <input type="text" name="brand_logo" id="gyan_brand_logo_url" value="<?php echo esc_attr( $logo_preview ); ?>" class="regular-text" readonly style="background:#f6f7f7;" />
                             <button type="button" class="button button-secondary" id="gyan_btn_select_logo">Select from Media Library</button>
                             <button type="button" class="button button-link-delete" id="gyan_btn_remove_logo" style="margin-left: 8px;">Reset to Default</button>
                             <div id="gyan_logo_preview" style="margin-top: 10px;">
-                                <img src="<?php echo esc_url( $brand['logo'] ?? '/images/logo.webp' ); ?>" style="max-height: 50px; background: #111; padding: 6px 14px; border-radius: 4px; display: inline-block;" alt="Logo Preview" />
+                                <img src="<?php echo esc_url( $logo_preview ); ?>" style="max-height: 50px; background: #111; padding: 6px 14px; border-radius: 4px; display: inline-block;" alt="Logo Preview" />
                             </div>
                         </td>
                     </tr>
@@ -266,7 +271,7 @@ function gyan_render_settings_page() {
                         <th scope="row"><label>Hero Background Photograph</label></th>
                         <td>
                             <input type="hidden" name="hero_image_id" id="gyan_hero_image_id" value="<?php echo esc_attr( $hero['imageId'] ?? '' ); ?>" />
-                            <input type="text" name="hero_image" id="gyan_hero_image_url" value="<?php echo esc_attr( $hero['image'] ?? '/images/hero.webp' ); ?>" class="large-text" readonly style="background:#f6f7f7; margin-bottom: 8px;" />
+                            <input type="text" name="hero_image" id="gyan_hero_image_url" value="<?php echo esc_attr( $hero_preview ); ?>" class="large-text" readonly style="background:#f6f7f7; margin-bottom: 8px;" />
                             
                             <div style="margin-bottom: 12px;">
                                 <button type="button" class="button button-secondary button-large" id="gyan_btn_select_hero">
@@ -276,7 +281,7 @@ function gyan_render_settings_page() {
                             </div>
 
                             <div id="gyan_hero_preview" style="margin-top: 8px;">
-                                <img src="<?php echo esc_url( $hero['image'] ?? '/images/hero.webp' ); ?>" style="max-width: 420px; max-height: 240px; border-radius: 4px; border: 1px solid #c3c4c7; display: block;" alt="Hero Preview" />
+                                <img src="<?php echo esc_url( $hero_preview ); ?>" style="max-width: 420px; max-height: 240px; border-radius: 4px; border: 1px solid #c3c4c7; display: block;" alt="Hero Preview" />
                             </div>
                             <p class="description" style="margin-top: 8px;">
                                 Recommended resolution: 1920×1080 or larger. High-resolution photos uploaded via Media Library are dynamically served to the React hero section.
@@ -411,13 +416,13 @@ function gyan_render_settings_page() {
                         <th scope="row"><label>Route / Hub Visual</label></th>
                         <td>
                             <input type="hidden" name="collab_image_id" id="gyan_collab_image_id" value="<?php echo esc_attr( $collab['imageId'] ?? '' ); ?>" />
-                            <input type="text" name="collab_image" id="gyan_collab_image_url" value="<?php echo esc_attr( $collab['image'] ?? '/images/project-01.webp' ); ?>" class="large-text" readonly style="background:#f6f7f7; margin-bottom: 8px;" />
+                            <input type="text" name="collab_image" id="gyan_collab_image_url" value="<?php echo esc_attr( $collab_preview ); ?>" class="large-text" readonly style="background:#f6f7f7; margin-bottom: 8px;" />
                             <div>
                                 <button type="button" class="button button-secondary" id="gyan_btn_select_collab">Select Image from Media Library</button>
                                 <button type="button" class="button button-link-delete" id="gyan_btn_remove_collab" style="margin-left: 8px;">Reset</button>
                             </div>
                             <div id="gyan_collab_preview" style="margin-top: 8px;">
-                                <img src="<?php echo esc_url( $collab['image'] ?? '/images/project-01.webp' ); ?>" style="max-width: 320px; border-radius: 4px; border: 1px solid #c3c4c7; display: block;" alt="Collaboration Preview" />
+                                <img src="<?php echo esc_url( $collab_preview ); ?>" style="max-width: 320px; border-radius: 4px; border: 1px solid #c3c4c7; display: block;" alt="Collaboration Preview" />
                             </div>
                         </td>
                     </tr>
@@ -521,10 +526,17 @@ function gyan_render_settings_page() {
             });
         }
 
-        setupMediaPicker('#gyan_btn_select_hero', '#gyan_btn_remove_hero', '#gyan_hero_image_id', '#gyan_hero_image_url', '#gyan_hero_preview', '/images/hero.webp');
-        setupMediaPicker('#gyan_btn_select_logo', '#gyan_btn_remove_logo', '#gyan_brand_logo_id', '#gyan_brand_logo_url', '#gyan_logo_preview', '/images/logo.webp');
-        setupMediaPicker('#gyan_btn_select_collab', '#gyan_btn_remove_collab', '#gyan_collab_image_id', '#gyan_collab_image_url', '#gyan_collab_preview', '/images/project-01.webp');
+        setupMediaPicker('#gyan_btn_select_hero', '#gyan_btn_remove_hero', '#gyan_hero_image_id', '#gyan_hero_image_url', '#gyan_hero_preview', '<?php echo esc_js( $default_image ); ?>');
+        setupMediaPicker('#gyan_btn_select_logo', '#gyan_btn_remove_logo', '#gyan_brand_logo_id', '#gyan_brand_logo_url', '#gyan_logo_preview', '<?php echo esc_js( $default_image ); ?>');
+        setupMediaPicker('#gyan_btn_select_collab', '#gyan_btn_remove_collab', '#gyan_collab_image_id', '#gyan_collab_image_url', '#gyan_collab_preview', '<?php echo esc_js( $default_image ); ?>');
     });
     </script>
     <?php
 }
+
+
+add_action( 'admin_enqueue_scripts', function( $hook ) {
+    if ( 'toplevel_page_gyan-cineart-settings' === $hook ) {
+        wp_enqueue_media();
+    }
+} );

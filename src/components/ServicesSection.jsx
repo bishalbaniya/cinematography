@@ -1,52 +1,12 @@
 import { Link } from 'react-router-dom';
-import { useInView } from '../hooks/useAnimations';
 import { useSiteData } from '../context/useSiteData';
+import { mapServices } from '../data/services';
+import ServiceCard from './ServiceCard';
 import './ServicesSection.css';
-
-function ServiceCard({ service, index }) {
-  const [ref, visible] = useInView();
-
-  return (
-    <article
-      ref={ref}
-      className={`service-card ${visible ? 'service-card--visible' : ''}`}
-      style={{ transitionDelay: visible ? `${0.12 + (index % 3) * 0.18}s` : '0s' }}
-    >
-      <div className="service-card__inner">
-        {/* Top bar: discipline only - number removed */}
-        <div className="service-card__top">
-          {service.discipline && (
-            <span className="service-card__discipline">{service.discipline}</span>
-          )}
-        </div>
-
-        <h3 className="service-card__title">{service.title}</h3>
-        <p className="service-card__desc">{service.description}</p>
-
-        {service.highlights && service.highlights.length > 0 && (
-          <div className="service-card__tags">
-            {service.highlights.map((tag) => (
-              <span key={tag} className="service-card__tag">
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <div className="service-card__action">
-          <Link to="/services" className="service-card__link">
-            <span>Explore discipline</span>
-            <span className="service-card__arrow">→</span>
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 export default function ServicesSection() {
   const { siteData } = useSiteData();
-  const services = siteData.services || [];
+  const services = mapServices(siteData.services).slice(0, 4);
 
   return (
     <section className="services" id="services" aria-label="Film Production Services Overview">
@@ -65,10 +25,10 @@ export default function ServicesSection() {
           </p>
         </div>
 
-        {/* 6-Service Balanced Editorial Grid */}
+        {/* 4-Service Editorial Grid */}
         <div className="services__grid">
           {services.map((service, i) => (
-            <ServiceCard key={service.id || i} service={service} index={i} />
+            <ServiceCard key={service.id || service.number || i} service={service} index={i} />
           ))}
         </div>
 

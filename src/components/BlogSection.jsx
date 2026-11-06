@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useAnimations';
 import { useSiteData } from '../context/useSiteData';
 import './BlogSection.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 export default function BlogSection() {
   const { siteData } = useSiteData();
@@ -41,11 +42,12 @@ export default function BlogSection() {
             >
               <div className="blog-card__media">
                 <img
-                  src={post.image}
-                  alt={post.title}
+                  src={post.image || FALLBACK_IMAGE}
+                  alt={post.alt || post.title}
                   className="blog-card__img"
                   loading="lazy"
                   decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
                 />
                 <div className="blog-card__overlay" />
                 <span className="blog-card__badge">{post.category}</span>

@@ -27,10 +27,10 @@ $settings = array(
         'locations'     => 'Sydney (SYD) & Kathmandu (KTM)',
     ),
     'hero' => array(
-        'image'      => '/images/hero.webp',
-        'imageAvif'  => '/images/hero.avif',
-        'srcsetWebp' => '/images/hero-768.webp 768w, /images/hero-1280.webp 1280w, /images/hero.webp 1920w',
-        'srcsetAvif' => '/images/hero-768.avif 768w, /images/hero-1280.avif 1280w, /images/hero.avif 1920w',
+        'image'      => GYAN_CORE_URL . 'assets/fallback-cinema.svg',
+        'imageAvif'  => '',
+        'srcsetWebp' => '',
+        'srcsetAvif' => '',
         'alt'        => 'Film production behind the scenes — cinematic lighting on set',
     ),
     'nav' => array(
@@ -741,6 +741,13 @@ foreach ( $people as $pers ) {
         update_post_meta( $post_id, 'contact_location', $pers['contact']['location'] ?? '' );
         update_post_meta( $post_id, 'display_order', $pers['order'] );
         update_post_meta( $post_id, 'featured', 1 );
+
+        // NEW: Structured profile fields
+        update_post_meta( $post_id, 'profile_highlights', json_encode( $pers['profileHighlights'] ?? '' ) );
+        update_post_meta( $post_id, 'philosophy', $pers['philosophy'] ?? '' );
+        update_post_meta( $post_id, 'filmography', json_encode( $pers['filmography'] ?? '' ) );
+        update_post_meta( $post_id, 'festivals', json_encode( $pers['festivals'] ?? '' ) );
+        update_post_meta( $post_id, 'breakthrough_work', json_encode( $pers['breakthroughWork'] ?? '' ) );
     }
 }
 echo "✓ " . count( $people ) . " People seeded\n";

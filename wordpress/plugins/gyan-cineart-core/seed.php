@@ -10,6 +10,95 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 echo "Starting Gyan CineArt Content Seed...\n";
 
+if ( ! function_exists( 'gyan_seed_upload_image' ) ) {
+    /**
+     * Import a bundled /images asset into the Media Library and return its attachment ID.
+     * Re-running the seed reuses the existing attachment instead of duplicating files.
+     */
+    function gyan_seed_upload_image( $relative_path, $title = '' ) {
+        $relative_path = (string) $relative_path;
+        $basename      = basename( $relative_path );
+
+        if ( '' === $basename || 0 !== strpos( $relative_path, '/images/' ) ) {
+            return 0;
+        }
+
+        $existing = get_posts( array(
+            'post_type'      => 'attachment',
+            'post_status'    => 'inherit',
+            'posts_per_page' => 1,
+            'fields'         => 'ids',
+            'meta_key'       => '_gyan_seed_source',
+            'meta_value'     => $basename,
+        ) );
+        if ( ! empty( $existing ) ) {
+            return (int) $existing[0];
+        }
+
+        $candidates = array(
+            '/var/www/html/seed-images/' . $basename,
+            GYAN_CORE_PATH . 'assets/images/' . $basename,
+            dirname( __DIR__, 3 ) . '/public/images/' . $basename,
+        );
+        $source = '';
+        foreach ( $candidates as $candidate ) {
+            if ( is_readable( $candidate ) ) {
+                $source = $candidate;
+                break;
+            }
+        }
+        if ( '' === $source ) {
+            echo "  ! Missing seed image: {$basename}\n";
+            return 0;
+        }
+
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+        require_once ABSPATH . 'wp-admin/includes/image.php';
+        require_once ABSPATH . 'wp-admin/includes/media.php';
+
+        $upload      = wp_upload_dir();
+        $filename    = wp_unique_filename( $upload['path'], $basename );
+        $destination = trailingslashit( $upload['path'] ) . $filename;
+
+        if ( ! copy( $source, $destination ) ) {
+            echo "  ! Could not copy seed image: {$basename}\n";
+            return 0;
+        }
+
+        $filetype      = wp_check_filetype( $filename );
+        $attachment_id = wp_insert_attachment( array(
+            'post_mime_type' => $filetype['type'],
+            'post_title'     => $title ? $title : pathinfo( $basename, PATHINFO_FILENAME ),
+            'post_status'    => 'inherit',
+        ), $destination );
+
+        if ( is_wp_error( $attachment_id ) || ! $attachment_id ) {
+            return 0;
+        }
+
+        wp_update_attachment_metadata(
+            $attachment_id,
+            wp_generate_attachment_metadata( $attachment_id, $destination )
+        );
+        update_post_meta( $attachment_id, '_gyan_seed_source', $basename );
+        if ( $title ) {
+            update_post_meta( $attachment_id, '_wp_attachment_image_alt', $title );
+        }
+
+        return (int) $attachment_id;
+    }
+}
+
+if ( ! function_exists( 'gyan_seed_json' ) ) {
+    /**
+     * Encode seed arrays for post meta. update_post_meta() unslashes its value,
+     * so slash the JSON to preserve escapes, and keep UTF-8 readable.
+     */
+    function gyan_seed_json( $value ) {
+        return wp_slash( json_encode( $value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+    }
+}
+
 // 1. Configure Permalinks
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure( '/%postname%/' );
@@ -17,20 +106,32 @@ $wp_rewrite->flush_rules();
 echo "✓ Permalinks set to /%postname%/\n";
 
 // 2. Global Site Settings
+$logo_id      = gyan_seed_upload_image( '/images/logo.webp', 'Gyan CineArt logo' );
+$hero_id      = gyan_seed_upload_image( '/images/hero.webp', 'Film production behind the scenes — cinematic lighting on set' );
+$collab_id    = gyan_seed_upload_image( '/images/project-01.webp', 'International film production route between Sydney and Kathmandu' );
+$hero_sizes   = array();
+foreach ( array( 'thumbnail', 'medium', 'large', 'full' ) as $size ) {
+    $hero_sizes[ $size ] = $hero_id ? wp_get_attachment_image_url( $hero_id, $size ) : null;
+}
+
 $settings = array(
     'brand' => array(
         'name'          => 'GYAN CINEART',
         'tagline'       => 'FILM PRODUCTION SERVICES',
+        'logo'          => $logo_id ? wp_get_attachment_image_url( $logo_id, 'full' ) : GYAN_CORE_URL . 'assets/fallback-cinema.svg',
+        'logoId'        => $logo_id,
         'heroStatement' => array( 'STORIES', 'BEYOND', 'BORDERS' ),
         'heroSub'       => 'Film Production · Cinematography · Direction',
         'heroTagline'   => 'Turning Ideas into Stories That Inspire',
         'locations'     => 'Sydney (SYD) & Kathmandu (KTM)',
     ),
     'hero' => array(
-        'image'      => '/images/hero.webp',
-        'imageAvif'  => '/images/hero.avif',
-        'srcsetWebp' => '/images/hero-768.webp 768w, /images/hero-1280.webp 1280w, /images/hero.webp 1920w',
-        'srcsetAvif' => '/images/hero-768.avif 768w, /images/hero-1280.avif 1280w, /images/hero.avif 1920w',
+        'image'      => $hero_id ? wp_get_attachment_image_url( $hero_id, 'full' ) : GYAN_CORE_URL . 'assets/fallback-cinema.svg',
+        'imageId'    => $hero_id,
+        'sizes'      => $hero_sizes,
+        'imageAvif'  => '',
+        'srcsetWebp' => '',
+        'srcsetAvif' => '',
         'alt'        => 'Film production behind the scenes — cinematic lighting on set',
     ),
     'nav' => array(
@@ -67,7 +168,8 @@ $settings = array(
             array( 'city' => 'Sydney', 'code' => 'SYD', 'country' => 'Australia', 'role' => 'Commercial & Post Hub' ),
             array( 'city' => 'Kathmandu', 'code' => 'KTM', 'country' => 'Nepal', 'role' => 'Feature & Location Hub' ),
         ),
-        'image'       => '/images/project-01.webp',
+        'image'       => $collab_id ? wp_get_attachment_image_url( $collab_id, 'full' ) : '/images/project-01.webp',
+        'imageId'     => $collab_id,
         'imageAlt'    => 'International film production route between Sydney and Kathmandu',
     ),
     'contact' => array(
@@ -359,10 +461,38 @@ foreach ( $projects as $p ) {
         update_post_meta( $post_id, 'camera_optics', $p['cameraOptics'] );
         update_post_meta( $post_id, 'trailer_youtube_url', $p['trailerYoutubeUrl'] ?? '' );
         update_post_meta( $post_id, 'impact', $p['impact'] );
-        update_post_meta( $post_id, 'highlights', json_encode( $p['highlights'] ) );
-        update_post_meta( $post_id, 'tools', json_encode( $p['tools'] ) );
-        update_post_meta( $post_id, 'bts_gallery', json_encode( $p['btsGallery'] ) );
-        update_post_meta( $post_id, 'image_url', $p['image'] );
+        update_post_meta( $post_id, 'highlights', gyan_seed_json( $p['highlights'] ) );
+        update_post_meta( $post_id, 'tools', gyan_seed_json( $p['tools'] ) );
+        $image_id = gyan_seed_upload_image( $p['image'], $p['alt'] ?? '' );
+        if ( $image_id ) {
+            set_post_thumbnail( $post_id, $image_id );
+            update_post_meta( $post_id, 'image_url', wp_get_attachment_image_url( $image_id, 'full' ) );
+        } else {
+            update_post_meta( $post_id, 'image_url', $p['image'] );
+        }
+
+        $gallery_data   = array();
+        $gallery_legacy = array();
+        foreach ( $p['btsGallery'] as $gallery_item ) {
+            $gallery_id = gyan_seed_upload_image( $gallery_item['src'], $gallery_item['caption'] ?? '' );
+            $gallery_url = $gallery_id ? wp_get_attachment_image_url( $gallery_id, 'full' ) : $gallery_item['src'];
+
+            if ( $gallery_id ) {
+                $gallery_data[] = array(
+                    'id'      => $gallery_id,
+                    'url'     => $gallery_url,
+                    'caption' => $gallery_item['caption'] ?? '',
+                );
+            }
+            $gallery_legacy[] = array(
+                'src'     => $gallery_url,
+                'caption' => $gallery_item['caption'] ?? '',
+            );
+        }
+        if ( ! empty( $gallery_data ) ) {
+            update_post_meta( $post_id, '_gyan_bts_gallery_data', gyan_seed_json( $gallery_data ) );
+        }
+        update_post_meta( $post_id, 'bts_gallery', gyan_seed_json( $gallery_legacy ) );
         update_post_meta( $post_id, 'image_position', $p['imagePosition'] );
         update_post_meta( $post_id, 'alt_text', $p['alt'] );
         update_post_meta( $post_id, 'featured', $p['featured'] ? 1 : 0 );
@@ -722,25 +852,32 @@ foreach ( $people as $pers ) {
         update_post_meta( $post_id, 'department', $pers['department'] );
         update_post_meta( $post_id, 'location', $pers['location'] );
         update_post_meta( $post_id, 'experience', $pers['experience'] );
-        update_post_meta( $post_id, 'image_url', $pers['image'] );
+        $image_id = gyan_seed_upload_image( $pers['image'], $pers['alt'] ?? $pers['name'] );
+        if ( $image_id ) {
+            set_post_thumbnail( $post_id, $image_id );
+            update_post_meta( $post_id, 'image_url', wp_get_attachment_image_url( $image_id, 'full' ) );
+        } else {
+            update_post_meta( $post_id, 'image_url', $pers['image'] );
+        }
         update_post_meta( $post_id, 'alt_text', $pers['alt'] );
-        update_post_meta( $post_id, 'labels', json_encode( $pers['labels'] ) );
+        update_post_meta( $post_id, 'labels', gyan_seed_json( $pers['labels'] ) );
         update_post_meta( $post_id, 'short_bio', $pers['shortBio'] );
-        update_post_meta( $post_id, 'paragraphs', json_encode( $pers['paragraphs'] ) );
+        update_post_meta( $post_id, 'paragraphs', gyan_seed_json( $pers['paragraphs'] ) );
         update_post_meta( $post_id, 'approach_title', $pers['approachTitle'] );
         update_post_meta( $post_id, 'approach_text', $pers['approachText'] );
-        update_post_meta( $post_id, 'current_project', json_encode( $pers['currentProject'] ) );
-        update_post_meta( $post_id, 'feature_experience', json_encode( $pers['featureExperience'] ) );
-        update_post_meta( $post_id, 'debut_work', json_encode( $pers['debutWork'] ) );
-        update_post_meta( $post_id, 'storytelling_themes', json_encode( $pers['storytellingThemes'] ) );
-        update_post_meta( $post_id, 'skills_expertise', json_encode( $pers['skillsExpertise'] ) );
+        update_post_meta( $post_id, 'current_project', gyan_seed_json( $pers['currentProject'] ) );
+        update_post_meta( $post_id, 'feature_experience', gyan_seed_json( $pers['featureExperience'] ) );
+        update_post_meta( $post_id, 'debut_work', gyan_seed_json( $pers['debutWork'] ) );
+        update_post_meta( $post_id, 'storytelling_themes', gyan_seed_json( $pers['storytellingThemes'] ) );
+        update_post_meta( $post_id, 'skills_expertise', gyan_seed_json( $pers['skillsExpertise'] ) );
         update_post_meta( $post_id, 'education', $pers['education'] );
         update_post_meta( $post_id, 'contact_email', $pers['contact']['email'] ?? '' );
         update_post_meta( $post_id, 'contact_phone', $pers['contact']['phone'] ?? '' );
         update_post_meta( $post_id, 'contact_portfolio', $pers['contact']['portfolio'] ?? '' );
         update_post_meta( $post_id, 'contact_location', $pers['contact']['location'] ?? '' );
         update_post_meta( $post_id, 'display_order', $pers['order'] );
-        update_post_meta( $post_id, 'featured', 1 );
+        delete_post_meta( $post_id, 'featured' );
+        delete_post_meta( $post_id, '_featured' );
     }
 }
 echo "✓ " . count( $people ) . " People seeded\n";
@@ -891,9 +1028,9 @@ foreach ( $services as $srv ) {
         update_post_meta( $post_id, 'category', $srv['category'] );
         update_post_meta( $post_id, 'tagline', $srv['tagline'] );
         update_post_meta( $post_id, 'summary', $srv['summary'] );
-        update_post_meta( $post_id, 'highlights', json_encode( $srv['highlights'] ) );
-        update_post_meta( $post_id, 'capabilities', json_encode( $srv['capabilities'] ) );
-        update_post_meta( $post_id, 'tools', json_encode( $srv['tools'] ) );
+        update_post_meta( $post_id, 'highlights', gyan_seed_json( $srv['highlights'] ) );
+        update_post_meta( $post_id, 'capabilities', gyan_seed_json( $srv['capabilities'] ) );
+        update_post_meta( $post_id, 'tools', gyan_seed_json( $srv['tools'] ) );
         update_post_meta( $post_id, 'delivery_scope', $srv['deliveryScope'] );
         update_post_meta( $post_id, 'display_order', $srv['order'] );
         update_post_meta( $post_id, 'active', 1 );
@@ -1167,12 +1304,18 @@ foreach ( $blog_posts as $b ) {
         update_post_meta( $post_id, 'read_time', $b['readTime'] );
         update_post_meta( $post_id, 'author_name', $b['author'] );
         update_post_meta( $post_id, 'author_role', $b['authorRole'] );
-        update_post_meta( $post_id, 'image_url', $b['image'] );
+        $image_id = gyan_seed_upload_image( $b['image'], $b['alt'] ?? $b['title'] );
+        if ( $image_id ) {
+            set_post_thumbnail( $post_id, $image_id );
+            update_post_meta( $post_id, 'image_url', wp_get_attachment_image_url( $image_id, 'full' ) );
+        } else {
+            update_post_meta( $post_id, 'image_url', $b['image'] );
+        }
         update_post_meta( $post_id, 'featured', $b['featured'] ? 1 : 0 );
-        update_post_meta( $post_id, 'specs', json_encode( $b['specs'] ) );
+        update_post_meta( $post_id, 'specs', gyan_seed_json( $b['specs'] ) );
         update_post_meta( $post_id, 'pull_quote', $b['pullQuote'] );
-        update_post_meta( $post_id, 'takeaways', json_encode( $b['takeaways'] ) );
-        update_post_meta( $post_id, 'sections', json_encode( $b['sections'] ) );
+        update_post_meta( $post_id, 'takeaways', gyan_seed_json( $b['takeaways'] ) );
+        update_post_meta( $post_id, 'sections', gyan_seed_json( $b['sections'] ) );
 
         wp_set_post_tags( $post_id, $b['tags'], false );
 

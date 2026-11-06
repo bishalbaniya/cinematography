@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import './PersonProfilePage.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 export default function PersonProfilePage() {
   const { id } = useParams();
@@ -66,11 +67,12 @@ export default function PersonProfilePage() {
           <div className="person-profile__portrait-col">
             <div className="person-profile__portrait-frame">
               <img
-                src={person.image}
+                src={person.image || FALLBACK_IMAGE}
                 alt={person.alt || person.name}
                 className="person-profile__portrait-img"
                 fetchPriority="high"
                 decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
               />
               <div className="person-profile__portrait-overlay" />
               {person.department && (
@@ -190,7 +192,7 @@ export default function PersonProfilePage() {
             )}
 
             {/* Feature experience & awards */}
-            {person.featureExperience && (
+{person.featureExperience && (
               <article className="credit-card">
                 <div className="credit-card__top">
                   <span className="credit-card__kicker">FEATURE PRODUCTION</span>
@@ -202,7 +204,7 @@ export default function PersonProfilePage() {
 
                 {person.featureExperience.awards && person.featureExperience.awards.length > 0 && (
                   <div className="credit-card__awards">
-                    <span className="awards-label">FESTIVAL &amp; INDUSTRY HONORS</span>
+                    <span className="awards-label">FESTIVAL & INDUSTRY HONORS</span>
                     <div className="awards-tags">
                       {person.featureExperience.awards.map((award) => (
                         <span key={award} className="award-tag">{award}</span>
@@ -212,28 +214,26 @@ export default function PersonProfilePage() {
                 )}
               </article>
             )}
-
-            {/* Debut Work */}
-            {person.debutWork && (
-              <article className="credit-card">
-                <div className="credit-card__top">
-                  <span className="credit-card__kicker">BREAKTHROUGH WORK</span>
-                </div>
-                <h3 className="credit-card__title">{person.debutWork.title}</h3>
-                <p className="credit-card__role"><strong>Role:</strong> {person.debutWork.role}</p>
-                <p className="credit-card__desc">{person.debutWork.desc}</p>
-              </article>
-            )}
           </div>
         </section>
 
-        {/* 4. Themes & Core Disciplines */}
-        {(person.storytellingThemes || person.coreSkills) && (
-          <section className="person-profile__domains-section" aria-label="Themes and Technical Domains">
-            <div className="domains-grid">
+        {/* Breakthrough Work + Storytelling Themes Side by Side */}
+        {(person.debutWork || person.storytellingThemes) && (
+          <section className="person-profile__breakthrough-domains" aria-label="Breakthrough Work and Narrative Themes">
+            <div className="breakthrough-domains-grid">
+              {person.debutWork && (
+                <article className="credit-card">
+                  <div className="credit-card__top">
+                    <span className="credit-card__kicker">BREAKTHROUGH WORK</span>
+                  </div>
+                  <h3 className="credit-card__title">{person.debutWork.title}</h3>
+                  <p className="credit-card__role"><strong>Role:</strong> {person.debutWork.role}</p>
+                  <p className="credit-card__desc">{person.debutWork.desc}</p>
+                </article>
+              )}
               {person.storytellingThemes && (
                 <div className="domain-card">
-                  <h3 className="domain-card__title">Storytelling &amp; Narrative Themes</h3>
+                  <h3 className="domain-card__title">Storytelling & Narrative Themes</h3>
                   <div className="domain-card__tags">
                     {person.storytellingThemes.map((theme) => (
                       <span key={theme} className="domain-tag">{theme}</span>
@@ -241,17 +241,22 @@ export default function PersonProfilePage() {
                   </div>
                 </div>
               )}
+            </div>
+          </section>
+        )}
 
-              {person.coreSkills && (
-                <div className="domain-card">
-                  <h3 className="domain-card__title">Cinematic &amp; Technical Capabilities</h3>
-                  <div className="domain-card__tags">
-                    {person.coreSkills.map((skill) => (
-                      <span key={skill} className="domain-tag">{skill}</span>
-                    ))}
-                  </div>
+        {/* Core Disciplines (Technical Capabilities) */}
+        {person.skillsExpertise && person.skillsExpertise.length > 0 && (
+          <section className="person-profile__domains-section" aria-label="Technical Domains">
+            <div className="domains-grid">
+              <div className="domain-card">
+                <h3 className="domain-card__title">Cinematic & Technical Capabilities</h3>
+                <div className="domain-card__tags">
+                  {person.skillsExpertise.map((skill) => (
+                    <span key={skill} className="domain-tag">{skill}</span>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
           </section>
         )}

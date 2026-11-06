@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useSiteData } from '../context/useSiteData';
 import './BlogPostPage.css';
+import { FALLBACK_IMAGE } from '../lib/utils';
 
 export default function BlogPostPage() {
   const { id } = useParams();
@@ -86,11 +87,12 @@ export default function BlogPostPage() {
         {/* 2. Full Widescreen Cinema Photography */}
         <div className="blog-post__hero-frame">
           <img
-            src={article.image}
-            alt={article.title}
+            src={article.image || FALLBACK_IMAGE}
+            alt={article.alt || article.title}
             className="blog-post__hero-img"
             fetchPriority="high"
             decoding="async"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = FALLBACK_IMAGE; }}
           />
           <div className="blog-post__hero-overlay" />
           <div className="blog-post__hero-badge">
@@ -114,12 +116,19 @@ export default function BlogPostPage() {
                 </blockquote>
               )}
 
-              {article.content.sections?.map((sec, sIdx) => (
-                <div key={sIdx} className="blog-post__section">
-                  <h2 className="blog-post__section-heading">{sec.heading}</h2>
-                  <p className="blog-post__section-body">{sec.body}</p>
-                </div>
-              ))}
+              {article.content.sections?.length > 0
+                ? article.content.sections.map((sec, sIdx) => (
+                    <div key={sIdx} className="blog-post__section">
+                      <h2 className="blog-post__section-heading">{sec.heading}</h2>
+                      <p className="blog-post__section-body">{sec.body}</p>
+                    </div>
+                  ))
+                : article.content.rawHtml && (
+                    <div
+                      className="blog-post__section blog-post__wordpress-content"
+                      dangerouslySetInnerHTML={{ __html: article.content.rawHtml }}
+                    />
+                  )}
 
               {/* Technical Gear Slate if present */}
               {article.specs && (

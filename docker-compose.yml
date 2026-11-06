@@ -113,6 +113,7 @@ services:
       - gyan_wp_data:/var/www/html
       - ./wordpress/plugins/gyan-cineart-core:/var/www/html/wp-content/plugins/gyan-cineart-core
       - ./wordpress/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+      - ./public/images:/var/www/html/seed-images:ro
     networks:
       - gyan_network
     depends_on:

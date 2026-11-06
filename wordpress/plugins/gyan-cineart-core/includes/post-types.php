@@ -39,7 +39,7 @@ function gyan_register_custom_post_types() {
         'hierarchical'       => false,
         'menu_position'      => 5,
         'menu_icon'          => 'dashicons-video-alt3',
-        'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields', 'revisions' ),
+        'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions' ),
         'show_in_rest'       => true,
         'rest_base'          => 'projects',
         'rest_controller_class' => 'WP_REST_Posts_Controller',
@@ -52,7 +52,7 @@ function gyan_register_custom_post_types() {
         'menu_name'          => _x( 'People', 'admin menu', 'gyan-cineart-core' ),
         'name_admin_bar'     => _x( 'Person', 'add new on admin bar', 'gyan-cineart-core' ),
         'add_new'            => _x( 'Add New Person', 'person', 'gyan-cineart-core' ),
-        'add_new_item'       => __( 'Add New Team Member / Creative Voice', 'gyan-cineart-core' ),
+        'add_new_item'       => __( 'Add New Person', 'gyan-cineart-core' ),
         'new_item'           => __( 'New Person', 'gyan-cineart-core' ),
         'edit_item'          => __( 'Edit Person', 'gyan-cineart-core' ),
         'view_item'          => __( 'View Person', 'gyan-cineart-core' ),
@@ -76,7 +76,7 @@ function gyan_register_custom_post_types() {
         'hierarchical'       => false,
         'menu_position'      => 6,
         'menu_icon'          => 'dashicons-groups',
-        'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields', 'revisions' ),
+        'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions' ),
         'show_in_rest'       => true,
         'rest_base'          => 'people',
         'rest_controller_class' => 'WP_REST_Posts_Controller',
@@ -113,10 +113,32 @@ function gyan_register_custom_post_types() {
         'hierarchical'       => false,
         'menu_position'      => 7,
         'menu_icon'          => 'dashicons-camera',
-        'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields', 'revisions' ),
+        'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions' ),
         'show_in_rest'       => true,
         'rest_base'          => 'services',
         'rest_controller_class' => 'WP_REST_Posts_Controller',
     ) );
 }
 add_action( 'init', 'gyan_register_custom_post_types' );
+
+
+/**
+ * Give native WordPress posts a clear Blog label in the admin menu.
+ * The REST API remains the standard /wp/v2/posts endpoint.
+ */
+add_filter( 'post_type_labels_post', function( $labels ) {
+    $labels->name = __( 'Blog', 'gyan-cineart-core' );
+    $labels->singular_name = __( 'Article', 'gyan-cineart-core' );
+    $labels->menu_name = __( 'Blog', 'gyan-cineart-core' );
+    $labels->name_admin_bar = __( 'Article', 'gyan-cineart-core' );
+    $labels->add_new = __( 'Add Article', 'gyan-cineart-core' );
+    $labels->add_new_item = __( 'Add New Article', 'gyan-cineart-core' );
+    $labels->edit_item = __( 'Edit Article', 'gyan-cineart-core' );
+    $labels->new_item = __( 'New Article', 'gyan-cineart-core' );
+    $labels->view_item = __( 'View Article', 'gyan-cineart-core' );
+    $labels->all_items = __( 'All Articles', 'gyan-cineart-core' );
+    $labels->search_items = __( 'Search Articles', 'gyan-cineart-core' );
+    $labels->not_found = __( 'No articles found.', 'gyan-cineart-core' );
+    $labels->not_found_in_trash = __( 'No articles found in Trash.', 'gyan-cineart-core' );
+    return $labels;
+} );
