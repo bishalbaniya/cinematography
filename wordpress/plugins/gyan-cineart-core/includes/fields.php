@@ -133,9 +133,6 @@ function gyan_register_post_meta() {
         'author_role'          => 'string',
         'featured'             => 'boolean',
         'specs'                => 'string', // JSON object of tech specs
-        'pull_quote'           => 'string',
-        'takeaways'            => 'string', // JSON or newline separated
-        'sections'             => 'string', // Legacy compatibility; new posts use the editor
         'alt_text'             => 'string',
     );
 
@@ -765,21 +762,6 @@ function gyan_register_acf_field_groups() {
                 'type' => 'true_false',
                 'ui' => 1,
                 'default_value' => 0,
-            ),
-            array(
-                'key' => 'field_blog_pull_quote',
-                'label' => 'Pull Quote',
-                'name' => 'pull_quote',
-                'type' => 'textarea',
-                'rows' => 2,
-            ),
-            array(
-                'key' => 'field_blog_takeaways',
-                'label' => 'Key Takeaways',
-                'name' => 'takeaways',
-                'type' => 'textarea',
-                'rows' => 4,
-                'placeholder' => 'One takeaway per line',
             ),
             array(
                 'key' => 'field_blog_alt_text',

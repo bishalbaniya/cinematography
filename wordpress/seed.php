@@ -1154,10 +1154,56 @@ $blog_posts = array(
 
 foreach ( $blog_posts as $b ) {
     $existing = get_page_by_path( $b['id'], OBJECT, 'post' );
+
+    // Build full article content from structured fields
+    $content_html = '';
+
+    // Add pull quote if present
+    if ( ! empty( $b['pullQuote'] ) ) {
+        $content_html .= '<blockquote class="wp-block-quote"><p>' . esc_html( $b['pullQuote'] ) . '</p></blockquote>';
+    }
+
+    // Add sections if present
+    if ( ! empty( $b['sections'] ) && is_array( $b['sections'] ) ) {
+        foreach ( $b['sections'] as $section ) {
+            $heading = isset( $section['heading'] ) ? esc_html( $section['heading'] ) : '';
+            $body    = isset( $section['body'] ) ? esc_html( $section['body'] ) : '';
+            if ( $heading ) {
+                $content_html .= '<h2>' . $heading . '</h2>';
+            }
+            if ( $body ) {
+                $content_html .= '<p>' . $body . '</p>';
+            }
+        }
+    }
+
+    // Add specs as a structured list if present
+    if ( ! empty( $b['specs'] ) && is_array( $b['specs'] ) ) {
+        $content_html .= '<h2>Production Archive & Gear Slate</h2>';
+        $content_html .= '<ul>';
+        foreach ( $b['specs'] as $key => $val ) {
+            $content_html .= '<li><strong>' . esc_html( ucfirst( $key ) ) . ':</strong> ' . esc_html( $val ) . '</li>';
+        }
+        $content_html .= '</ul>';
+    }
+
+    // Add takeaways if present
+    if ( ! empty( $b['takeaways'] ) && is_array( $b['takeaways'] ) ) {
+        $content_html .= '<h2>Key Production Findings & Field Lessons</h2>';
+        $content_html .= '<ul>';
+        foreach ( $b['takeaways'] as $takeaway ) {
+            $content_html .= '<li>' . esc_html( $takeaway ) . '</li>';
+        }
+        $content_html .= '</ul>';
+    }
+
+    // Use the built content if available, otherwise fall back to excerpt
+    $post_content = $content_html ?: $b['excerpt'];
+
     $post_data = array(
         'post_title'   => $b['title'],
         'post_name'    => $b['id'],
-        'post_content' => $b['excerpt'],
+        'post_content' => $post_content,
         'post_excerpt' => $b['excerpt'],
         'post_date'    => $b['date'],
         'post_status'  => 'publish',
@@ -1176,10 +1222,6 @@ foreach ( $blog_posts as $b ) {
         update_post_meta( $post_id, 'author_role', $b['authorRole'] );
         update_post_meta( $post_id, 'image_url', $b['image'] );
         update_post_meta( $post_id, 'featured', $b['featured'] ? 1 : 0 );
-        update_post_meta( $post_id, 'specs', json_encode( $b['specs'] ) );
-        update_post_meta( $post_id, 'pull_quote', $b['pullQuote'] );
-        update_post_meta( $post_id, 'takeaways', json_encode( $b['takeaways'] ) );
-        update_post_meta( $post_id, 'sections', json_encode( $b['sections'] ) );
 
         wp_set_post_tags( $post_id, $b['tags'], false );
 

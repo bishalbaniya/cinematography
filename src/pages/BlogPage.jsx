@@ -70,14 +70,6 @@ export default function BlogPage() {
               </div>
 
               <div className="featured-card__body">
-                <div className="featured-card__meta">
-                  <span className="featured-card__category">{featured.category}</span>
-                  <span className="featured-card__dot">·</span>
-                  <span>{featured.date}</span>
-                  <span className="featured-card__dot">·</span>
-                  <span>{featured.readTime}</span>
-                </div>
-
                 <h2 className="featured-card__title">
                   {featured.title}
                 </h2>
@@ -89,7 +81,6 @@ export default function BlogPage() {
                 <div className="featured-card__footer">
                   <div className="featured-card__byline">
                     <span className="byline-author">{featured.author}</span>
-                    <span className="byline-role">{featured.authorRole}</span>
                   </div>
                   <span className="featured-card__read-link">
                     READ ARTICLE →
@@ -133,12 +124,6 @@ export default function BlogPage() {
                   </div>
 
                   <div className="story-card__body">
-                    <div className="story-card__meta">
-                      <span className="story-card__category">{article.category}</span>
-                      <span className="story-card__dot">·</span>
-                      <span>{article.date}</span>
-                    </div>
-
                     <h3 className="story-card__title">
                       {article.title}
                     </h3>

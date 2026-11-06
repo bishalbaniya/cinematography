@@ -63,23 +63,13 @@ export default function BlogPostPage() {
 
         {/* 1. Article Masthead */}
         <header className="blog-post__header">
-          <div className="blog-post__meta-strip">
-            <span className="blog-post__category-pill">{article.category}</span>
-            {article.date && <span className="blog-post__meta-date">{article.date}</span>}
-            {article.readTime && <span className="blog-post__meta-read">{article.readTime}</span>}
-          </div>
-
           <h1 className="cinema-heading blog-post__title">
             {article.title}<span className="accent-dot">.</span>
           </h1>
 
           <div className="blog-post__byline">
-            <div className="author-avatar-badge">
-              <span>✦</span>
-            </div>
             <div className="author-info">
               <span className="author-name">{article.author}</span>
-              <span className="author-title">{article.authorRole} · Gyan CineArt</span>
             </div>
           </div>
         </header>
@@ -100,7 +90,7 @@ export default function BlogPostPage() {
           </div>
         </div>
 
-        {/* 3. Deep Narrative Essay Flow */}
+{/* 3. Deep Narrative Essay Flow */}
         <div className="blog-post__reading-wrap">
           {article.content && (
             <article className="blog-post__article">
@@ -108,12 +98,6 @@ export default function BlogPostPage() {
                 <p className="blog-post__lead">
                   {article.content.intro}
                 </p>
-              )}
-
-              {article.content.pullQuote && (
-                <blockquote className="blog-post__pullquote">
-                  <p className="pullquote-text">“{article.content.pullQuote}”</p>
-                </blockquote>
               )}
 
               {article.content.sections?.length > 0
@@ -129,53 +113,8 @@ export default function BlogPostPage() {
                       dangerouslySetInnerHTML={{ __html: article.content.rawHtml }}
                     />
                   )}
-
-              {/* Technical Gear Slate if present */}
-              {article.specs && (
-                <div className="blog-post__specs-slate">
-                  <div className="specs-slate__header">
-                    <span className="specs-spark">✦</span>
-                    <span className="specs-title">PRODUCTION ARCHIVE &amp; GEAR SLATE</span>
-                  </div>
-                  <div className="specs-slate__grid">
-                    {Object.entries(article.specs).map(([key, val]) => (
-                      <div key={key} className="specs-slate__cell">
-                        <span className="slate-label">{key}</span>
-                        <span className="slate-val">{val}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Key Takeaways */}
-              {article.content.takeaways && (
-                <div className="blog-post__takeaways">
-                  <span className="takeaways-header">KEY PRODUCTION FINDINGS &amp; FIELD LESSONS</span>
-                  <div className="takeaways-list">
-                    {article.content.takeaways.map((item, tIdx) => (
-                      <div key={tIdx} className="takeaway-item">
-                        <span className="takeaway-spark">✦</span>
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </article>
           )}
-
-          {/* Author Contributor Card */}
-          <footer className="blog-post__contributor-card">
-            <div className="contributor-inner">
-              <span className="contributor-kicker">ESSAY CONTRIBUTOR</span>
-              <h3 className="contributor-name">{article.author}</h3>
-              <span className="contributor-role">{article.authorRole} · Gyan CineArt</span>
-              <p className="contributor-bio">
-                Spearheading cinematographic exploration, Unreal Engine real-time camera tracking, and director-driven narrative drama across Australia and South Asia.
-              </p>
-            </div>
-          </footer>
         </div>
 
         {/* 4. Adjacent Article Navigation */}

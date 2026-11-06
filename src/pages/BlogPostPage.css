@@ -59,34 +59,6 @@
   gap: 1.25rem;
 }
 
-.blog-post__meta-strip {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.blog-post__category-pill {
-  padding: 0.25rem 0.65rem;
-  background: rgba(201, 146, 74, 0.1);
-  border: 1px solid rgba(201, 146, 74, 0.25);
-  border-radius: 2px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-
-.blog-post__meta-date,
-.blog-post__meta-read {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .blog-post__title {
   font-size: clamp(2.6rem, 5.5vw, 4.6rem);
   line-height: 0.98;
@@ -102,19 +74,6 @@
   margin-top: 0.5rem;
 }
 
-.author-avatar-badge {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(201, 146, 74, 0.12);
-  border: 1px solid rgba(201, 146, 74, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  font-size: 0.75rem;
-}
-
 .author-info {
   display: flex;
   flex-direction: column;
@@ -127,11 +86,6 @@
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-white);
-}
-
-.author-title {
-  font-size: 0.82rem;
-  color: var(--gold-light);
 }
 
 /* ─── 2. Hero Visual Frame ─────────────────── */
@@ -198,23 +152,6 @@
   font-weight: 400;
 }
 
-.blog-post__pullquote {
-  margin: 1.5rem 0;
-  padding: 2rem 2.25rem;
-  background: var(--bg-card);
-  border-left: 2px solid var(--gold);
-  border-radius: 2px;
-}
-
-.pullquote-text {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.55rem;
-  line-height: 1.6;
-  color: var(--gold-light);
-  margin: 0;
-}
-
 .blog-post__section {
   display: flex;
   flex-direction: column;
@@ -239,146 +176,73 @@
   margin: 0;
 }
 
-/* Specs Slate */
-.blog-post__specs-slate {
-  margin-top: 1.5rem;
-  padding: 2rem 2.25rem;
-  background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 4px;
+/* ─── WordPress Editor Content ───────────────── */
+.blog-post__wordpress-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
 }
 
-.specs-slate__header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
+.blog-post__wordpress-content h2 {
+  font-family: var(--font-cinematic);
+  font-size: 2.2rem;
+  line-height: 1.15;
+  color: var(--text-white);
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.specs-spark {
-  color: var(--gold);
-  font-size: 0.8rem;
-}
-
-.specs-title {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-
-.specs-slate__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem 2rem;
-}
-
-.specs-slate__cell {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.slate-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.slate-val {
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--text-white);
-  line-height: 1.4;
-}
-
-/* Takeaways */
-.blog-post__takeaways {
-  padding: 2.25rem;
-  background: var(--bg-card);
-  border-left: 2px solid var(--gold);
-  border-radius: 2px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.takeaways-header {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.takeaways-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.takeaway-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--text-primary);
-}
-
-.takeaway-spark {
-  color: var(--gold);
-  font-size: 0.75rem;
-  margin-top: 0.2rem;
-  flex-shrink: 0;
-}
-
-/* Contributor Card */
-.blog-post__contributor-card {
-  padding: 2.25rem;
-  background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 4px;
-}
-
-.contributor-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.contributor-kicker {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.contributor-name {
+.blog-post__wordpress-content h3 {
   font-family: var(--font-cinematic);
-  font-size: 1.8rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
   color: var(--text-white);
-  line-height: 1;
+  letter-spacing: 0.02em;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.blog-post__wordpress-content p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text-primary);
   margin: 0;
 }
 
-.contributor-role {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.blog-post__wordpress-content ul,
+.blog-post__wordpress-content ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.blog-post__wordpress-content li {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
-.contributor-bio {
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
+.blog-post__wordpress-content blockquote {
+  margin: 1.5rem 0;
+  padding: 1.5rem 2rem;
+  background: var(--bg-card);
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+}
+
+.blog-post__wordpress-content blockquote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: var(--gold-light);
   margin: 0;
+}
+
+.blog-post__wordpress-content strong {
+  color: var(--text-white);
+  font-weight: 600;
 }
 
 /* ─── 4. Footer Adjacent Navigation ───────── */
@@ -445,10 +309,6 @@
     aspect-ratio: 16 / 10;
     min-height: 240px;
   }
-  .specs-slate__grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -464,11 +324,5 @@
   .adjacent-article--prev {
     text-align: center;
     align-items: center;
-  }
-  .blog-post__pullquote,
-  .blog-post__specs-slate,
-  .blog-post__takeaways,
-  .blog-post__contributor-card {
-    padding: 1.5rem;
   }
 }

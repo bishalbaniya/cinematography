@@ -455,10 +455,6 @@ add_filter( 'rest_prepare_post', function( $response, $post, $request ) {
         ? $categories_objects[0]->name 
         : $get_m( 'category_label', 'Behind The Lens' );
 
-    $specs = gyan_parse_object_field( $get_m( 'specs', '' ) );
-    $takeaways = gyan_parse_array_field( $get_m( 'takeaways', '' ) );
-    $sections = gyan_parse_object_field( $get_m( 'sections', '' ) );
-
     $normalized = array(
         'id'         => $post->post_name,
         'wp_id'      => $post_id,
@@ -474,13 +470,9 @@ add_filter( 'rest_prepare_post', function( $response, $post, $request ) {
         'link'       => '/blog/' . $post->post_name,
         'featured'   => (bool) $get_m( 'featured', 0 ),
         'tags'       => $tags,
-        'specs'      => $specs,
         'content'    => array(
-            'intro'     => ! empty( $post->post_excerpt ) ? $post->post_excerpt : wp_strip_all_tags( $post->post_content ),
-            'sections'  => is_array( $sections ) ? $sections : array(),
-            'pullQuote' => $get_m( 'pull_quote', '' ),
-            'takeaways' => is_array( $takeaways ) ? $takeaways : array(),
-            'rawHtml'   => apply_filters( 'the_content', $post->post_content ),
+            'intro'   => ! empty( $post->post_excerpt ) ? $post->post_excerpt : wp_strip_all_tags( $post->post_content ),
+            'rawHtml' => apply_filters( 'the_content', $post->post_content ),
         ),
     );
 
